@@ -34,7 +34,8 @@ class IchnoSettings(bpy.types.PropertyGroup):
         ("front", "Front (-Y)", "Blender's front, numpad 1"), ("back", "Back (+Y)", ""), ("right", "Right (+X)", ""),
         ("left", "Left (-X)", ""), ("top", "Top (+Z)", ""), ("bottom", "Bottom (-Z)", "")], default="front")
     lang: EnumProperty(name="Drawing Language", description="Language of the texts on the drawing", items=[
-        ("auto", "Auto", "Same as Blender's interface"), ("en", "English", ""), ("fr", "French", "")], default="auto")
+        ("auto", "Auto", "Same as Blender's interface"), ("en", "English", ""), ("fr", "French", ""), ("de", "German", ""),
+        ("es", "Spanish", "")], default="auto")
     sheet: EnumProperty(name="Size", items=SHEETS, default="A3")
     landscape: BoolProperty(name="Landscape", default=True)
     projection: EnumProperty(name="Projection", items=[
@@ -54,6 +55,15 @@ class IchnoSettings(bpy.types.PropertyGroup):
     view_front: BoolProperty(name="Front", description="Draw the front view", default=True)
     view_side: BoolProperty(name="Side", description="Draw the side view", default=True)
     view_top: BoolProperty(name="Top", description="Draw the top view", default=True)
+    iso_shade: EnumProperty(name="Isometric Look", description="How the isometric view is drawn", default="LINES", items=[
+        ("LINES", "Lines", "Lines only, like the other views"),
+        ("SHADED", "Shaded", "Shaded image (Workbench render, material colors), for assembly sheets, manuals, client presentations"),
+        ("BOTH", "Shaded + Lines", "Shaded image with the lines drawn over it")])
+    finish: BoolProperty(name="Material Colors", description="Each visible face takes the color of its material (Base Color, or "
+                         "Viewport Display color) as a flat fill under the lines, with a light shade to read the volumes; vectors in the "
+                         "PDF and SVG (FINISH layer)", default=False)
+    cam_views: BoolProperty(name="Camera Views", description="Each orthographic camera of the scene becomes a view, framed by the "
+                            "camera and titled with its name (partial, inclined or auxiliary views), on a page of its own", default=False)
     hidden: BoolProperty(name="Hidden lines", description="Dashed hidden lines (slow on heavy models)", default=False)
     iso_hidden: BoolProperty(name="On Isometric View", description="Also draw hidden lines on the isometric view (usually cluttered)", default=False)
     fast: BoolProperty(name="Fast", description="About a third faster on heavy models: back faces ignored and no intersection lines "
@@ -86,6 +96,16 @@ class IchnoSettings(bpy.types.PropertyGroup):
                             "and the hole spacing from the left and bottom edges (ISO 129-1)", default=True)
     chamfer_dims: BoolProperty(name="Chamfers", description="45° chamfers recognised on the model and dimensioned “2 × 45°” (ISO 129-1), "
                                "each size once, on the first view where the chamfer is seen edge-on", default=True)
+    dim_text: EnumProperty(name="Text Height", description="Height of the dimension figures (ISO 3098 series)", default="AUTO", items=[
+        ("AUTO", "Auto", "3.5 mm, 2.5 mm on A4 and Letter sheets"), ("2.5", "2.5 mm", ""), ("3.5", "3.5 mm", ""), ("5", "5 mm", "")])
+    dim_head: EnumProperty(name="Terminators", description="Ends of the dimension lines (ISO 129-1)", default="FILLED", items=[
+        ("FILLED", "Filled Arrows", "Closed filled arrows"), ("OPEN", "Open Arrows", "Open arrows, two strokes"),
+        ("OBLIQUE", "Oblique Strokes", "Short strokes at 45°, as in architecture and building drawings"), ("DOT", "Dots", "Small filled dots")])
+    dim_decimals: EnumProperty(name="Decimals", description="Number of decimal places of the dimensions", default="AUTO", items=[
+        ("AUTO", "Auto", "2 under 10 mm, 1 above (mm and cm), 3 in m"), ("0", "0", "12"), ("1", "1", "12.5"), ("2", "2", "12.50"), ("3", "3", "12.500")])
+    dim_trim: BoolProperty(name="Remove Trailing Zeros", description="12.50 is written 12.5 and 12.0 is written 12", default=False)
+    dim_unit: BoolProperty(name="Show Unit", description="Unit written after each dimension: 12.5 mm (usually not, the unit is in the title block)",
+                           default=False)
     overall_body: BoolProperty(name="Overall Without Handles", description="Width, depth and height of the body, without the handles, "
                                "knobs and pulls (objects named handle, knob, pull, poignée, bouton, Griff… or in the collection below); "
                                "the full overall size follows in brackets", default=True)
@@ -162,6 +182,8 @@ class IchnoSettings(bpy.types.PropertyGroup):
     dims_index: IntProperty()
     angles: CollectionProperty(type=dims.IchnoAngle)
     angles_index: IntProperty()
+    notes: CollectionProperty(type=dims.IchnoNote)
+    notes_index: IntProperty()
     chains: CollectionProperty(type=chains.IchnoChain)
     chain_index: IntProperty()
 

@@ -4,7 +4,7 @@
 # Ichno: sidebar panels
 import bpy
 
-from . import chains, edges, help, section, sheets, titleblock
+from . import chains, edges, ext, help, section, sheets, titleblock
 from .i18n import tr
 
 
@@ -54,8 +54,7 @@ class VIEW3D_PT_ichno(IchnoPanel, bpy.types.Panel):
             row = lay.row(align=True)
             row.scale_y = 1.4
             row.operator("ichno.make", icon="FILE")
-            if hasattr(context.scene, "ichno_pro"):
-                row.menu("ICHNO_MT_batch", text="", icon="DOCUMENTS")
+            ext.draw("make", row, context)
             if job.last:
                 row.operator("ichno.viewer_view", text="", icon="IMAGE_DATA")
                 row.operator("ichno.open", text="", icon="FILE_FOLDER").path = job.last
@@ -73,6 +72,14 @@ class VIEW3D_PT_ichno_views(IchnoPanel, bpy.types.Panel):
         row = lay.row()
         row.active = s.iso
         row.prop(s, "iso_view")
+        row = lay.row()
+        row.active = s.iso
+        row.prop(s, "iso_shade")
+        row = lay.row()
+        row.prop(s, "cam_views")
+        if s.cam_views:
+            n = sum(1 for o in context.scene.objects if o.type == "CAMERA" and o.data.type == "ORTHO" and o.visible_get())
+            row.label(text=str(n), translate=False, icon="OUTLINER_OB_CAMERA")
         lay.prop(s, "front")
         lay.prop(s, "projection")
         lay.prop(s, "standard")
@@ -111,6 +118,7 @@ class VIEW3D_PT_ichno_lines(IchnoPanel, bpy.types.Panel):
         lay.separator()
         lay.prop(s, "axes")
         lay.prop(s, "view_titles")
+        lay.prop(s, "finish")
         lay.prop(s, "svg_colors")
         if s.svg_colors:
             col = lay.column(align=True)
@@ -156,15 +164,12 @@ class VIEW3D_PT_ichno_sheets(IchnoPanel, bpy.types.Panel):
 
 
 def outputs(context):
-    s, pro = context.scene.ichno_settings, getattr(context.scene, "ichno_pro", None)
+    s = context.scene.ichno_settings
     n = s.number.strip() or "plan"
     each = f"{n}-1, -2…" if s.use_sheets else n
     rows = [(s, "out_pdf", "FILE", f"{n}.pdf", True, ""), (s, "out_svg", "IMAGE_DATA", f"{each}.svg", True, "")]
-    if pro is not None:
-        bom = s.bom_by != "none"
-        rows += [(pro, "dxf", "SNAP_GRID", f"{each}.dxf", True, ""),
-                 (pro, "bom_csv", "TEXT", f"{n}-bom.csv", bom, tr("Bill of Materials off")),
-                 (pro, "bom_xlsx", "SPREADSHEET", f"{n}-bom.xlsx", bom, tr("Bill of Materials off"))]
+    for f in ext.OUTPUTS:
+        rows += f(context, n, each, s.bom_by != "none")
     return rows
 
 
@@ -218,7 +223,7 @@ class VIEW3D_PT_ichno_notes(IchnoPanel, bpy.types.Panel):
     def draw_header_preset(self, context):
         s = context.scene.ichno_settings
         on = [n for n, ok in (("Holes", s.hole_dims), ("Chains", any(c.collection for c in s.chains)),
-                              ("Manual", bool(s.dims or s.angles)), ("Grid", s.grid_mode != "none")) if ok]
+                              ("Manual", bool(s.dims or s.angles)), ("Notes", bool(s.notes)), ("Grid", s.grid_mode != "none")) if ok]
         self.layout.label(text=", ".join(tr(n) for n in on), translate=False)
 
     def draw(self, context):
@@ -235,8 +240,7 @@ class VIEW3D_PT_ichno_notes(IchnoPanel, bpy.types.Panel):
         row.prop(s, "hole_axes", text="Axes", toggle=True)
         row.prop(s, "hole_dims", text="Holes", toggle=True)
         row.prop(s, "chamfer_dims", text="Chamfers", toggle=True)
-        if hasattr(context.scene, "ichno_pro") and s.hole_dims:
-            lay.prop(context.scene.ichno_pro, "hole_table")
+        ext.draw("holes", lay, context)
 
 
 class VIEW3D_PT_ichno_chains(IchnoPanel, bpy.types.Panel):
@@ -279,6 +283,35 @@ class VIEW3D_PT_ichno_mdims(IchnoPanel, bpy.types.Panel):
         dims.draw(self.layout, context)
 
 
+class VIEW3D_PT_ichno_dimstyle(IchnoPanel, bpy.types.Panel):
+    bl_label = "Dimension Style"
+    bl_parent_id = "VIEW3D_PT_ichno_notes"
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw(self, context):
+        lay, s = self.setup(context)
+        lay.prop(s, "dim_text")
+        lay.prop(s, "dim_head")
+        lay.prop(s, "dim_decimals")
+        lay.prop(s, "dim_trim")
+        lay.prop(s, "dim_unit")
+
+
+class VIEW3D_PT_ichno_leaders(IchnoPanel, bpy.types.Panel):
+    bl_label = "Leader Notes"
+    bl_parent_id = "VIEW3D_PT_ichno_notes"
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw_header_preset(self, context):
+        s = context.scene.ichno_settings
+        if len(s.notes):
+            self.layout.label(text=str(len(s.notes)), translate=False)
+
+    def draw(self, context):
+        from . import dims
+        dims.draw_notes(self.layout, context)
+
+
 class VIEW3D_PT_ichno_bom(IchnoPanel, bpy.types.Panel):
     bl_label = "Bill of Materials"
     bl_order = 4
@@ -298,34 +331,7 @@ class VIEW3D_PT_ichno_bom(IchnoPanel, bpy.types.Panel):
         col.active = s.bom_by != "none"
         col.prop(s, "bom_annex")
         sheets.draw_bom_cols(col, s)
-        if hasattr(context.scene, "ichno_pro"):
-            col = lay.column()
-            col.active = s.bom_by != "none"
-            col.prop(context.scene.ichno_pro, "balloons")
-            sub = col.row()
-            sub.active = context.scene.ichno_pro.balloons != "NONE"
-            sub.prop(context.scene.ichno_pro, "balloon_straight")
-
-
-class VIEW3D_PT_ichno_bomcols(IchnoPanel, bpy.types.Panel):
-    bl_label = "Custom Columns"
-    bl_parent_id = "VIEW3D_PT_ichno_bom"
-    bl_options = {"DEFAULT_CLOSED"}
-
-    @classmethod
-    def poll(cls, context):
-        return hasattr(context.scene, "ichno_pro")
-
-    def draw_header_preset(self, context):
-        cols = context.scene.ichno_pro.bom_extra
-        if len(cols):
-            self.layout.label(text=str(len(cols)), translate=False)
-
-    def draw(self, context):
-        from .pro import bomcols
-        lay = self.layout.column()
-        lay.active = context.scene.ichno_settings.bom_by != "none"
-        bomcols.draw(lay, context)
+        ext.draw("bom", lay, context)
 
 
 class VIEW3D_PT_ichno_title(IchnoPanel, bpy.types.Panel):
@@ -335,9 +341,7 @@ class VIEW3D_PT_ichno_title(IchnoPanel, bpy.types.Panel):
 
     def draw(self, context):
         lay, s = self.setup(context)
-        if hasattr(context.scene, "ichno_pro"):
-            from .pro import templates
-            templates.draw(lay)
+        ext.draw("title", lay, context)
         for k in ("project", "author", "revision", None, "company", "logo", "owner"):
             if k is None:
                 lay.separator()
@@ -405,8 +409,8 @@ class VIEW3D_PT_ichno_extras(IchnoPanel, bpy.types.Panel):
 
 CLASSES = (VIEW3D_PT_ichno, VIEW3D_PT_ichno_views, VIEW3D_PT_ichno_sections, VIEW3D_PT_ichno_lines,
            VIEW3D_PT_ichno_paper, VIEW3D_PT_ichno_sheets, VIEW3D_PT_ichno_output,
-           VIEW3D_PT_ichno_notes, VIEW3D_PT_ichno_chains, VIEW3D_PT_ichno_grid, VIEW3D_PT_ichno_mdims,
-           VIEW3D_PT_ichno_bom, VIEW3D_PT_ichno_bomcols,
+           VIEW3D_PT_ichno_notes, VIEW3D_PT_ichno_chains, VIEW3D_PT_ichno_grid, VIEW3D_PT_ichno_mdims, VIEW3D_PT_ichno_leaders, VIEW3D_PT_ichno_dimstyle,
+           VIEW3D_PT_ichno_bom,
            VIEW3D_PT_ichno_title, VIEW3D_PT_ichno_approval, VIEW3D_PT_ichno_extras)
 
 

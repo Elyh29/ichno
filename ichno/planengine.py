@@ -179,6 +179,49 @@ def view_camera(name, direction, up, ctr, r):
     return cam
 
 
+def clip_strokes(strokes, ext):
+    x0, x1, y0, y1 = ext
+    out = []
+    for st in strokes:
+        cur = []
+        for i in range(len(st) - 1):
+            (ax, ay), (bx, by) = st[i][:2], st[i + 1][:2]
+            t0, t1, dx, dy = 0.0, 1.0, bx - ax, by - ay
+            ok = True
+            for pp, q in ((-dx, ax - x0), (dx, x1 - ax), (-dy, ay - y0), (dy, y1 - ay)):
+                if abs(pp) < 1e-15:
+                    if q < 0:
+                        ok = False
+                        break
+                    continue
+                r_ = q / pp
+                if pp < 0:
+                    t0 = max(t0, r_)
+                else:
+                    t1 = min(t1, r_)
+                if t0 > t1:
+                    ok = False
+                    break
+            if not ok:
+                if len(cur) >= 2:
+                    out.append(cur)
+                cur = []
+                continue
+            pa, pb = (ax + dx * t0, ay + dy * t0), (ax + dx * t1, ay + dy * t1)
+            if cur and abs(cur[-1][0] - pa[0]) + abs(cur[-1][1] - pa[1]) < 1e-12:
+                cur.append(pb)
+            else:
+                if len(cur) >= 2:
+                    out.append(cur)
+                cur = [pa, pb]
+            if t1 < 1:
+                out.append(cur)
+                cur = []
+        if len(cur) >= 2:
+            out.append(cur)
+    return out
+
+
 def merge_collinear(strokes, tol=2e-5, ang=0.25):
     groups = {}
     for s_ in strokes:
@@ -294,6 +337,94 @@ def strokes_2d(gp, cam):
     return out
 
 
+FINISH_FACES_MAX = 40000
+
+
+def mat_rgb(m):
+    c = m.diffuse_color[:3]
+    if m.use_nodes and m.node_tree:
+        n = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if n and not n.inputs[0].is_linked:
+            c = n.inputs[0].default_value[:3]
+    f = lambda x: 12.92 * x if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055
+    return tuple(min(1, max(0, f(x))) for x in c)
+
+
+def finish_faces(objs, inv):
+    dg = bpy.context.evaluated_depsgraph_get()
+    R = inv.to_3x3()
+    light = Vector((0.35, 0.55, 0.76)).normalized()
+    d = -(inv.inverted().to_3x3() @ Vector((0, 0, 1))).normalized()
+    sc = bpy.context.scene
+    meshes = [o for o in objs if o.type == "MESH"]
+    rays = sum(len(o.data.polygons) for o in meshes) <= FINISH_FACES_MAX
+    out = []
+
+    def seen(oe, idx, w):
+        hit, _, _, fi, ob, _ = sc.ray_cast(dg, w - d * 1e4, d)
+        return hit and ob is not None and ob.original == oe.original and fi == idx
+    for o in meshes:
+        oe = o.evaluated_get(dg)
+        me = oe.to_mesh()
+        M = inv @ o.matrix_world
+        N = (R @ o.matrix_world.to_3x3()).inverted_safe().transposed()
+        cols = [mat_rgb(sl.material) if sl.material else (0.86, 0.86, 0.86) for sl in o.material_slots] or [(0.86, 0.86, 0.86)]
+        W_ = o.matrix_world
+        for pl in me.polygons:
+            n = (N @ pl.normal).normalized()
+            if n.z <= 1e-4:
+                continue
+            if rays:
+                c = W_ @ pl.center
+                if not any(seen(oe, pl.index, w) for w in [c] + [c.lerp(W_ @ me.vertices[i].co, 0.85) for i in pl.vertices]):
+                    continue
+            q = [M @ me.vertices[i].co for i in pl.vertices]
+            sh = 0.9 if pl.use_smooth else 0.78 + 0.22 * max(0, n.dot(light))
+            col = cols[min(pl.material_index, len(cols) - 1)]
+            out.append((sum(v.z for v in q) / len(q), tuple(x * sh for x in col), [(v.x, v.y) for v in q]))
+        oe.to_mesh_clear()
+    out.sort(key=lambda t: t[0])
+    return [(c, pts) for _, c, pts in out]
+
+
+def shaded_view(cam, ext, px=1600):
+    import tempfile
+    sc = bpy.context.scene
+    w, h = ext[1] - ext[0], ext[3] - ext[2]
+    if w <= 1e-9 or h <= 1e-9:
+        return None
+    cd = cam.data
+    cd.ortho_scale = max(w, h)
+    cd.shift_x, cd.shift_y = (ext[0] + ext[1]) / 2 / cd.ortho_scale, (ext[2] + ext[3]) / 2 / cd.ortho_scale
+    r = sc.render
+    old = (r.engine, r.resolution_x, r.resolution_y, r.resolution_percentage, r.film_transparent, sc.camera, r.filepath, r.image_settings.file_format)
+    r.engine = "BLENDER_WORKBENCH"
+    r.resolution_x, r.resolution_y = (px, max(8, round(px * h / w))) if w >= h else (max(8, round(px * w / h)), px)
+    r.resolution_percentage, r.film_transparent, sc.camera = 100, True, cam
+    r.image_settings.file_format = "PNG"
+    try:
+        sh = sc.display.shading
+        sh.light, sh.color_type = "STUDIO", "MATERIAL"
+        sc.view_settings.view_transform = "Standard"
+    except (AttributeError, TypeError):
+        pass
+    path = os.path.join(tempfile.mkdtemp(prefix="ichno-shade-"), "shade.png")
+    r.filepath = path
+    try:
+        bpy.ops.render.render(write_still=True)
+        img = load_logo(path, maxpx=px)
+    except RuntimeError:
+        img = None
+    finally:
+        (r.engine, r.resolution_x, r.resolution_y, r.resolution_percentage, r.film_transparent, sc.camera, r.filepath, r.image_settings.file_format) = old
+        try:
+            os.remove(path)
+            os.rmdir(os.path.dirname(path))
+        except OSError:
+            pass
+    return img
+
+
 def fmt(v, d=None):
     d = (2 if v < 10 else 1) if d is None else d
     return f"{v:,.{d}f}".replace(",", " ").replace(".", ",")
@@ -392,7 +523,60 @@ def bom_rows(objs, by="name", prop=""):
 BOM_COLS_MAX = 5
 
 
-def bom_extra(bom, by_root, cols, by, prop, size_fmt, pos_fmt=None):
+DENSITY = (("inox", 7900), ("stainless", 7900), ("acier", 7850), ("steel", 7850), ("fonte", 7200), ("cast iron", 7200),
+           ("alu", 2700), ("laiton", 8500), ("brass", 8500), ("bronze", 8800), ("cuivre", 8960), ("copper", 8960), ("titan", 4500),
+           ("zinc", 7130), ("plomb", 11340), ("lead", 11340), ("or", 19300), ("gold", 19300), ("argent", 10490), ("silver", 10490),
+           ("mdf", 750), ("contreplaqu", 600), ("plywood", 600), ("chêne", 750), ("oak", 750), ("hêtre", 720), ("beech", 720),
+           ("noyer", 650), ("walnut", 650), ("pin", 500), ("pine", 500), ("sapin", 450), ("bois", 650), ("wood", 650),
+           ("pla", 1240), ("petg", 1270), ("abs", 1050), ("nylon", 1140), ("pa6", 1140), ("pom", 1410), ("delrin", 1410),
+           ("pmma", 1180), ("plexi", 1180), ("acryl", 1180), ("polycarb", 1200), ("pvc", 1380), ("pe", 950), ("pp", 905),
+           ("caoutchouc", 1100), ("rubber", 1100), ("verre", 2500), ("glass", 2500), ("béton", 2400), ("concrete", 2400),
+           ("marbre", 2700), ("marble", 2700), ("granit", 2750))
+
+
+def density_of(m):
+    if m is None:
+        return None
+    for k in ("density", "densité", "Density"):
+        if k in m:
+            try:
+                return float(m[k])
+            except (TypeError, ValueError):
+                pass
+    words = re.findall(r"[a-zà-ÿ0-9]+", m.name.lower())
+    for key, d in DENSITY:
+        if any(w == key or (len(key) >= 3 and w.startswith(key)) for w in words):
+            return d
+    return None
+
+
+def part_mass(objs, scale_m):
+    import bmesh
+    dg = bpy.context.evaluated_depsgraph_get()
+    tot = 0.0
+    for o in objs:
+        if o.type != "MESH":
+            continue
+        dens = density_of(next((sl.material for sl in o.material_slots if sl.material), None))
+        if dens is None:
+            return None
+        bm = bmesh.new()
+        bm.from_object(o, dg)
+        bm.transform(o.matrix_world)
+        if not bm.faces or any(not e.is_manifold for e in bm.edges):
+            bm.free()
+            return None
+        tot += bm.calc_volume(signed=False) * scale_m ** 3 * dens
+        bm.free()
+    return tot
+
+
+def mass_text(kg, lang="fr"):
+    t = f"{kg * 1000:.0f} g" if kg < 1 else f"{kg:.2f} kg" if kg < 100 else f"{kg:,.0f} kg"
+    return t.replace(",", " ").replace(".", ",") if lang == "fr" else t
+
+
+def bom_extra(bom, by_root, cols, by, prop, size_fmt, pos_fmt=None, scale_m=1.0, lang="fr", totals=None):
     def value(c, root, objs):
         src = c.get("source")
         if src == "property":
@@ -401,7 +585,7 @@ def bom_extra(bom, by_root, cols, by, prop, size_fmt, pos_fmt=None):
             if v is None:
                 v = next((o.data.get(k) for o in objs if o.data is not None and k in o.data), None)
             return "—" if v is None else (f"{v:g}" if isinstance(v, float) else str(v))
-        if src == "material":
+        if src in ("material", "finish"):
             ms = [s.material.name for o in objs for s in getattr(o, "material_slots", []) if s.material]
             return ", ".join(dict.fromkeys(ms)) or "—"
         if src == "dims":
@@ -409,6 +593,10 @@ def bom_extra(bom, by_root, cols, by, prop, size_fmt, pos_fmt=None):
             return " × ".join(size_fmt(v) for v in sorted(hi - lo, reverse=True))
         if src == "collection":
             return root.users_collection[0].name if root.users_collection else "—"
+        if src == "mass":
+            kg = part_mass(objs, scale_m)
+            masses[id(c), root.name] = kg
+            return "—" if kg is None else mass_text(kg, lang)
         if src == "position":
             ref = c.get("ref") or "min"
             if ref == "origin":
@@ -419,6 +607,7 @@ def bom_extra(bom, by_root, cols, by, prop, size_fmt, pos_fmt=None):
             axes = [i for i, a in enumerate("xyz") if a in (c.get("axis") or "x")]
             return " ; ".join((pos_fmt or size_fmt)(w[i]) for i in axes)
         return "—"
+    masses = {}
     out = {}
     for k, _ in bom:
         vals = [[] for _ in cols]
@@ -430,6 +619,11 @@ def bom_extra(bom, by_root, cols, by, prop, size_fmt, pos_fmt=None):
                 if v not in vals[j]:
                     vals[j].append(v)
         out[k] = [", ".join(v[:2]) + (" …" if len(v) > 2 else "") if v else "—" for v in vals]
+    if totals is not None:
+        for j, c in enumerate(cols):
+            if c.get("source") == "mass":
+                ks = [kg for (cid, _r), kg in masses.items() if cid == id(c)]
+                totals[j] = mass_text(sum(ks), lang) if ks and all(kg is not None for kg in ks) else ""
     return out
 
 
@@ -646,6 +840,8 @@ def find_cylinders(objs, deadline=8.0, chamfers=None):
                     u = (e1.verts[1].co - e1.verts[0].co).normalized()
                     off = e2.verts[0].co - e1.verts[0].co
                     width = (off - u * off.dot(u)).length
+                    if width < 1e-5:
+                        continue
 
                     def reach(face, edge):
                         a0 = edge.verts[0].co
@@ -689,6 +885,13 @@ def find_cylinders(objs, deadline=8.0, chamfers=None):
             if n.length < 1e-12:
                 continue
             n.normalize()
+            sa, sc = 0.0, Vector()
+            for i in range(1, len(pts) - 1):
+                a = (pts[i] - pts[0]).cross(pts[i + 1] - pts[0]).dot(n)
+                sa += a
+                sc += a * (pts[0] + pts[i] + pts[i + 1]) / 3
+            if abs(sa) > 1e-18:
+                c = sc / sa
             rs = [(p - c).length for p in pts]
             r = sum(rs) / len(rs)
             if r < 1e-6 or max(abs(x - r) for x in rs) > 0.02 * r or max(abs((p - c).dot(n)) for p in pts) > 0.01 * r:
@@ -722,6 +925,30 @@ def find_cylinders(objs, deadline=8.0, chamfers=None):
             used.add(best)
         used.add(i)
         cyl.append({"c": (c + b) / 2, "n": n, "r": r, "a": c, "b": b, "hole": hole, "o": on})
+    merged = True
+    while merged:
+        merged = False
+        for i, p in enumerate(cyl):
+            for j in range(i + 1, len(cyl)):
+                q = cyl[j]
+                if q["hole"] != p["hole"] or q["o"] != p["o"] or abs(q["r"] - p["r"]) >= 0.01 * p["r"] or abs(abs(q["n"].dot(p["n"])) - 1) >= 1e-3:
+                    continue
+                d = q["a"] - p["a"]
+                if (d - p["n"] * d.dot(p["n"])).length >= 0.01 * p["r"]:
+                    continue
+                n, tol = p["n"], 0.01 * p["r"]
+                p0, p1 = sorted((p["a"].dot(n), p["b"].dot(n)))
+                q0, q1 = sorted((q["a"].dot(n), q["b"].dot(n)))
+                if q0 > p1 + tol or p0 > q1 + tol:
+                    continue
+                ends = sorted((p["a"], p["b"], q["a"], q["b"]), key=lambda v: v.dot(p["n"]))
+                a, b = ends[0], ends[-1]
+                p.update({"a": a, "b": b, "c": (a + b) / 2})
+                del cyl[j]
+                merged = True
+                break
+            if merged:
+                break
     return cyl
 
 
@@ -1097,6 +1324,26 @@ def angle_view(cam, angs, ext):
     return out
 
 
+def note_view(cam, notes, ext):
+    inv = cam.matrix_world.inverted()
+    back = Vector(cam.matrix_world.col[2][:3]).normalized()
+    mx, my = (ext[1] - ext[0]) * 0.1 + 1e-6, (ext[3] - ext[2]) * 0.1 + 1e-6
+    eps = max(ext[1] - ext[0], ext[3] - ext[2], 1e-6) * 1e-4
+    dg = bpy.context.evaluated_depsgraph_get()
+    out = []
+    for i, g in enumerate(notes):
+        text = str(g.get("text") or "").strip()[:80]
+        if not text:
+            continue
+        p = Vector(g.get("p") or (0, 0, 0))
+        q = inv @ p
+        if not (ext[0] - mx <= q.x <= ext[1] + mx and ext[2] - my <= q.y <= ext[3] + my):
+            continue
+        seen = not bpy.context.scene.ray_cast(dg, p + back * eps, back)[0]
+        out.append((i, q.xy[:], text, str(g.get("view") or "auto"), seen))
+    return out
+
+
 ISO286_STEPS = (3, 6, 10, 18, 30, 50, 80, 120, 180, 250, 315, 400, 500)
 ISO286_IT = {5: (4, 5, 6, 8, 9, 11, 13, 15, 18, 20, 23, 25, 27), 6: (6, 8, 9, 11, 13, 16, 19, 22, 25, 29, 32, 36, 40),
              7: (10, 12, 15, 18, 21, 25, 30, 35, 40, 46, 52, 57, 63), 8: (14, 18, 22, 27, 33, 39, 46, 54, 63, 72, 81, 89, 97),
@@ -1177,7 +1424,7 @@ def annex_pages(bom, sw, sh, inside, lang="fr", ext=None):
     per = max(5, int((sh - m - planlayout.TB_H - inside - 6 - (m + planlayout.BAND + 6)) // REV_ROW) - 1)
     n = len(ext["cols"]) if ext else 0
     rows = [(str(i), k, *(ext["vals"].get(k, []) if ext else []), str(q)) for i, (k, q) in enumerate(bom, 1)] + \
-        [("", TEXTS[lang]["TOTAL"], *("",) * n, str(sum(q for _, q in bom)))]
+        [("", TEXTS[lang]["TOTAL"], *(((ext or {}).get("tot") or {}).get(j, "") for j in range(n)), str(sum(q for _, q in bom)))]
     pages, cols = [], []
     for i in range(0, len(rows), per):
         cols.append(rows[i:i + per])
@@ -1190,20 +1437,30 @@ def annex_pages(bom, sw, sh, inside, lang="fr", ext=None):
 UNITS = {"mm": (1, "MM"), "cm": (10, "CM"), "m": (1000, "M"), "in": (25.4, "IN")}
 
 
-def unit_fmt(unit, lang="fr", arch=False):
+def unit_fmt(unit, lang="fr", arch=False, style=None):
     k, _ = UNITS.get(unit, UNITS["mm"])
+    st = style if isinstance(style, dict) else {}
+    dec = st.get("decimals")
+    dec = dec if isinstance(dec, int) and 0 <= dec <= 4 else None
+    trim, suffix = bool(st.get("trim")), (bool(st.get("unit")) and unit != "in")
 
     def f(v, d=None):
+        auto = d is None
         v = v / k
+        if d is None and dec is not None:
+            d = dec
         if d is None and arch:
             d = {"cm": 0 if abs(v - round(v)) < 0.05 else 1, "m": 2, "mm": 0}.get(unit, 2)
         if d is None:
             d = {"mm": 2 if v < 10 else 1, "cm": 2 if v < 10 else 1, "m": 3}.get(unit, 3 if v < 1 else 2)
+        t = f"{v:,.{d}f}"
+        if auto and trim and "." in t:
+            t = t.rstrip("0").rstrip(".")
         if unit == "in":
-            return f'{v:,.{d}f}"'
-        if lang != "fr":
-            return f"{v:,.{d}f}"
-        return f"{v:,.{d}f}".replace(",", " ").replace(".", ",")
+            return t + '"'
+        if lang == "fr":
+            t = t.replace(",", " ").replace(".", ",")
+        return t + (" " + unit if auto and suffix else "")
     return f
 
 
@@ -1413,9 +1670,10 @@ def run(SPEC, OUT, progress=None):
     ARCH = SPEC.get("arch") if isinstance(SPEC.get("arch"), dict) else None
     if ARCH:
         TX = dict(TX, **{k: v for k, v in (ARCH.get("texts") or {}).items() if isinstance(v, str)})
-    fmt = unit_fmt(unit, lang, bool(ARCH))
+    DSTYLE = SPEC.get("dim_style") if isinstance(SPEC.get("dim_style"), dict) else {}
+    fmt = unit_fmt(unit, lang, bool(ARCH), DSTYLE)
     unit2 = SPEC.get("unit2") if SPEC.get("unit2") in UNITS and SPEC.get("unit2") != unit else None
-    fmt2 = unit_fmt(unit2, lang) if unit2 else None
+    fmt2 = unit_fmt(unit2, lang, style=dict(DSTYLE, decimals=None)) if unit2 else None
 
     DIMV = []
     HOLE_ROWS = []
@@ -1461,6 +1719,9 @@ def run(SPEC, OUT, progress=None):
         W = {"present": {"contour": 0.6, "detail": 0.18, "cache": 0.18}, "sketch": {"contour": 0.45, "detail": 0.25, "cache": 0.2}}[ART]
     plain = ART in ("present", "sketch")
     DT = 2.5 if (SPEC.get("sheet") or "A3") in ("A4", "Letter") else 3.5
+    if DSTYLE.get("text") in (2.5, 3.5, 5, 5.0):
+        DT = float(DSTYLE["text"])
+    plansheet.HEAD[0] = DSTYLE.get("head") if DSTYLE.get("head") in ("filled", "open", "oblique", "dot") else "filled"
     D1, EXT_GAP, EXT_OVER = 10, (1.5 if ASME else 0), (3 if ASME else 2)
     TICKS = bool(SPEC.get("chain_ticks"))
     if ARCH:
@@ -1558,9 +1819,12 @@ def run(SPEC, OUT, progress=None):
         bom = bom_rows(bobjs, BM.get("by") or "name", BM.get("prop") or "") if BM.get("by") and bobjs else []
         bcols = [c for c in BM.get("cols") or [] if isinstance(c, dict)][:BOM_COLS_MAX]
         broots = {k: v for k, v in by_root.items() if bset is None or k in bset or any(o.name in bset for o in v[1])}
-        bext = {"cols": [str(c.get("label") or c.get("prop") or c.get("source") or "")[:40] for c in bcols],
+        btot = {}
+        bext = {"fin": [j for j, c in enumerate(bcols) if c.get("source") == "finish"],
+                "cols": [str(c.get("label") or c.get("prop") or c.get("source") or "")[:40] for c in bcols],
                 "vals": bom_extra(bom, broots, bcols, BM.get("by") or "name", BM.get("prop") or "", lambda v: fmt(v * unit_mm, 0 if unit == "mm" and v * unit_mm >= 9.5 else None),
-                                  lambda v: fmt(v * unit_mm + 0, 1 if unit == "mm" else None))} if bcols and bom else None
+                                  lambda v: fmt(v * unit_mm + 0, 1 if unit == "mm" else None), unit_mm / 1000, lang, btot),
+                "tot": btot} if bcols and bom else None
         bviews = {dict(vmap, iso="Perspective")[x] for x in (SPEC.get("balloons") or {}).get("views") or [] if x in vmap or x == "iso"} if bom else set()
         broot = by_root if bset is None else {k: v for k, v in by_root.items() if k in bset or any(o.name in bset for o in v[1])}
         bpts = balloon_points(broot, bom, BM.get("by") or "name", BM.get("prop") or "") if bviews else []
@@ -1608,6 +1872,16 @@ def run(SPEC, OUT, progress=None):
         rows += CHAIN_ROW if blo is not None else 0
         rows += CHAIN_ROW if HO.get("dims", True) and not SPEC.get("hole_table") and any(c["hole"] for c in cyls) else 0
         mleft = 7 * max(mv.values(), default=0) + (6 if mv else 0)
+        ORD = SPEC.get("ordinate") if isinstance(SPEC.get("ordinate"), dict) and SPEC["ordinate"].get("mode") in ("ordinate", "baseline") else None
+        if ORD:
+            planes_ = {"top": (2, 0, 1), "front": (1, 0, 2), "side": (0, 1, 2)}
+            pick = ORD.get("view") if ORD.get("view") in planes_ else max(planes_, key=lambda k_: sum(1 for c in cyls if c["hole"] and abs(c["n"][planes_[k_][0]]) > 0.99))
+            ax_, h_, w_ = planes_[pick]
+            hc = [c for c in cyls if c["hole"] and abs(c["n"][ax_]) > 0.99]
+            nbx = len({round(c["c"][h_] * unit_mm, 1) for c in hc}) + 1
+            nby = len({round(c["c"][w_] * unit_mm, 1) for c in hc}) + 1
+            rows += 18 if ORD["mode"] == "ordinate" else 7 * min(nbx, 8) + 2
+            mleft += 18 if ORD["mode"] == "ordinate" else 7 * min(nby, 8) + 2
         if not VIEWS:
             raise RuntimeError(TX["noview"])
         pv = next((vw for vw in VIEWS if vw[0] == "Perspective"), None)
@@ -1634,6 +1908,18 @@ def run(SPEC, OUT, progress=None):
             return {"contour": S.get("contour", []), "detail": S.get("detail", []), "cache": [],
                     "hatch": [(i, [[tuple((inv @ Vector(q)).xy) for q in lp] for lp in lps]) for i, lps in cp[1]],
                     "sec": {"label": sx["label"], "hatch": sx["hatch"], "color": sx["color"]}}
+        CAMS = []
+        rs = bpy.context.scene.render
+        for cn in SPEC.get("cameras") or []:
+            co = bpy.data.objects.get(cn)
+            if co is None or co.type != "CAMERA" or co.data.type != "ORTHO":
+                continue
+            asp = (rs.resolution_y * rs.pixel_aspect_y) / max(rs.resolution_x * rs.pixel_aspect_x, 1e-9)
+            s_ = co.data.ortho_scale
+            fw, fh = (s_, s_ * asp) if asp <= 1 else (s_ / asp, s_)
+            CAMS.append((cn, co.matrix_world.normalized(), fw, fh, (co.data.shift_x * s_, co.data.shift_y * s_)))
+        if CAMS:
+            L["pages"].append(dict(L["pages"][0], views=[], cams=True))
         steps = [f"{label + ' : ' if label else ''}" + TX["hidden_skip"].format(n=format(tris, ",").replace(",", " " if lang == "fr" else ","))] if skip_hidden else []
         warnings.extend(steps)
         for name, d, up in VIEWS:
@@ -1641,6 +1927,15 @@ def run(SPEC, OUT, progress=None):
             cam = view_camera(name, d, up, ctr, r)
             tell(len(drawn) / len(VIEWS), f"{label + ' · ' if label else ''}{TX['views'][name]}")
             sec = secs.get(name)
+            full = None
+            if sec and sec.get("half"):
+                fastener_usage(objs, cam, True)
+                gp = lineart(cam, False, SPEC.get("angle"), bool(SPEC.get("fast")), SPEC.get("edge_marks", True) is not False)
+                full = strokes_2d(gp, cam)
+                bpy.data.objects.remove(gp)
+                FVf = fastener_view(cam, objs, unit_mm, False)
+                for k_ in ("contour", "detail"):
+                    full[k_] = (full.get(k_) or []) + FVf[k_]
             cut = plansection.section_cut(objs, sec["p0"], sec["d"], keep_fasteners=name != "Perspective") if sec else None
             want_hidden = hidden and not sec and (name != "Perspective" or bool(SPEC.get("iso_hidden")))
             clean = name != "Perspective"
@@ -1674,6 +1969,18 @@ def run(SPEC, OUT, progress=None):
                 S["hatch"] = [(i, [[tuple((inv @ Vector(p)).xy) for p in lp] for lp in lps]) for i, lps in cut[1]]
                 warnings.extend(TX["sec_open"].format(l=sec["label"], o=root_of(o).name) for o in cut[2])
                 sec["loops"] = [lp for _, lps in cut[1] for lp in lps]
+            if full is not None:
+                xs, big = (inv @ ctr).x, 1e9
+                R_, L_ = (xs, big, -big, big), (-big, xs, -big, big)
+                for k_ in ("contour", "detail"):
+                    S[k_] = clip_strokes(S.get(k_) or [], R_) + clip_strokes(full.get(k_) or [], L_)
+                S["cache"] = []
+                S["hatch"] = [(i, [q for q in (plansection.clip_half(lp, xs) for lp in lps) if q]) for i, lps in S.get("hatch") or []]
+                S["hatch"] = [(i, lps) for i, lps in S["hatch"] if lps]
+                if FV:
+                    FV = dict(FV, **{k_: clip_strokes(FV.get(k_) or [], R_) for k_ in ("contour", "detail")},
+                              mask=[q for q in (plansection.clip_half(lp, xs) for lp in FV.get("mask") or []) if q])
+                S["half"] = xs
             plansection.edge_lines(secs, sec_lines, name, d, inv, ext)
             n_hidden = sum(len(x) for x in S.get("cache", []))
             if n_hidden > HIDDEN_MAX:
@@ -1691,8 +1998,12 @@ def run(SPEC, OUT, progress=None):
                            "labels": label_view(cam, lpts) if name in lviews else [],
                            "balloons": balloon_view(cam, bpts, r * 4, name != "Perspective") if name in bviews else [],
                            "manual": manual_view(cam, SPEC.get("manual_dims") or [], unit_mm, {"Face": "front", "Dessus": "top"}.get(name, "side"), ext)
-                           if name != "Perspective" else [], "hatch": S.get("hatch"),
+                           if name != "Perspective" else [], "hatch": S.get("hatch"), "half": S.get("half"),
                            "angles": angle_view(cam, SPEC.get("angle_dims") or [], ext) if name != "Perspective" else [],
+                           "notes": note_view(cam, SPEC.get("notes") or [], ext) if name != "Perspective" else [],
+                           "ord_origin": tuple((inv @ Vector(SPEC["ordinate"]["origin"])).xy) if isinstance(SPEC.get("ordinate"), dict) and SPEC["ordinate"].get("origin") else None,
+                           "fills": finish_faces(objs, inv) if SPEC.get("finish") and not sec else None,
+                           "shade": shaded_view(cam, ext) if name == "Perspective" and SPEC.get("iso_shade") in ("shaded", "both") else None,
                            "circ": circ_view(cam, SPEC.get("manual_dims") or [], ext) if name != "Perspective" else [],
                            "chamfers": chamfer_view(cam, chamfers, ext) if name != "Perspective" and chamfers else [],
                            "cyl": hole_view(cam, cyls, ext, lo, hi) if name != "Perspective" and cyls else ([], []),
@@ -1714,6 +2025,34 @@ def run(SPEC, OUT, progress=None):
             bpy.data.objects.remove(cam)
             steps.append(f"{label + ' · ' if label else ''}" + TX["view_done"].format(v=TX["views"][name], n=sum(len(x) for k in ("contour", "detail") for x in S.get(k, [])), t=time.time() - t))
         plansection.assign_cutlines(secs, sec_lines, drawn, side[0], warnings, TX)
+        for ci, (cn, cmw, fw, fh, (shx, shy)) in enumerate(CAMS):
+            t = time.time()
+            tell(1, f"{label + ' · ' if label else ''}{cn}")
+            back = Vector(cmw.col[2][:3]).normalized()
+            loc = cmw.translation + back * ((ctr - cmw.translation).dot(back) + 3 * r)
+            cam = view_camera("IchnoCam", (0, 0, -1), (0, 1, 0), ctr, r)
+            cam.matrix_world = Matrix.Translation(loc) @ cmw.to_3x3().to_4x4()
+            cam.data.clip_start, cam.data.clip_end = r * 0.01, r * 10
+            fastener_usage(objs, cam, True)
+            gp = lineart(cam, hidden, SPEC.get("angle"), bool(SPEC.get("fast")), SPEC.get("edge_marks", True) is not False)
+            S = strokes_2d(gp, cam)
+            bpy.data.objects.remove(gp)
+            if S.get("cache"):
+                S["cache"] = drop_spokes(S["cache"], cam, objs, unit_mm)
+            FV = fastener_view(cam, objs, unit_mm, hidden)
+            mex = view_extent(cam.matrix_world, lo, hi)
+            fr = (shx - fw / 2, shx + fw / 2, shy - fh / 2, shy + fh / 2)
+            ext = (max(fr[0], mex[0]), min(fr[1], mex[1]), max(fr[2], mex[2]), min(fr[3], mex[3]))
+            if ext[1] - ext[0] <= 1e-9 or ext[3] - ext[2] <= 1e-9:
+                warnings.append(f"{label + ' · ' if label else ''}" + TX["cam_out"].format(c=cn))
+                bpy.data.objects.remove(cam)
+                continue
+            lines = {k_: clip_strokes((S.get(k_) or []) + FV.get(k_, []), ext) for k_ in ("contour", "detail", "cache")}
+            drawn[f"Cam:{ci}"] = dict(lines, ext=ext, axes=view_axes(cam), cam=cn, cyl=([], []), notes=[], hatch=None)
+            bpy.data.objects.remove(cam)
+            steps.append(f"{label + ' · ' if label else ''}" + TX["view_done"].format(v=cn, n=sum(len(x) for k in ("contour", "detail") for x in lines[k]), t=time.time() - t))
+        if CAMS and not any(k.startswith("Cam:") for k in drawn):
+            L["pages"] = [pg for pg in L["pages"] if not pg.get("cams")]
         done_sizes = set()
         for n in [x for x in ("Face", side[0], "Dessus") if x in drawn]:
             keep = []
@@ -1724,9 +2063,14 @@ def run(SPEC, OUT, progress=None):
                     keep.append(it)
             drawn[n]["chamfers"] = keep
         if HO.get("dims", True):
-            best = max((n for n in drawn if n != "Perspective"), key=lambda n: sum(1 for c in drawn[n]["cyl"][0] if c[2]), default=None)
+            best = max((n for n in drawn if n != "Perspective" and not n.startswith("Cam:")), key=lambda n: sum(1 for c in drawn[n]["cyl"][0] if c[2]), default=None)
             if best and any(c[2] for c in drawn[best]["cyl"][0]):
                 drawn[best]["hole_dims"] = True
+        if ORD:
+            want = {"front": "Face", "top": "Dessus", "side": side[0]}.get(ORD.get("view"))
+            onv = want if want in drawn else next((n for n in drawn if drawn[n].get("hole_dims")), None) or next((n for n in ("Dessus", "Face", side[0]) if n in drawn), None)
+            if onv:
+                drawn[onv]["ordinate"] = ORD["mode"]
         if trimmed:
             infos.append(f"{label + ' : ' if label else ''}" + TX["hidden_trim_all"].format(n=trimmed, s="s" if trimmed > 1 else ""))
         return {"label": label, "drawn": drawn, "scale": L["scale"], "pages": L["pages"], "note": L["note"], "real": real, "real_body": real_body, "lo": lo, "hi": hi,
@@ -1764,7 +2108,17 @@ def run(SPEC, OUT, progress=None):
         if "plane" in v and D.get("cuts"):
             D = dict(D, **D["cuts"][v["plane"]])
         ex = v.get("ext") or D["ext"]
-        k = v["w"] / max(ex[1] - ex[0], 1e-9) if v["name"] == "Perspective" else k_paper
+        k = v["k"] if "k" in v else v["w"] / max(ex[1] - ex[0], 1e-9) if v["name"] == "Perspective" else k_paper
+        if D.get("shade") and "plane" not in v:
+            P.layer = "FINISH"
+            P.image(v["x"], v["y"], v["w"], v["h"], D["shade"])
+            if SPEC.get("iso_shade") == "shaded":
+                P.layer = "FRAME"
+                return
+        if D.get("fills") and "plane" not in v:
+            P.layer = "FINISH"
+            for rgb, lp in D["fills"]:
+                P.fill([[(v["x"] + (x - ex[0]) * k, v["y"] + (ex[3] - y) * k) for x, y in lp]], rgb, 1.0)
         for layer, lw, dash in (("cache", W["cache"], (12 * W["cache"], 3 * W["cache"])), ("detail", W["detail"], None), ("contour", W["contour"], None)):
             P.layer = "HIDDEN" if layer == "cache" else "VISIBLE"
             lines = []
@@ -1795,6 +2149,14 @@ def run(SPEC, OUT, progress=None):
             if solid == "auto":
                 solid = bool(scale) and scale <= 0.0101
             plansection.draw_hatch(P, paper, D["sec"]["hatch"], D["sec"]["color"], W["detail"], W.get("cut", W["contour"]), solid, D.get("hpat"))
+        hx = D.get("half")
+        axes_ = (D.get("cyl") or ([], []))[1] if HOLES.get("axes", True) and hx is not None else []
+        tol_ = 2e-3 * max(ex[1] - ex[0], 1e-9)
+        on_axis = any(abs(a[0] - hx) < tol_ and abs(b[0] - hx) < tol_ for a, b, *_ in axes_)
+        if hx is not None and "plane" not in v and not on_axis:
+            P.layer = "VISIBLE"
+            xh = v["x"] + (D["half"] - ex[0]) * k
+            plansection.dashdot(P, xh, v["y"] - 3, 0, 1, 0, v["h"] + 6, W["detail"])
         FVd = D.get("fv")
         if FVd:
             tp = lambda x, y: (v["x"] + (x - ex[0]) * k, v["y"] + (ex[3] - y) * k)
@@ -2176,13 +2538,28 @@ def run(SPEC, OUT, progress=None):
                 a, b = paper(xa, ya), paper(xb, yb)
                 P.poly([(a.x, a.y), (b.x, b.y)], W["cache"], dash=(12 * W["cache"], 3 * W["cache"]))
             P.layer = "VISIBLE"
+        segs = []
         for (xa, ya), (xb, yb), r in axes:
             a, b = paper(xa, ya), paper(xb, yb)
             d = b - a
             if d.length < 1 or r * k_paper < 0.5:
                 continue
             u = d / d.length
-            plansection.dashdot(P, a.x - u.x * 2, a.y - u.y * 2, u.x, u.y, 0, d.length + 4, lw)
+            if u.x < -1e-9 or (abs(u.x) <= 1e-9 and u.y < 0):
+                a, b, u = b, a, -u
+            for sg in segs:
+                ua, a0 = sg[0], sg[1]
+                w = a - a0
+                if abs(ua.dot(u)) > 0.9999 and abs(w.x * ua.y - w.y * ua.x) < 0.2:
+                    t0, t1 = sorted(((a - a0).dot(ua), (b - a0).dot(ua)))
+                    if t0 <= sg[3] + 1 and t1 >= sg[2] - 1:
+                        sg[2], sg[3] = min(sg[2], t0), max(sg[3], t1)
+                        break
+            else:
+                segs.append([u, a, 0.0, (b - a).length])
+        for u, a0, t0, t1 in segs:
+            a = a0 + u * t0
+            plansection.dashdot(P, a.x - u.x * 2, a.y - u.y * 2, u.x, u.y, 0, t1 - t0 + 4, lw)
         P.layer = "DIMENSIONS"
 
     def val(v):
@@ -2267,6 +2644,8 @@ def run(SPEC, OUT, progress=None):
         bands = [(x0 + vw + 0.5, y0 - 2, x0 + vw + D1 + 3 * CHAIN_ROW, y0 + vh + 2),
                  (x0 - 2, y0 + vh + 0.5, x0 + vw + 2, y0 + vh + D1 + 3 * CHAIN_ROW),
                  (x0 + vw / 2 - 45, y0 - (planlayout.TOP + 2), x0 + vw / 2 + 45, y0 - 0.5)]
+        if drawn[v["name"]].get("ordinate"):
+            bands.append((x0 - 70, y0 - 2, x0 - 0.5, y0 + vh + 2))
         bands += [(o["x"] - 2, o["y"] - planlayout.TOP - 2, o["x"] + o["w"] + D1 + 6, o["y"] + o["h"] + D1 + 6)
                   for o in pg["views"] if o is not v and "w" in o]
         labels = []
@@ -2327,6 +2706,8 @@ def run(SPEC, OUT, progress=None):
                         out.append((q, w))
                         last, short_ok = w, False
             return out
+        if drawn[v["name"]].get("ordinate"):
+            return
         keep_i = [i for i, it in enumerate(pts) if id(it) in kept]
         pk, wxk, wyk = [pts[i] for i in keep_i], [wx[i] for i in keep_i], [wy[i] for i in keep_i]
         if not pk:
@@ -2348,6 +2729,72 @@ def run(SPEC, OUT, progress=None):
         for k_ in range(1, len(st)):
             dimline(P, (xr, yp[k_ - 1]), (xr, yp[k_]), dual(round((st[k_][1] - st[k_ - 1][1]) * unit_mm, 4)), (-1, 0))
 
+    def ordinate_of(P, v, ex, yrow, xcol, mode):
+        D = drawn[v["name"]]
+        paper = lambda x, y: Vector((v["x"] + (x - ex[0]) * k_paper, v["y"] + (ex[3] - y) * k_paper))
+        be = D.get("body_ext") or ex
+        ox, oy = D.get("ord_origin") or (be[0], be[2])
+        big = 0.25 * min(v["w"], v["h"])
+        holes = [(xy, r) for xy, r, h, *_ in (D.get("cyl") or ([], []))[0] if h and 0.8 <= r * k_paper and 2 * r * k_paper <= big]
+        tol = 0.05 / k_paper
+
+        def uniq(vals):
+            out = []
+            for val, src in sorted(vals):
+                if not out or val - out[-1][0] > tol:
+                    out.append((val, src))
+            return out
+        xs = uniq([(ox, None), (be[0], None), (be[1], None)] + [(xy[0], (xy, r)) for xy, r in holes])
+        ys = uniq([(oy, None), (be[2], None), (be[3], None)] + [(xy[1], (xy, r)) for xy, r in holes])
+        val = lambda d: "0" if abs(d) < tol else ("−" if d < 0 else "") + dual(round(abs(d) * unit_mm, 4))
+        bot, left = v["y"] + v["h"], v["x"]
+        gap = DT + 1.0
+        if mode == "ordinate":
+            px = [paper(x, oy).x for x, _ in xs]
+            tx = list(px)
+            for i in range(1, len(tx)):
+                tx[i] = max(tx[i], tx[i - 1] + gap)
+            shift = max(0, tx[-1] - px[-1]) / 2 if tx else 0
+            tx = [t_ - shift for t_ in tx]
+            for i in range(1, len(tx)):
+                tx[i] = max(tx[i], tx[i - 1] + gap)
+            for (x, src), p_, t_ in zip(xs, px, tx):
+                y0_ = paper(*src[0]).y + src[1] * k_paper + 1 if src else bot + 1
+                P.line(p_, y0_, p_, yrow - 3, W["detail"])
+                P.line(p_, yrow - 3, t_, yrow - 1, W["detail"])
+                tt = val(x - ox)
+                P.text(t_, yrow + text_width(tt) * DT / 2, tt, DT, "center", rot=True)
+            py = [paper(ox, y).y for y, _ in ys]
+            ty = list(py)
+            for i in range(1, len(ty)):
+                ty[i] = min(ty[i], ty[i - 1] - gap)
+            for (y, src), p_, t_ in zip(ys, py, ty):
+                x0_ = paper(*src[0]).x - src[1] * k_paper - 1 if src else left - 1
+                P.line(x0_, p_, xcol + 3, p_, W["detail"])
+                P.line(xcol + 3, p_, xcol + 1, t_, W["detail"])
+                tt = val(y - oy)
+                P.text(xcol, t_, tt, DT, "right")
+            return
+        o = paper(ox, oy)
+        rows_ = [(x, src) for x, src in xs if abs(x - ox) > tol]
+        for i, (x, src) in enumerate(rows_):
+            p_ = paper(x, oy).x
+            y_ = yrow + i * 7
+            y0_ = paper(*src[0]).y + src[1] * k_paper + 1 if src else bot + 1
+            ext_line(P, p_, y0_, p_, y_)
+            dimline(P, (o.x, y_), (p_, y_), val(x - ox), (0, -1))
+        if rows_:
+            ext_line(P, o.x, bot + 1, o.x, yrow + (len(rows_) - 1) * 7)
+        cols_ = [(y, src) for y, src in ys if abs(y - oy) > tol]
+        for i, (y, src) in enumerate(cols_):
+            p_ = paper(ox, y).y
+            x_ = xcol - i * 7
+            x0_ = paper(*src[0]).x - src[1] * k_paper - 1 if src else left - 1
+            ext_line(P, x0_, p_, x_, p_)
+            dimline(P, (x_, o.y), (x_, p_), val(y - oy), (-1, 0))
+        if cols_:
+            ext_line(P, left - 1, o.y, xcol - (len(cols_) - 1) * 7, o.y)
+
     def circ_of(P, v, ex):
         paper = lambda x, y: Vector((v["x"] + (x - ex[0]) * k_paper, v["y"] + (ex[3] - y) * k_paper))
         L_, s2 = ARROW
@@ -2359,14 +2806,13 @@ def run(SPEC, OUT, progress=None):
                 u = Vector((0.7071, -0.7071))
             u.normalize()
             tip = c + u * rp
-            nr = Vector((-u.y, u.x))
             if kind == "radius":
                 P.line(*c, *(tip + u * 6), W["detail"])
-                P.tri([tuple(tip), tuple(tip - u * L_ + nr * L_ * math.tan(s2)), tuple(tip - u * L_ - nr * L_ * math.tan(s2))])
+                P.head(tip.x, tip.y, math.atan2(-u.y, -u.x))
                 t = "R" + dual(r * unit_mm)
             else:
                 P.line(*tip, *(tip + u * 7), W["detail"])
-                P.tri([tuple(tip), tuple(tip + u * L_ + nr * L_ * math.tan(s2)), tuple(tip + u * L_ - nr * L_ * math.tan(s2))])
+                P.head(tip.x, tip.y, math.atan2(u.y, u.x))
                 t = "Ø" + dual(2 * r * unit_mm)
             t = deco_text(t, tol_text(tol, (r if kind == "radius" else 2 * r) * unit_mm), deco[0] if deco else None)
             boxed = t.startswith("\x01")
@@ -2407,6 +2853,63 @@ def run(SPEC, OUT, progress=None):
             P.blank(cx - tw / 2 - 0.3, elbow.y - DT - 0.8, tw + 0.6, DT)
             P.text(cx, elbow.y - DT / 2 - 0.8, t, DT, "center")
 
+    def note_homes():
+        homes = {}
+        order = [n for n in ("Face", "Dessus", "Gauche", "Droite") if n in drawn]
+        for need_seen in (True, False):
+            for nm in order:
+                key = {"Face": "front", "Dessus": "top"}.get(nm, "side")
+                for i, _xy, _t, want, seen in drawn[nm].get("notes") or []:
+                    if i not in homes and (want == key or (want == "auto" and (seen or not need_seen))):
+                        homes[i] = nm
+        return homes
+
+    def on_line(D, x, y, tol):
+        p = Vector((x, y))
+        for st in (D.get("contour") or []) + (D.get("detail") or []):
+            for a, b in zip(st, st[1:]):
+                a, b = Vector(a), Vector(b)
+                ab = b - a
+                t = 0 if ab.length_squared < 1e-18 else max(0, min(1, (p - a).dot(ab) / ab.length_squared))
+                if (a + ab * t - p).length <= tol:
+                    return True
+        return False
+
+    def notes_of(P, v, ex, top):
+        paper = lambda x, y: Vector((v["x"] + (x - ex[0]) * k_paper, v["y"] + (ex[3] - y) * k_paper))
+        homes = note_homes()
+        rows = {}
+        for i, (x, y), t, _want, _seen in sorted(drawn[v["name"]].get("notes") or [], key=lambda n: -n[1][1]):
+            if homes.get(i) != v["name"]:
+                continue
+            tip = paper(x, y)
+            sx = 1 if tip.x >= v["x"] + v["w"] / 2 else -1
+            k = rows.get(sx, 0)
+            rows[sx] = k + 1
+            elbow = tip + Vector((sx, -1)) * max(4, tip.y - top + k * (DT + 2.5))
+            tw = text_width(t) * DT
+            if sx < 0 and elbow.x - tw - 4 < planlayout.MARGIN_L + 2:
+                sx = 1
+            elif sx > 0 and elbow.x + tw + 4 > P.w - planlayout.MARGIN - 2:
+                sx = -1
+            elbow.y = max(elbow.y, planlayout.MARGIN + 2 + DT)
+            L_, s2 = ARROW
+            a = (elbow - tip).normalized()
+            nr = Vector((-a.y, a.x))
+            if on_line(drawn[v["name"]], x, y, 0.4 / k_paper):
+                P.tri([tuple(tip), tuple(tip + a * L_ + nr * L_ * math.tan(s2)), tuple(tip + a * L_ - nr * L_ * math.tan(s2))])
+            else:
+                rr = 0.5
+                ring = [(tip.x + rr * math.cos(j * math.pi / 6), tip.y + rr * math.sin(j * math.pi / 6)) for j in range(12)]
+                for j in range(12):
+                    P.tri([tuple(tip), ring[j], ring[(j + 1) % 12]])
+            P.line(*tip, *elbow, W["detail"])
+            end = elbow.x + sx * (tw + 3)
+            P.line(*elbow, end, elbow.y, W["detail"])
+            cx = elbow.x + sx * (1.5 + tw / 2)
+            P.blank(cx - tw / 2 - 0.3, elbow.y - DT - 0.8, tw + 0.6, DT)
+            P.text(cx, elbow.y - DT / 2 - 0.8, t, DT, "center")
+
     def angle_of(P, v, angs, ex):
         paper = lambda x, y: Vector((v["x"] + (x - ex[0]) * k_paper, v["y"] + (ex[3] - y) * k_paper))
         for (xo, yo), (xa, ya), (xb, yb), deg in angs:
@@ -2431,9 +2934,7 @@ def run(SPEC, OUT, progress=None):
             for t, dirn in ((t0, sg), (t0 + sweep, -sg)):
                 tip = Vector((o.x + r * math.cos(t), o.y + r * math.sin(t)))
                 tg = Vector((-math.sin(t), math.cos(t))) * (dirn if not out else -dirn)
-                bk = tip + tg * L_
-                nr = Vector((math.cos(t), math.sin(t)))
-                P.tri([tuple(tip), tuple(bk + nr * L_ * math.tan(s2)), tuple(bk - nr * L_ * math.tan(s2))])
+                P.head(tip.x, tip.y, math.atan2(tg.y, tg.x))
                 if out:
                     P.line(*tip, *(tip + tg * (L_ + 2)), W["detail"])
             val = f"{deg:.1f}".rstrip("0").rstrip(".") + "°"
@@ -2499,7 +3000,7 @@ def run(SPEC, OUT, progress=None):
                 ticks |= {round(xa, 3), round(xb, 3)}
                 continue
             for px, sg in ((xa, 1), (xb, -1)):
-                P.tri([(px, y), (px + sg * AL * math.cos(s2), y - AL * math.sin(s2)), (px + sg * AL * math.cos(s2), y + AL * math.sin(s2))])
+                P.head(px, y, 0 if sg > 0 else math.pi)
         for x in ticks:
             P.line(x - 0.9, y + 0.9, x + 0.9, y - 0.9, 0.25)
         lastv = None
@@ -2598,6 +3099,20 @@ def run(SPEC, OUT, progress=None):
             pg["views"] = [{"name": "Perspective", "x": x, "y": y, "w": w, "h": h, "plane": i, "ext": ex}
                            for i, (x, y, w, h) in enumerate(plansection.plane_cells(len(drawn["Perspective"]["planes"]), (ex[1] - ex[0]) / max(ex[3] - ex[2], 1e-9),
                                                                         planlayout.zones(sw, sh)[0], tb_x0, tb_top, planlayout.TOP))]
+        if pg.get("cams"):
+            sub = TX["cams"] + (f" · {sub}" if sub != "—" else "")
+            keys = [k_ for k_ in drawn if k_.startswith("Cam:")]
+            exs = [drawn[k_]["ext"] for k_ in keys]
+            asp = sorted((e[1] - e[0]) / max(e[3] - e[2], 1e-9) for e in exs)[len(exs) // 2] if exs else 1
+            cells = plansection.plane_cells(len(keys), asp, planlayout.zones(sw, sh)[0], tb_x0, tb_top, planlayout.TOP) if keys else []
+            sc_list = planlayout.IMPERIAL if unit == "in" else planlayout.SCALES
+            pg["views"] = []
+            for k_, (x, y, w, h), e in zip(keys, cells, exs):
+                fit = min(w / max(e[1] - e[0], 1e-9), h / max(e[3] - e[2], 1e-9)) / unit_mm
+                cs = next((x_ for x_ in sc_list if x_ <= fit * 1.0001), sc_list[-1])
+                kc = cs * unit_mm
+                vw_, vh_ = (e[1] - e[0]) * kc, (e[3] - e[2]) * kc
+                pg["views"].append({"name": k_, "x": x + (w - vw_) / 2, "y": y + (h - vh_) / 2, "w": vw_, "h": vh_, "k": kc, "cam": drawn[k_]["cam"], "scale": cs})
         if sub == "—":
             sub = ""
         if sub:
@@ -2609,10 +3124,27 @@ def run(SPEC, OUT, progress=None):
                       (("Gauche", "h"), ("Droite", "h"), ("Dessus", "v"))):
             own.add(next((c for c in cands if c[0] in here), None))
         every = bool(SPEC.get("dims_all"))
-        P.scale = None if only_persp else scale
+        P.scale = None if only_persp or pg.get("cams") else scale
         P.bom, P.bom_head = g["bom"], (g["label"], TX["ITEM"], TX["PART"], TX["QTY"], TX["TOTAL"])
         P.bom_ext = g["bom_ext"]
         ext = g["bom_ext"] or {"cols": [], "vals": {}}
+
+        def bom_cell(x, yy, room, t, c, i, bold, item=True):
+            if i and item and c - 2 in (ext.get("fin") or []) and t and t not in ("—", "") and c >= 2:
+                names = [n_ for n_ in t.replace(" …", "").split(", ") if n_]
+                w_ = room / max(len(names), 1)
+                for n_ in names:
+                    mt = bpy.data.materials.get(n_)
+                    if mt is not None:
+                        sq = [(x, yy + 0.9), (x + 2.4, yy + 0.9), (x + 2.4, yy + 3.3), (x, yy + 3.3)]
+                        P.fill([sq], mat_rgb(mt), 1.0)
+                        P.poly(sq, 0.18, closed=True)
+                    sz_ = max(1.2, min(2.5, (w_ - 3.2) / max(text_width(n_), 1e-6)))
+                    P.text(x + 3.0, yy + 3.1, n_, sz_)
+                    x += w_
+                return
+            sz = 1.8 if not i else max(1.2, min(2.5, room / max(text_width(t), 1e-6)))
+            P.text(x, yy + 3.1, t, sz, grey=not i, bold=bold)
         xcol = lambda k: ext["vals"].get(k, [])
         bhead = (TX["ITEM"], TX["PART"], *(c.upper() for c in ext["cols"]), TX["QTY"])
         blank = ("",) * len(ext["cols"])
@@ -2636,13 +3168,15 @@ def run(SPEC, OUT, progress=None):
                 P.layer = "FRAME"
             persp = v["name"] == "Perspective"
             cx = v["x"] + v["w"] / 2
-            head = TX[v["name"]]
+            camv = bool(v.get("cam"))
+            head = v["cam"].upper()[:60] if camv else TX[v["name"]]
             vkey = {"Face": "front", "Dessus": "top", "Perspective": "iso"}.get(v["name"], "side")
-            head = str((SPEC.get("view_names") or {}).get(vkey) or head)[:60]
-            ty0 = v["y"] - (0 if persp else gtop)
+            if not camv:
+                head = str((SPEC.get("view_names") or {}).get(vkey) or head)[:60]
+            ty0 = v["y"] - (0 if persp or camv else gtop)
             if btop is not None:
                 ty0 = min(ty0, btop - 1)
-            titled = persp or SPEC.get("view_titles", True)
+            titled = persp or camv or SPEC.get("view_titles", True)
             if drawn[v["name"]].get("sec"):
                 head, titled = drawn[v["name"]]["sec"].get("title") or TX["section"].format(l=drawn[v["name"]]["sec"]["label"]), True
             tint = (drawn[v["name"]].get("sec") or {}).get("color")
@@ -2668,8 +3202,8 @@ def run(SPEC, OUT, progress=None):
                 grid_of(P, v, drawn[v["name"]]["grid"], drawn[v["name"]]["ext"])
             P.layer = "FRAME"
             if titled:
-                P.text(cx, ty0 - 3, TX["iso"] if persp else TX["scale_of"].format(s=planlayout.label(scale)), 2.5, "center", grey=True)
-            if not persp:
+                P.text(cx, ty0 - 3, TX["iso"] if persp else TX["scale_of"].format(s=planlayout.label(v.get("scale") or scale)), 2.5, "center", grey=True)
+            if not persp and not camv:
                 P.layer = "DIMENSIONS"
                 extra = dims_of(P, v, *real_dims[v["name"]], every or (v["name"], "h") in own, every or (v["name"], "v") in own)
                 if ARCH:
@@ -2693,6 +3227,16 @@ def run(SPEC, OUT, progress=None):
                     manual_of(P, v, drawn[v["name"]]["manual"], drawn[v["name"]]["ext"], yc)
                 if drawn[v["name"]].get("angles"):
                     angle_of(P, v, drawn[v["name"]]["angles"], drawn[v["name"]]["ext"])
+                if drawn[v["name"]].get("ordinate"):
+                    mds_ = [((xb - xa) * k_paper, (yb - ya) * k_paper) for (xa, ya), (xb, yb), *_ in drawn[v["name"]].get("manual") or []]
+                    nv_ = sum(1 for dx, dy in mds_ if abs(dx) < 0.02 * math.hypot(dx, dy) and abs(dy) >= 1)
+                    nh_ = sum(1 for dx, dy in mds_ if math.hypot(dx, dy) >= 1 and abs(dy) < 0.02 * math.hypot(dx, dy))
+                    ordinate_of(P, v, drawn[v["name"]]["ext"], yc + 7 * nh_ + (2 if nh_ else 0) + 8, v["x"] - gtop - 8 - 7 * nv_ - (4 if nv_ else 0),
+                                drawn[v["name"]]["ordinate"])
+                if drawn[v["name"]].get("notes"):
+                    P.layer = "TEXT"
+                    notes_of(P, v, drawn[v["name"]]["ext"], (ty0 - 12) if titled else v["y"] - 5)
+                    P.layer = "DIMENSIONS"
                 P.layer = "FRAME"
         tb_w, tb_h = min(planlayout.TB_W, sw - 2 * m), planlayout.TB_H
         tx, ty = sw - m - tb_w, sh - m - tb_h - XT["inside"]
@@ -2749,11 +3293,11 @@ def run(SPEC, OUT, progress=None):
         for i in range(0, len(XT["fields"]), 4):
             P.line(tx, y, tx + tb_w, y, 0.25)
             row = XT["fields"][i:i + 4]
-            for j, (k, val) in enumerate(row):
+            for j, (k, text) in enumerate(row):
                 f, f2 = j / len(row), (j + 1) / len(row)
                 if j:
                     P.line(X(f), y, X(f), y + F_ROW, 0.25)
-                cell(f, f2, y, k.upper(), val or "—")
+                cell(f, f2, y, k.upper(), text or "—")
             y += F_ROW
         if XT["owner"]:
             P.line(tx, y, tx + tb_w, y, 0.25)
@@ -2775,8 +3319,7 @@ def run(SPEC, OUT, progress=None):
                         P.line(cx0, yy, cx0 + cw, yy, 0.35 if i == 1 or r[1] == TX["TOTAL"] and not r[0] else 0.18)
                     for c, t in enumerate(r):
                         room = cw * (cols[c + 1] - cols[c]) - 3
-                        sz = 1.8 if not i else max(1.2, min(2.5, room / max(text_width(t), 1e-6)))
-                        P.text(cx0 + cw * cols[c] + 1.5, yy + 3.1, t, sz, grey=not i, bold=bool(i) and (c == len(r) - 1 or not r[0]))
+                        bom_cell(cx0 + cw * cols[c] + 1.5, yy, room, t, c, i, bool(i) and (c == len(r) - 1 or not r[0]), bool(r[0]))
             sheets.append(P)
             continue
         yb = ty - planlayout.NOTES - 1
@@ -2805,7 +3348,7 @@ def run(SPEC, OUT, progress=None):
             if len(g["bom"]) > BOM_MAX:
                 rest = g["bom"][BOM_MAX:]
                 rows.append(("", TX["more"].format(n=len(rest)), *blank, str(sum(q for _, q in rest))))
-            rows.append(("", TX["TOTAL"], *blank, str(sum(q for _, q in g["bom"]))))
+            rows.append(("", TX["TOTAL"], *((ext.get("tot") or {}).get(j, "") for j in range(len(blank))), str(sum(q for _, q in g["bom"]))))
             top = yb - (len(rows) + 1) * REV_ROW
             P.text(tx, top - 2, TX["BOM"], 2.5, bold=True)
             P.poly([(tx, top), (tx + tb_w, top), (tx + tb_w, yb), (tx, yb)], 0.35, closed=True)
@@ -2817,8 +3360,7 @@ def run(SPEC, OUT, progress=None):
                 P.line(tx, yy, tx + tb_w, yy, 0.35 if i in (0, len(rows) - 1) else 0.18)
                 for c, t in enumerate(r):
                     room = tb_w * (cols[c + 1] - cols[c]) - 3
-                    sz = 1.8 if not i else max(1.2, min(2.5, room / max(text_width(t), 1e-6)))
-                    P.text(X(cols[c]) + 1.5, yy + 3.1, t, sz, grey=not i, bold=bool(i) and (c == len(r) - 1 or i == len(rows)))
+                    bom_cell(X(cols[c]) + 1.5, yy, room, t, c, i, bool(i) and (c == len(r) - 1 or i == len(rows)), bool(r[0]))
             yb = top - 5
         if XT["legend"]:
             top = yb - (len(XT["legend"]) + 1) * REV_ROW

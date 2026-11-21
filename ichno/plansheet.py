@@ -5,6 +5,7 @@
 import math
 import random
 
+HEAD = ["filled"]
 ARROW = [3.0, math.radians(15)]
 
 
@@ -84,6 +85,22 @@ class Sheet:
         else:
             self.line(x1, y1, x2, y2)
         for px, py, aa in ((x1, y1, a), (x2, y2, a + math.pi)):
+            self.head(px, py, aa)
+
+    def head(self, px, py, aa):
+        L, s2 = ARROW
+        k = HEAD[0]
+        if k == "oblique":
+            b, d = aa + math.pi / 4, L * 0.5
+            self.line(px - d * math.cos(b), py - d * math.sin(b), px + d * math.cos(b), py + d * math.sin(b), 0.35)
+        elif k == "dot":
+            r = 0.5
+            ring = [(px + r * math.cos(j * math.pi / 6), py + r * math.sin(j * math.pi / 6)) for j in range(12)]
+            for j in range(12):
+                self.tri([(px, py), ring[j], ring[(j + 1) % 12]])
+        elif k == "open":
+            self.poly([(px + L * math.cos(aa - s2), py + L * math.sin(aa - s2)), (px, py), (px + L * math.cos(aa + s2), py + L * math.sin(aa + s2))], 0.18)
+        else:
             self.tri([(px, py), (px + L * math.cos(aa - s2), py + L * math.sin(aa - s2)), (px + L * math.cos(aa + s2), py + L * math.sin(aa + s2))])
 
     def svg(self, layer_colors=False):
@@ -143,7 +160,7 @@ class Sheet:
         for i, it in enumerate(self.items):
             rank = 0 if it[0] == "fill" else 2 if it[0] == "text" else 1
             groups.setdefault(layer_of(i, it), []).append((rank, i, it))
-        for name in ["HATCH", "VISIBLE", "HIDDEN", "FRAME", "DIMENSIONS", "TEXT"] + [n for n in groups if n not in ("HATCH", "VISIBLE", "HIDDEN", "FRAME", "DIMENSIONS", "TEXT")]:
+        for name in ["FINISH", "HATCH", "VISIBLE", "HIDDEN", "FRAME", "DIMENSIONS", "TEXT"] + [n for n in groups if n not in ("FINISH", "HATCH", "VISIBLE", "HIDDEN", "FRAME", "DIMENSIONS", "TEXT")]:
             if name not in groups:
                 continue
             body = [elem(i, it) for _, i, it in sorted(groups[name], key=lambda g: (g[0], g[1]))]
@@ -203,7 +220,7 @@ class Sheet:
                 ops.append(f"{rgb(paper)} rg {X(x):.2f} {Y(y + h):.2f} {w * k:.2f} {h * k:.2f} re f {rgb(ink)} rg")
             elif it[0] == "image":
                 _, x, y, w, h, _img = it
-                ops.append(f"q {w * k:.2f} 0 0 {h * k:.2f} {X(x):.2f} {Y(y + h):.2f} cm /Im1 Do Q")
+                ops.append(f"q {w * k:.2f} 0 0 {h * k:.2f} {X(x):.2f} {Y(y + h):.2f} cm /{getattr(self, 'img_names', {}).get(id(_img), 'Im1')} Do Q")
             if (tint[j] or lcol(j)) and it[0] in ("poly", "tri"):
                 ops.append(INK)
         for j, it in enumerate(self.items):
@@ -277,16 +294,22 @@ def pdf(sheets, meta=None):
     objs = ["<< /Type /Catalog /Pages 2 0 R >>",
             f"<< /Type /Pages /Kids [{' '.join(f'{4 + 2 * i} 0 R' for i in range(n))}] /Count {n} >>",
             "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"]
-    img = next((it[5] for sh in sheets for it in sh.items if it[0] == "image"), None)
-    xo = f" /XObject << /Im1 {4 + 2 * n} 0 R >>" if img else ""
-    f2 = 4 + 2 * n + (1 if img else 0)
+    imgs = []
+    for sh in sheets:
+        for it in sh.items:
+            if it[0] == "image" and not any(x is it[5] for x in imgs):
+                imgs.append(it[5])
+    names = {id(im): f"Im{j + 1}" for j, im in enumerate(imgs)}
+    xo = (" /XObject << " + " ".join(f"/Im{j + 1} {4 + 2 * n + j} 0 R" for j in range(len(imgs))) + " >>") if imgs else ""
+    f2 = 4 + 2 * n + len(imgs)
     for i, sh in enumerate(sheets):
+        sh.img_names = names
         body = sh.pdf_content()
         gs = " /ExtGState << " + " ".join(f"/A{round(a * 100)} << /ca {a} >>" for a in sh.alphas) + " >>" if sh.alphas else ""
         objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {sh.w * k:.2f} {sh.h * k:.2f}] /Resources << /Font << /F1 3 0 R /F2 {f2} 0 R >>{xo}{gs} >> "
                     f"/Contents {5 + 2 * i} 0 R >>")
         objs.append(body)
-    if img:
+    for img in imgs:
         objs.append((f"/Type /XObject /Subtype /Image /Width {img['w']} /Height {img['h']} /ColorSpace /DeviceRGB "
                      "/BitsPerComponent 8 /Filter /FlateDecode", img["z"]))
     objs.append("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>")

@@ -83,7 +83,7 @@ Right-click any Ichno setting ‣ **Online Manual** (F1) opens its page in the [
 - With the free **Talos** add-on (fasteners): screws, nuts and washers drawn from their description, holes dimensioned in full (⌴ ⌵ ↧, threads ISO 6410-1), full designations in the bill of materials
 - Linked and instanced collections drawn and counted as one part
 - Fast mode for drafts of heavy models
-- Interface and drawings in English and French
+- **Interface in 6 languages** (English, French, German, Spanish, Japanese, Simplified Chinese), following Blender's language; **drawings in English, French, German or Spanish**
 
 | | |
 |---|---|
@@ -93,10 +93,9 @@ Right-click any Ichno setting ‣ **Online Manual** (F1) opens its page in the [
 ## Roadmap
 Each version ships **when it is ready**, no fixed dates; the order may change.
 
-- **Now — 1.0.7**: manual and angle dimensions, Ø, R and □ symbols, hole dimensions and spacing, centre lines, 45° chamfers, the drawing viewed inside Blender, Talos fasteners
-- **Next — 1.0.8**: notes with leaders, dimension styles, revision table, views from a camera, shaded views, material colours on the drawing
-- **Then — 1.0.9**: country setting, first national update for Japan (JIS standard, Japanese interface and drawings)
-- **Later**: more countries (DIN, GB/T, ASME Y14.1, Spanish, Portuguese) and more languages
+- **Now — 1.0.9**: language pack (interface in 6 languages, drawings in 4), leader notes, dimension style, camera views, material colours, shaded isometric view
+- **Next — 1.1.0**: country setting, first national update for Japan (JIS standard, Japanese and Chinese on the drawings)
+- **Later**: more countries (DIN, GB/T, ASME Y14.1) and more languages
 
 Missing something for your drawings? Open a [feature request](../../issues/new/choose).
 

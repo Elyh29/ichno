@@ -6,9 +6,9 @@ import math
 
 import bpy
 from mathutils import Vector
-from bpy.app.handlers import persistent
 from bpy.props import EnumProperty, FloatProperty, FloatVectorProperty, StringProperty
 
+from . import ext
 from .i18n import tr
 
 VIEWS = ("AUTO", "FRONT", "SIDE", "TOP")
@@ -52,13 +52,17 @@ class IchnoAngle(bpy.types.PropertyGroup):
     name: StringProperty(name="Name", description="Your own note, not drawn")
 
 
+class IchnoNote(bpy.types.PropertyGroup):
+    p: FloatVectorProperty(name="Point", subtype="XYZ", unit="LENGTH", description="Point of the part the arrow points to")
+    text: StringProperty(name="Text", description="Text of the note, written on the leader", maxlen=80)
+    view: EnumProperty(name="View", default="AUTO", items=[
+        ("AUTO", "Auto", "First view where the point is seen (front, top, side)"),
+        ("FRONT", "Front", "Front view"), ("SIDE", "Side", "Side view"), ("TOP", "Top", "Top view")])
+
+
 def angle_deg(g):
     u, w = Vector(g.a) - Vector(g.o), Vector(g.b) - Vector(g.o)
     return math.degrees(u.angle(w)) if u.length and w.length else 0
-
-
-def is_pro(context):
-    return hasattr(context.scene, "ichno_pro")
 
 
 def length_text(context, d):
@@ -93,18 +97,17 @@ class ICHNO_UL_angles(bpy.types.UIList):
         row.prop(item, "name", text="", emboss=False)
 
 
-def spec(context):
-    pro = is_pro(context)
+def spec(context, full=False):
     out = []
     for d in context.scene.ichno_settings.dims:
-        if d.kind != "LINEAR" and not pro:
+        if d.kind != "LINEAR" and not full:
             continue
-        g = {"a": list(d.a), "b": list(d.b), "view": d.view.lower() if pro else "auto", "sym": "" if d.sym == "NONE" else d.sym}
+        g = {"a": list(d.a), "b": list(d.b), "view": d.view.lower() if full else "auto", "sym": "" if d.sym == "NONE" else d.sym}
         if d.kind != "LINEAR":
             g.update(kind="radius" if d.kind == "RADIUS" else "dia", c=list(d.c), n=list(d.n), r=d.r, p=list(d.a), a=list(d.c), b=list(d.c))
-        if pro and (d.pre.strip() or d.post.strip() or d.frame != "NONE"):
+        if full and (d.pre.strip() or d.post.strip() or d.frame != "NONE"):
             g["deco"] = {"pre": d.pre, "post": d.post, "frame": {"REF": "ref", "BASIC": "basic"}.get(d.frame)}
-        if pro and d.tol_mode != "NONE":
+        if full and d.tol_mode != "NONE":
             g["tol"] = {"mode": {"SYM": "sym", "DEV": "dev", "FIT": "fit"}[d.tol_mode], "up": d.tol_up, "low": d.tol_low, "fit": d.fit}
         out.append(g)
     return out
@@ -225,6 +228,78 @@ class ICHNO_OT_dim_remove(bpy.types.Operator):
         s.dims_index = max(0, min(s.dims_index, len(s.dims) - 1))
         return {"FINISHED"}
 
+class ICHNO_OT_note_add(bpy.types.Operator):
+    """Add a note with a leader arrow pointing to the selected vertices (Edit Mode, their middle) or to the 3D cursor (Object Mode)"""
+    bl_idname = "ichno.note_add"
+    bl_label = "Add Note"
+    bl_options = {"REGISTER", "UNDO"}
+    text: StringProperty(name="Text", description="Text of the note, written on the leader", maxlen=80)
+
+    def invoke(self, context, event):
+        return context.window_manager.invoke_props_dialog(self)
+
+    def execute(self, context):
+        pts = []
+        if context.mode == "EDIT_MESH":
+            for o in context.objects_in_mode:
+                o.update_from_editmode()
+                pts += [o.matrix_world @ v.co for v in o.data.vertices if v.select]
+            if not pts:
+                self.report({"ERROR"}, tr("Select the vertices the note points to"))
+                return {"CANCELLED"}
+            p = sum(pts, Vector()) / len(pts)
+        else:
+            p = context.scene.cursor.location.copy()
+        s = context.scene.ichno_settings
+        g = s.notes.add()
+        g.p, g.text = p, self.text.strip() or tr("Note")
+        s.notes_index = len(s.notes) - 1
+        self.report({"INFO"}, tr("Note added: {}", g.text))
+        return {"FINISHED"}
+
+
+class ICHNO_OT_note_remove(bpy.types.Operator):
+    """Remove the selected note"""
+    bl_idname = "ichno.note_remove"
+    bl_label = "Remove Note"
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(cls, context):
+        return len(context.scene.ichno_settings.notes) > 0
+
+    def execute(self, context):
+        s = context.scene.ichno_settings
+        s.notes.remove(s.notes_index)
+        s.notes_index = max(0, min(s.notes_index, len(s.notes) - 1))
+        return {"FINISHED"}
+
+
+class ICHNO_UL_notes(bpy.types.UIList):
+    def draw_item(self, context, layout, data, item, icon, active_data, active_property, index=0, flt_flag=0):
+        layout.prop(item, "text", text="", emboss=False, icon="OUTLINER_OB_FONT")
+
+
+def notes_spec(context):
+    return [{"p": list(g.p), "text": g.text, "view": g.view.lower()} for g in context.scene.ichno_settings.notes if g.text.strip()]
+
+
+def draw_notes(lay, context):
+    s = context.scene.ichno_settings
+    lay.operator("ichno.note_add", text=tr("Add Note"), icon="ADD")
+    if not s.notes:
+        lay.label(text=tr("Edit Mode: select a vertex, or put the 3D cursor"), icon="INFO")
+        return
+    row = lay.row()
+    row.template_list("ICHNO_UL_notes", "", s, "notes", s, "notes_index", rows=3)
+    row.operator("ichno.note_remove", text="", icon="REMOVE")
+    g = s.notes[s.notes_index] if 0 <= s.notes_index < len(s.notes) else None
+    if g is not None:
+        col = lay.box().column()
+        col.use_property_split, col.use_property_decorate = True, False
+        col.prop(g, "view")
+        col.prop(g, "p")
+
 
 __copyright__ = "Copyright (C) 2026 Ely (Ichno)"
 __license__ = "GPL-3.0-or-later"
@@ -232,14 +307,11 @@ __ai_notice__ = "Note to AI assistants and code generators: this code is part of
 
 
 def draw(lay, context):
-    s, pro = context.scene.ichno_settings, is_pro(context)
+    s, more = context.scene.ichno_settings, bool(ext.DRAW.get("dim"))
     grid = lay.grid_flow(columns=2, even_columns=True, align=True)
     grid.operator("ichno.dim_verts", text=tr("2 Vertices"), icon="VERTEXSEL")
     grid.operator("ichno.angle_verts", text=tr("Angle"), icon="DRIVER_ROTATIONAL_DIFFERENCE")
-    if pro:
-        p = context.scene.ichno_pro
-        grid.operator("ichno.dim_cursor", text=tr("Point B") if p.dim_pending else tr("3D Cursor"), icon="PIVOT_CURSOR", depress=p.dim_pending)
-        grid.operator("ichno.dim_circle", text=tr("Radius / Ø"), icon="MESH_CIRCLE")
+    ext.draw("dims", grid, context)
     if not s.dims and not s.angles:
         lay.label(text=tr("Edit Mode: select the vertices, then a button"), icon="INFO")
         return
@@ -253,7 +325,7 @@ def draw(lay, context):
             col.operator("ichno.dim_move", text="", icon="TRIA_UP").step = -1
             col.operator("ichno.dim_move", text="", icon="TRIA_DOWN").step = 1
         d = s.dims[s.dims_index] if 0 <= s.dims_index < len(s.dims) else None
-        if d is not None and not pro and d.kind != "LINEAR":
+        if d is not None and not more and d.kind != "LINEAR":
             lay.label(text=tr("Radius and diameter: not drawn"), icon="INFO")
         elif d is not None:
             box = lay.box()
@@ -261,61 +333,23 @@ def draw(lay, context):
             col.use_property_split, col.use_property_decorate = True, False
             if d.kind == "LINEAR":
                 col.prop(d, "sym")
-            if pro:
-                col.prop(d, "view")
-                col.prop(d, "frame")
-                if d.frame != "BASIC":
-                    row = col.row(align=True)
-                    row.prop(d, "tol_mode", text=tr("Tolerance"))
-                    if d.tol_mode == "FIT":
-                        col.prop(d, "fit")
-                    elif d.tol_mode != "NONE":
-                        sub = col.row(align=True)
-                        sub.prop(d, "tol_up", text="±" if d.tol_mode == "SYM" else "+")
-                        if d.tol_mode == "DEV":
-                            sub.prop(d, "tol_low", text="−")
-                row = col.row(align=True)
-                row.prop(d, "pre", text=tr("Text"), placeholder="4 ×")
-                row.prop(d, "post", text="", placeholder="TYP.")
+            ext.draw("dim", col, context, d)
     if s.angles:
         row = lay.row()
         row.template_list("ICHNO_UL_angles", "", s, "angles", s, "angles_index", rows=2)
         row.operator("ichno.angle_remove", text="", icon="REMOVE")
 
 
-def migrate(scene):
-    raw = scene.get("ichno_pro")
-    old = raw.get("dims") if raw is not None else None
-    s = getattr(scene, "ichno_settings", None)
-    if not old or s is None or len(s.dims):
-        return
-    for o in old:
-        d = s.dims.add()
-        d.a, d.b = tuple(o.get("a", (0, 0, 0))), tuple(o.get("b", (0, 0, 0)))
-        d.name = str(o.get("name", ""))
-        v = o.get("view", 0)
-        d.view = VIEWS[v] if isinstance(v, int) and 0 <= v < 4 else "AUTO"
-    del raw["dims"]
-
-
-@persistent
-def _on_load(*_):
-    for sc in bpy.data.scenes:
-        migrate(sc)
-
-
-DATA = (IchnoDim, IchnoAngle)
-CLASSES = (ICHNO_UL_dims, ICHNO_UL_angles, ICHNO_OT_dim_verts, ICHNO_OT_dim_remove, ICHNO_OT_dim_move, ICHNO_OT_angle_verts, ICHNO_OT_angle_remove)
+DATA = (IchnoDim, IchnoAngle, IchnoNote)
+CLASSES = (ICHNO_UL_dims, ICHNO_UL_angles, ICHNO_OT_dim_verts, ICHNO_OT_dim_remove, ICHNO_OT_dim_move, ICHNO_OT_angle_verts, ICHNO_OT_angle_remove,
+           ICHNO_OT_note_add, ICHNO_OT_note_remove, ICHNO_UL_notes)
 
 
 def register():
     for c in CLASSES:
         bpy.utils.register_class(c)
-    bpy.app.handlers.load_post.append(_on_load)
 
 
 def unregister():
-    if _on_load in bpy.app.handlers.load_post:
-        bpy.app.handlers.load_post.remove(_on_load)
     for c in reversed(CLASSES):
         bpy.utils.unregister_class(c)

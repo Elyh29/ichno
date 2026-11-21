@@ -18,6 +18,8 @@ from gpu_extras.batch import batch_for_shader
 from mathutils import Matrix
 from mathutils.geometry import tessellate_polygon
 
+from . import ext
+
 WS = "Ichno"
 QUALITY = {"DRAFT": 100, "NORMAL": 200, "HIGH": 300}
 MAX_PX = 8000
@@ -568,43 +570,6 @@ class ICHNO_OT_viewer_goto(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class ICHNO_OT_viewer_compare(bpy.types.Operator):
-    bl_idname = "ichno.viewer_compare"
-    bl_label = "Compare with…"
-    bl_description = "Show another drawing (or another revision) on the right of this one, sheet by sheet, with the texts and values that differ"
-    filepath: bpy.props.StringProperty(subtype="FILE_PATH")
-    filter_glob: bpy.props.StringProperty(default="*.pdf;*.svg", options={"HIDDEN"})
-
-    @classmethod
-    def poll(cls, context):
-        return bool(_state["pages"]) and hasattr(context.scene, "ichno_pro")
-
-    def invoke(self, context, event):
-        self.filepath = os.path.dirname(_state["pdf"]) + os.sep
-        context.window_manager.fileselect_add(self)
-        return {"RUNNING_MODAL"}
-
-    def execute(self, context):
-        pages = pages_of(self.filepath)
-        if not pages:
-            self.report({"WARNING"}, "No SVG file next to this drawing (Ichno writes one per sheet)")
-            return {"CANCELLED"}
-        _state.update(cmp=pages, cmp_pdf=self.filepath, images={})
-        _redraw(context)
-        return {"FINISHED"}
-
-
-class ICHNO_OT_viewer_compare_stop(bpy.types.Operator):
-    bl_idname = "ichno.viewer_compare_stop"
-    bl_label = "Stop Comparing"
-    bl_description = "Show the drawing alone again"
-
-    def execute(self, context):
-        _state.update(cmp=[], cmp_pdf="", images={}, diff=None)
-        _redraw(context)
-        return {"FINISHED"}
-
-
 class ICHNO_PT_viewer(bpy.types.Panel):
     bl_space_type, bl_region_type, bl_category, bl_label = "IMAGE_EDITOR", "UI", "Ichno", "Ichno Viewer"
 
@@ -650,27 +615,7 @@ class ICHNO_PT_viewer(bpy.types.Panel):
                 if ic:
                     cell.template_icon(icon_value=ic, scale=4.5)
                 cell.operator(ICHNO_OT_viewer_goto.bl_idname, text=str(i + 1), depress=i == _state["page"]).index = i
-        if hasattr(context.scene, "ichno_pro"):
-            box = lay.box()
-            if _state["cmp"]:
-                row = box.row(align=True)
-                row.label(text="Right: " + os.path.splitext(os.path.basename(_state["cmp_pdf"]))[0], icon="ARROW_LEFTRIGHT", translate=False)
-                row.operator(ICHNO_OT_viewer_compare_stop.bl_idname, text="", icon="X")
-                d = _state.get("diff")
-                if d is not None:
-                    a, b = d
-                    if not a and not b:
-                        box.label(text="Same texts and values on both sheets", icon="CHECKMARK")
-                    for title, vals in (("Only on the left", a), ("Only on the right", b)):
-                        if vals:
-                            col = box.column(align=True)
-                            col.label(text=f"{title} ({len(vals)})")
-                            for v in vals[:12]:
-                                col.label(text="   " + v, translate=False)
-                            if len(vals) > 12:
-                                col.label(text=f"   … +{len(vals) - 12}", translate=False)
-            else:
-                box.operator(ICHNO_OT_viewer_compare.bl_idname, icon="ARROW_LEFTRIGHT")
+        ext.draw("viewer", lay, context)
         if _state["layers"]:
             box = lay.box()
             row = box.row()
@@ -756,8 +701,8 @@ def _overlay():
 _handles = []
 
 CLASSES = (IchnoViewerSettings, ICHNO_OT_viewer_view, ICHNO_OT_viewer_make_view, ICHNO_OT_viewer_page, ICHNO_OT_viewer_layer,
-           ICHNO_OT_viewer_zoom, ICHNO_OT_viewer_save_png, ICHNO_OT_viewer_back, ICHNO_OT_viewer_goto, ICHNO_OT_viewer_compare,
-           ICHNO_OT_viewer_compare_stop, ICHNO_PT_viewer, ICHNO_PT_viewer_layers)
+           ICHNO_OT_viewer_zoom, ICHNO_OT_viewer_save_png, ICHNO_OT_viewer_back, ICHNO_OT_viewer_goto,
+           ICHNO_PT_viewer, ICHNO_PT_viewer_layers)
 
 
 def register():

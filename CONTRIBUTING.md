@@ -17,5 +17,8 @@ Ichno follows ISO and ASME drafting standards: please mention the standard if yo
 - Open an issue before a large change, so we can agree on the approach.
 - Keep the add-on compatible with Blender 4.3 to 5.2 (Python 3.11: no nested identical quotes in f-strings).
 - extensions.blender.org rules apply: no `sys.path` / `sys.modules` changes, no `threading` or `queue`, no network access.
-- New interface texts need a French translation in `ichno/i18n.py`.
+- New interface texts need their translations in the language pack, `ichno/lang/<code>.json` (one file per language).
+
+## Translate Ichno
+Each language is one file in `ichno/lang/`: the interface texts (`"ui"`: context, English, translation) and the texts written on the drawing (`"plan"`). Copy `fr.json`, translate the third column and the `"plan"` values, keep every `{}` placeholder, and open a pull request or attach the file to an issue. A missing text stays in English.
 - Contributions are accepted under the GPL-3.0-or-later license.

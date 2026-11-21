@@ -190,7 +190,7 @@ def layout(dims, aspect, sheet="A3", land=True, scale="auto", scales=SCALES, lan
         if not dims:
             p = alone("Perspective", aspect, 1, sheet, land, True) if aspect else None
             if not p:
-                raise ValueError(MSG.get(lang, MSG["fr"])["big"].format(s="—"))
+                raise ValueError((MSG["fr"] if lang == "fr" else MSG.get(lang, MSG["en"]))["big"].format(s="—"))
             return {"scale": 1, "pages": [p], "note": ""}
         return _layout(dims, aspect, sheet, land, scale, scales, lang)
     finally:
@@ -198,7 +198,7 @@ def layout(dims, aspect, sheet="A3", land=True, scale="auto", scales=SCALES, lan
 
 
 def _layout(dims, aspect, sheet, land, scale, scales, lang):
-    M = MSG.get(lang, MSG["fr"])
+    M = (MSG["fr"] if lang == "fr" else MSG.get(lang, MSG["en"]))
     sw, sh = sheet_size(sheet, land)
     if scale in (None, "", "auto"):
         for s in scales:

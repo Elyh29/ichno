@@ -33,11 +33,9 @@ try:
                       plansection=load("plansection", plansheet=sheet))
     with open(argv[1], encoding="utf-8") as f:
         SPEC = json.load(f)
-    if SPEC.get("dxf") and os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pro", "dxf.py")):
-        dxf = load("pro/dxf")
-        planengine.EXTRA_OUTPUTS.append(lambda sheets, folder, name: dxf.write(sheets, folder, name, SPEC.get("dxf_real", True)))
-    if SPEC.get("bom_files") and os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pro", "bom.py")):
-        planengine.EXTRA_OUTPUTS.append(load("pro/bom").write)
+    for rel in SPEC.get("plugins", []):
+        if os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), rel + ".py")):
+            load(rel).attach(planengine, SPEC, load)
     res = {"ok": True, **planengine.run(SPEC, OUT, progress)}
 except BaseException as e:
     traceback.print_exc()

@@ -18,7 +18,7 @@ import bpy
 HANDLE_WORDS = re.compile(r"handle|knob|pull\b|poign|bouton|griff|tirette|maniglia|pomo|tirador", re.I)
 
 from .i18n import drawing_lang, rpt, tr
-from . import chains, dims, section, titleblock
+from . import chains, dims, ext, section, titleblock
 from .sheets import bom_objects, objects_to_draw, problems, sheet_objects, sheet_views
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -136,6 +136,13 @@ def start(context):
     spec["manual_dims"] = dims.spec(context)
     spec["holes"] = {"axes": s.hole_axes, "dims": s.hole_dims, "chamfers": s.chamfer_dims}
     spec["angle_dims"] = [{"o": list(g.o), "a": list(g.a), "b": list(g.b)} for g in s.angles]
+    spec["notes"] = dims.notes_spec(context)
+    spec["finish"] = s.finish
+    spec["iso_shade"] = s.iso_shade.lower()
+    if s.cam_views:
+        spec["cameras"] = sorted(o.name for o in context.scene.objects if o.type == "CAMERA" and o.data.type == "ORTHO" and o.visible_get())
+    spec["dim_style"] = {"text": None if s.dim_text == "AUTO" else float(s.dim_text), "head": s.dim_head.lower(),
+                         "decimals": None if s.dim_decimals == "AUTO" else int(s.dim_decimals), "trim": s.dim_trim, "unit": s.dim_unit}
     if s.overall_body:
         skip = {o.name for o in s.overall_skip.all_objects} if s.overall_skip else set()
         skip |= {n for n in names if HANDLE_WORDS.search(n)}
@@ -151,15 +158,8 @@ def start(context):
         if empty:
             shutil.rmtree(tmp, ignore_errors=True)
             return rpt("Sheet “{}”: {}", empty[0], tr("nothing to draw (check Objects)"))
-    pro = getattr(context.scene, "ichno_pro", None)
-    if pro:
-        spec["hole_table"] = pro.hole_table
-        spec["dxf"], spec["dxf_real"], spec["bom_files"] = pro.dxf, pro.dxf_real, pro.bom_files and (pro.bom_csv or pro.bom_xlsx)
-        if pro.balloons != "NONE" and s.bom_by != "none":
-            spec["balloons"] = {"views": [pro.balloons.lower()], "straight": pro.balloon_straight}
-        if pro.bom_extra and "bom" in spec:
-            from .pro import bomcols
-            spec["bom"]["cols"] = bomcols.spec(pro, spec.get("lang", "en"))
+    for f in ext.SPEC:
+        f(context, spec)
     with open(os.path.join(tmp, "spec.json"), "w", encoding="utf-8") as f:
         json.dump(spec, f, ensure_ascii=False)
     cmd = [bpy.app.binary_path, "-b", blend, "--factory-startup", "--disable-autoexec", "-noaudio",
@@ -170,8 +170,9 @@ def start(context):
     folder = output_folder(s)
     if s.subfolder:
         folder = os.path.join(folder, re.sub(r'[<>:"/\\|?*]+', "-", spec["name"]).strip(" .") or "plan")
-    pro = getattr(context.scene, "ichno_pro", None)
-    want = {".pdf": s.out_pdf, ".svg": s.out_svg, "-bom.csv": bool(pro and pro.bom_csv), "-bom.xlsx": bool(pro and pro.bom_xlsx)}
+    want = {".pdf": s.out_pdf, ".svg": s.out_svg}
+    for f in ext.WANTED:
+        want.update(f(context))
     _job.update(proc=proc, tmp=tmp, out=out, pos=0, log=[], cancel=False, folder=folder, want=want,
                 open=s.open_pdf and s.on_done == "PDF" and s.out_pdf, view=s.open_pdf and s.on_done == "VIEW" and s.out_svg)
     job.running, job.progress, job.message = True, 0, tr("Starting…")

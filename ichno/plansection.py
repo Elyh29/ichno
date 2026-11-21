@@ -35,7 +35,7 @@ def parse(specs, views, vmap, lo, hi, ctr, colored, warnings, TX):
             warnings.append(TX["sec_out"].format(l=lab))
         col = (tuple(sx["color"])[:3] if sx.get("color") else SEC_COLORS[len(secs) % len(SEC_COLORS)]) if colored else None
         secs[nm] = {"label": lab, "p0": ctr + sd * (depth - ctr.dot(sd)), "d": sd, "hatch": min(max(float(sx.get("hatch") or 3), 0.7), 10), "color": col,
-                   "solid": "auto" if sx.get("solid") == "auto" else bool(sx.get("solid")), "title": str(sx.get("title") or "")[:60], "noline": bool(sx.get("noline")), "on_plan": bool(sx.get("on_plan")), "over": float(sx.get("over") or 0)}
+                   "solid": "auto" if sx.get("solid") == "auto" else bool(sx.get("solid")), "title": str(sx.get("title") or "")[:60], "noline": bool(sx.get("noline")), "on_plan": bool(sx.get("on_plan")), "over": float(sx.get("over") or 0), "half": bool(sx.get("half"))}
     return secs
 
 
@@ -258,6 +258,20 @@ def hatch_lines(loops, angle, step):
                 out.append(((a * ca - y * sa, a * sa + y * ca), (b * ca - y * sa, b * sa + y * ca)))
         y += step
     return out
+
+
+def clip_half(lp, xs, right=True):
+    inside_ = (lambda q: q[0] >= xs) if right else (lambda q: q[0] <= xs)
+    out = []
+    for i in range(len(lp)):
+        a, b = lp[i - 1], lp[i]
+        ia, ib = inside_(a), inside_(b)
+        if ia != ib:
+            t = (xs - a[0]) / (b[0] - a[0])
+            out.append((xs, a[1] + (b[1] - a[1]) * t))
+        if ib:
+            out.append(tuple(b))
+    return out if len(out) >= 3 else []
 
 
 def loop_area(lp):

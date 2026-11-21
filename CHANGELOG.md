@@ -2,6 +2,29 @@
 
 All notable changes to Ichno. Each version ships when it is ready.
 
+## 1.0.9 — 2026-11-21
+
+### Languages
+- Language pack: the interface in English, French, German, Spanish, Japanese and Simplified Chinese, following Blender's language; drawings in English, French, German or Spanish (Style ‣ Drawing Language, Auto = Blender's language). One file per language in `ichno/lang/`
+- Spanish translation by Oxervision, thank you!
+
+### Annotations
+- Leader notes: a text linked by a leader line to a point of the part, picked in Edit Mode or at the 3D cursor; arrow on an edge, dot on a surface (ISO 128-22); on the first view where the point is seen, or on the chosen view
+- Dimension style: text height (2.5 / 3.5 / 5 mm), terminators (filled or open arrows, oblique strokes, dots), decimal places, trailing zeros removed, unit after each dimension
+
+### Views
+- Camera views: every orthographic camera of the scene becomes a view framed by the camera and titled with its name (partial, inclined or auxiliary views), on a page of its own, at the largest standard scale that fits
+- Material colours: every visible face filled with the colour of its material under the lines, lightly shaded; vectors in the PDF and SVG (FINISH layer)
+- Shaded isometric view: Lines, Shaded (Workbench render) or Shaded + Lines; the PDF now holds several images
+
+### Fixes
+- Hole dimensions on parts made with booleans: hole centres no longer shifted by the vertices the boolean adds (no more "5 × Ø7" for 4 holes), a bore split in pieces dimensioned once, no "0.00 × 45°" chamfer
+- A tube (cylinder and bore on the same axis) no longer gets two overlapping axes drawn as a solid line
+
+## 1.0.8 — 2026-11-16
+- Fixed: drawings failing ("'str' object is not callable") with a custom field in the title block, screw holes dimensioned and several sheets
+- Release checks: every setting drawn in the interface, and a real click on Make Plan, on each Blender version
+
 ## 1.0.7 — 2026-11-12
 
 ### Annotations

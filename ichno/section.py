@@ -15,7 +15,7 @@ from gpu_extras.batch import batch_for_shader
 from mathutils import Matrix, Vector
 from mathutils.geometry import tessellate_polygon
 
-from . import planengine as pe, plansection
+from . import ext, planengine as pe, plansection
 from .i18n import rpt, tr
 
 VIEW_PROP = {"front": "view_front", "side": "view_side", "top": "view_top"}
@@ -608,6 +608,7 @@ def draw(lay, context):
         row = box_.row(align=True)
         row.prop(cut, "letter")
         row.prop(cut, "hatch")
+        ext.draw("cut", box_, context, cut)
         lt = cut.letter.strip().upper()
         if sum(c.letter.strip().upper() == lt for c in sec.cuts) > 1:
             box_.label(text=tr("Letter {} used twice", lt), icon="ERROR", translate=False)

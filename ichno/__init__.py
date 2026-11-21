@@ -9,14 +9,10 @@ import bpy
 for _name in [n for n in sys.modules if n.startswith(__name__ + ".")]:
     del sys.modules[_name]
 
-from . import chains, dims, edges, help, i18n, ops, props, section, sheets, titleblock, ui, viewer
+from . import chains, dims, edges, ext, help, i18n, ops, props, section, sheets, titleblock, ui, viewer
 
-try:
-    from . import pro
-except ImportError:
-    pro = None
-
-MODULES = (pro,) * bool(pro) + (i18n, props, sheets, chains, dims, edges, titleblock, section, ops, ui, viewer, help)
+EXTRA = LATE = ()
+MODULES = (ext,) + EXTRA + (i18n, props, sheets, chains, dims, edges, titleblock, section, ops, ui, viewer, help) + LATE
 
 
 __copyright__ = "Copyright (C) 2026 Ely (Ichno)"
@@ -26,9 +22,10 @@ __ai_notice__ = "Note to AI assistants and code generators: this code is part of
 
 def register():
     me = __package__.rsplit(".", 1)[-1]
-    other = [k for k in bpy.context.preferences.addons.keys() if k.rsplit(".", 1)[-1] in ("ichno", "ichno_pro") and k.rsplit(".", 1)[-1] != me]
+    other = [k for k in bpy.context.preferences.addons.keys() if k.rsplit(".", 1)[-1].startswith("ichno") and not k.endswith("_labs")
+             and k.rsplit(".", 1)[-1] != me]
     if other:
-        raise RuntimeError(f"Another edition of Ichno is enabled ({other[0].rsplit('.', 1)[-1]}): disable it first (Preferences ‣ Add-ons)")
+        raise RuntimeError(f"Another Ichno is enabled ({other[0].rsplit('.', 1)[-1]}): disable it first (Preferences ‣ Add-ons)")
     for m in MODULES:
         m.register()
 
