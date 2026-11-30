@@ -2,6 +2,28 @@
 
 All notable changes to Ichno. Each version ships when it is ready.
 
+## 1.1.1 — 2026-11-30
+- Chinese and Japanese readable everywhere and still editable: the Chinese or Japanese font of your system (Microsoft YaHei, SimHei, Yu Gothic, Meiryo, STHeiti, Noto…) is embedded in the PDF and the SVG, reduced to the characters of the drawing (a few KB); the text stays real text (edit, copy, search) and shows the same in every PDF reader, browser, phone or printer, with no font to install. A character that no font of the system has is drawn as outlines from the font that ships with Blender. Simplified Chinese characters used to show as "?" or were left out (#3)
+- Open Last Plan button: Alt+click opens the folder of the drawing (#3)
+
+## 1.1.0 — 2026-11-29
+
+### Countries and standards
+- Country setting (Views ‣ Country: International, United States, Japan, France): sets the projection, the unit, the standard and the language of the drawing in one click; each one can still be changed afterwards
+- Japan (JIS B 0001): third angle projection with ISO-style dimensions, millimetres, date as year/month/day, JIS B 0405 / B 0419 general tolerances in the title block
+- France (NF EN ISO 128, 5457, 7200): first angle projection, millimetres, drawing in French with a decimal comma, date as day/month/year, ISO 2768 general tolerances
+- Three standards to choose from (Views ‣ Standard: ISO, ASME, JIS), whatever the country; Auto follows the country, otherwise the projection as before
+- Setting the country back to International restores the first angle projection and millimetres
+
+### Languages
+- Drawings in Japanese (Style ‣ Drawing Language ‣ Japanese, or Auto with the Japan country): standard Japanese PDF font (not embedded, no extra megabytes; Latin text stays in Helvetica), the system's Japanese fonts in the SVG; long notes wrap between characters, punctuation never starts a line; bill of materials columns in Japanese
+
+### Other
+- A little faster on heavy models (line computation and PDF writing), same drawings
+- Code reorganised (`engine/`, `ui/`, `lang/`); nothing changes in use
+- Removed: support for the Talos fasteners add-on (Talos is on hold)
+- Drawings made with the other countries are unchanged, byte for byte
+
 ## 1.0.9 — 2026-11-21
 
 ### Languages

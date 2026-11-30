@@ -15,7 +15,7 @@ or to open in Illustrator, Inkscape, Affinity or a CAD tool.
 - **Recommended:** Blender ‣ Edit ‣ Preferences ‣ Get Extensions, search for **Ichno** (updates are then automatic).
 - Or download the zip from [Releases](../../releases) and use *Install from Disk*.
 
-Requires Blender 4.3 or newer (tested up to 5.2). Windows, macOS and Linux.
+Requires Blender 4.3 or newer (tested up to 5.3). Windows, macOS and Linux.
 
 ## Quick start
 1. 3D Viewport ‣ Sidebar (N) ‣ **Ichno** tab.
@@ -47,7 +47,8 @@ Right-click any Ichno setting ‣ **Online Manual** (F1) opens its page in the [
 ![Cutting planes page: one isometric view per plane, cut, in the colour of its section](images/cutting-planes.png)
 
 ### Dimensions and tolerances
-- **ISO or ASME** dimensioning: text placement, arrowheads and extension lines follow each standard
+- **Country setting** (International, United States, Japan, France): projection, unit, standard and language of the drawing in one click
+- **ISO, ASME or JIS** dimensioning: text placement, arrowheads and extension lines follow each standard
 - Overall dimensions, each shown once (width and height on the front view, depth on the side view), in mm, cm, m or inches
 - **ISO small dimensions**: text and arrows moved outside when they don't fit (ISO 129-1)
 - Dual dimensioning, e.g. `254.0 [10.00"]`
@@ -80,10 +81,9 @@ Right-click any Ichno setting ‣ **Online Manual** (F1) opens its page in the [
 ### Practical
 - **Viewer inside Blender**: the drawing sheet by sheet, thumbnails, layers on/off, save a sheet as PNG
 - **SVG with layers** (VISIBLE, HIDDEN, DIMENSIONS, TEXT, FRAME): Inkscape layers, named groups in Illustrator and Affinity, optional layer colours
-- With the free **Talos** add-on (fasteners): screws, nuts and washers drawn from their description, holes dimensioned in full (⌴ ⌵ ↧, threads ISO 6410-1), full designations in the bill of materials
 - Linked and instanced collections drawn and counted as one part
 - Fast mode for drafts of heavy models
-- **Interface in 6 languages** (English, French, German, Spanish, Japanese, Simplified Chinese), following Blender's language; **drawings in English, French, German or Spanish**
+- **Interface in 6 languages** (English, French, German, Spanish, Japanese, Simplified Chinese), following Blender's language; **drawings in English, French, German, Spanish or Japanese** (Chinese text printed too)
 
 | | |
 |---|---|
@@ -93,9 +93,8 @@ Right-click any Ichno setting ‣ **Online Manual** (F1) opens its page in the [
 ## Roadmap
 Each version ships **when it is ready**, no fixed dates; the order may change.
 
-- **Now — 1.0.9**: language pack (interface in 6 languages, drawings in 4), leader notes, dimension style, camera views, material colours, shaded isometric view
-- **Next — 1.1.0**: country setting, first national update for Japan (JIS standard, Japanese and Chinese on the drawings)
-- **Later**: more countries (DIN, GB/T, ASME Y14.1) and more languages
+- **Now — 1.1.1**: country setting (International, United States, Japan, France), ISO / ASME / JIS standards, drawings in Japanese, Chinese text in the PDF
+- **Next**: more countries (DIN, GB/T) and more languages on the drawings
 
 Missing something for your drawings? Open a [feature request](../../issues/new/choose).
 
