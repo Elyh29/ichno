@@ -222,13 +222,13 @@
 ],
 [
 "*",
-"Drawing rules that differ between ISO and ASME: dimension text, arrows, extension line gap, filing margin, tolerance label",
-"ISO と ASME で異なる製図規則：寸法数値、矢印、寸法補助線のすき間、とじしろ、公差の表記"
+"Drawing rules that differ between ISO, ASME and JIS: dimension text, arrows, extension line gap, filing margin, tolerance label",
+"ISO・ASME・JIS で異なる製図規則：寸法数値、矢印、寸法補助線のすき間、とじしろ、公差の表記"
 ],
 [
 "*",
-"ISO with the European projection, ASME with the American one",
-"第一角法なら ISO、第三角法なら ASME"
+"The country's standard; otherwise ISO with the European projection, ASME with the American one",
+"国の規格。国の指定がなければ第一角法なら ISO、第三角法なら ASME"
 ],
 [
 "*",
@@ -2757,8 +2757,8 @@
 ],
 [
 "*",
-"Open the last plan",
-"最新の図面を開く"
+"Open the last plan. Alt+click: open its folder",
+"最新の図面を開く。Alt+クリック：フォルダーを開く"
 ],
 [
 "*",
@@ -2904,6 +2904,66 @@
 "*",
 "Spanish",
 "スペイン語"
+],
+[
+"*",
+"Country",
+"国"
+],
+[
+"*",
+"Drawing rules of a country: sets the projection, the unit, the standard and the language of the drawing (each one can still be changed)",
+"国ごとの製図規則：投影法、単位、規格、図面の言語を設定します（それぞれ後から変更できます）"
+],
+[
+"*",
+"International",
+"国際"
+],
+[
+"*",
+"ISO rules; the projection picks the standard, as before",
+"ISO規則。従来どおり投影法で規格を選びます"
+],
+[
+"*",
+"United States",
+"アメリカ"
+],
+[
+"*",
+"ASME Y14.5, Y14.1: American (third angle) projection, inches",
+"ASME Y14.5、Y14.1：第三角法、インチ"
+],
+[
+"*",
+"Japan",
+"日本"
+],
+[
+"*",
+"JIS B 0001: American (third angle) projection with ISO-style dimensions, millimetres, drawing in Japanese, JIS B 0405 general tolerances",
+"JIS B 0001：第三角法、ISO式の寸法記入、ミリメートル、日本語の図面、普通公差 JIS B 0405"
+],
+[
+"*",
+"Japanese",
+"日本語"
+],
+[
+"*",
+"JIS B 0001, Z 8311: dimensions as in ISO, JIS B 0405 and B 0419 general tolerances",
+"JIS B 0001、Z 8311：寸法記入は ISO と同じ、普通公差 JIS B 0405・B 0419"
+],
+[
+"*",
+"France",
+"フランス"
+],
+[
+"*",
+"NF EN ISO 128, 5457, 7200: European (first angle) projection, millimetres, drawing in French (decimal comma), ISO 2768 general tolerances (NF EN 22768)",
+"NF EN ISO 128、5457、7200：第一角法、ミリメートル、フランス語の図面（小数点はコンマ）、普通公差 ISO 2768（NF EN 22768）"
 ]
 ],
 "plan": {

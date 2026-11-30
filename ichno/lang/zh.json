@@ -222,13 +222,13 @@
 ],
 [
 "*",
-"Drawing rules that differ between ISO and ASME: dimension text, arrows, extension line gap, filing margin, tolerance label",
-"ISO 与 ASME 不同的制图规则：尺寸数字、箭头、尺寸界线间隙、装订边、公差标注"
+"Drawing rules that differ between ISO, ASME and JIS: dimension text, arrows, extension line gap, filing margin, tolerance label",
+"ISO、ASME 与 JIS 不同的制图规则：尺寸数字、箭头、尺寸界线间隙、装订边、公差标注"
 ],
 [
 "*",
-"ISO with the European projection, ASME with the American one",
-"第一角画法用 ISO，第三角画法用 ASME"
+"The country's standard; otherwise ISO with the European projection, ASME with the American one",
+"国家的标准；否则第一角画法用 ISO，第三角画法用 ASME"
 ],
 [
 "*",
@@ -2757,8 +2757,8 @@
 ],
 [
 "*",
-"Open the last plan",
-"打开最近的图纸"
+"Open the last plan. Alt+click: open its folder",
+"打开最近的图纸。Alt+单击：打开所在文件夹"
 ],
 [
 "*",
@@ -2904,6 +2904,66 @@
 "*",
 "Spanish",
 "西班牙语"
+],
+[
+"*",
+"Country",
+"国家"
+],
+[
+"*",
+"Drawing rules of a country: sets the projection, the unit, the standard and the language of the drawing (each one can still be changed)",
+"一个国家的制图规则：设置投影法、单位、标准和图纸语言（均可再修改）"
+],
+[
+"*",
+"International",
+"国际"
+],
+[
+"*",
+"ISO rules; the projection picks the standard, as before",
+"ISO 规则；像以前一样由投影法决定标准"
+],
+[
+"*",
+"United States",
+"美国"
+],
+[
+"*",
+"ASME Y14.5, Y14.1: American (third angle) projection, inches",
+"ASME Y14.5、Y14.1：第三角投影，英寸"
+],
+[
+"*",
+"Japan",
+"日本"
+],
+[
+"*",
+"JIS B 0001: American (third angle) projection with ISO-style dimensions, millimetres, drawing in Japanese, JIS B 0405 general tolerances",
+"JIS B 0001：第三角投影，ISO 式尺寸标注，毫米，日文图纸，一般公差 JIS B 0405"
+],
+[
+"*",
+"Japanese",
+"日语"
+],
+[
+"*",
+"JIS B 0001, Z 8311: dimensions as in ISO, JIS B 0405 and B 0419 general tolerances",
+"JIS B 0001、Z 8311：尺寸标注同 ISO，一般公差 JIS B 0405 和 B 0419"
+],
+[
+"*",
+"France",
+"法国"
+],
+[
+"*",
+"NF EN ISO 128, 5457, 7200: European (first angle) projection, millimetres, drawing in French (decimal comma), ISO 2768 general tolerances (NF EN 22768)",
+"NF EN ISO 128、5457、7200：第一角画法，毫米，法文图样（小数点为逗号），一般公差 ISO 2768（NF EN 22768）"
 ]
 ],
 "plan": {

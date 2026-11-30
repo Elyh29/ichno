@@ -222,13 +222,13 @@
 ],
 [
 "*",
-"Drawing rules that differ between ISO and ASME: dimension text, arrows, extension line gap, filing margin, tolerance label",
-"Règles qui diffèrent entre ISO et ASME : écriture des cotes, flèches, écart des lignes d'attache, marge de classement, intitulé des tolérances"
+"Drawing rules that differ between ISO, ASME and JIS: dimension text, arrows, extension line gap, filing margin, tolerance label",
+"Règles qui diffèrent entre ISO, ASME et JIS : écriture des cotes, flèches, écart des lignes d'attache, marge de classement, intitulé des tolérances"
 ],
 [
 "*",
-"ISO with the European projection, ASME with the American one",
-"ISO avec la projection européenne, ASME avec l'américaine"
+"The country's standard; otherwise ISO with the European projection, ASME with the American one",
+"La norme du pays ; sinon ISO avec la projection européenne, ASME avec l'américaine"
 ],
 [
 "*",
@@ -2757,8 +2757,8 @@
 ],
 [
 "*",
-"Open the last plan",
-"Ouvre le dernier plan"
+"Open the last plan. Alt+click: open its folder",
+"Ouvre le dernier plan. Alt+clic : ouvre son dossier"
 ],
 [
 "*",
@@ -2904,6 +2904,66 @@
 "*",
 "Spanish",
 "Espagnol"
+],
+[
+"*",
+"Country",
+"Pays"
+],
+[
+"*",
+"Drawing rules of a country: sets the projection, the unit, the standard and the language of the drawing (each one can still be changed)",
+"Règles de dessin d'un pays : règle la projection, l'unité, la norme et la langue du plan (chacune reste modifiable)"
+],
+[
+"*",
+"International",
+"International"
+],
+[
+"*",
+"ISO rules; the projection picks the standard, as before",
+"Règles ISO ; la projection choisit la norme, comme avant"
+],
+[
+"*",
+"United States",
+"États-Unis"
+],
+[
+"*",
+"ASME Y14.5, Y14.1: American (third angle) projection, inches",
+"ASME Y14.5, Y14.1 : projection américaine (3e dièdre), pouces"
+],
+[
+"*",
+"Japan",
+"Japon"
+],
+[
+"*",
+"JIS B 0001: American (third angle) projection with ISO-style dimensions, millimetres, drawing in Japanese, JIS B 0405 general tolerances",
+"JIS B 0001 : projection américaine (3e dièdre) avec des cotes à l'ISO, millimètres, plan en japonais, tolérances générales JIS B 0405"
+],
+[
+"*",
+"Japanese",
+"Japonais"
+],
+[
+"*",
+"JIS B 0001, Z 8311: dimensions as in ISO, JIS B 0405 and B 0419 general tolerances",
+"JIS B 0001, Z 8311 : cotes comme en ISO, tolérances générales JIS B 0405 et B 0419"
+],
+[
+"*",
+"France",
+"France"
+],
+[
+"*",
+"NF EN ISO 128, 5457, 7200: European (first angle) projection, millimetres, drawing in French (decimal comma), ISO 2768 general tolerances (NF EN 22768)",
+"NF EN ISO 128, 5457, 7200 : projection européenne (1er dièdre), millimètres, plan en français (virgule décimale), tolérances générales ISO 2768 (NF EN 22768)"
 ]
 ],
 "plan": {
