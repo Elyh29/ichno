@@ -1,0 +1,3048 @@
+{
+"name": "Deutsch",
+"locale": "de_DE",
+"authors": [
+"Ichno"
+],
+"ui": [
+[
+"*",
+"Objects",
+"Objekte"
+],
+[
+"*",
+"Visible",
+"Sichtbar"
+],
+[
+"*",
+"Objects visible in the viewport",
+"Im Ansichtsfenster sichtbare Objekte"
+],
+[
+"*",
+"Selected",
+"Auswahl"
+],
+[
+"*",
+"Selected objects only",
+"Nur ausgewählte Objekte"
+],
+[
+"*",
+"Collection",
+"Sammlung"
+],
+[
+"*",
+"Objects of one collection",
+"Objekte einer Sammlung"
+],
+[
+"*",
+"Front View",
+"Vorderansicht"
+],
+[
+"*",
+"Side of the model shown as the front view",
+"Seite des Modells, die als Vorderansicht gezeigt wird"
+],
+[
+"*",
+"Front (-Y)",
+"Vorne (-Y)"
+],
+[
+"*",
+"Blender's front, numpad 1",
+"Blenders Vorderseite, Ziffernblock 1"
+],
+[
+"*",
+"Back (+Y)",
+"Hinten (+Y)"
+],
+[
+"*",
+"Right (+X)",
+"Rechts (+X)"
+],
+[
+"*",
+"Left (-X)",
+"Links (-X)"
+],
+[
+"*",
+"Top (+Z)",
+"Oben (+Z)"
+],
+[
+"*",
+"Bottom (-Z)",
+"Unten (-Z)"
+],
+[
+"*",
+"Size",
+"Format"
+],
+[
+"*",
+"Landscape",
+"Querformat"
+],
+[
+"*",
+"Projection",
+"Projektion"
+],
+[
+"*",
+"European (First Angle)",
+"Europäisch (Projektionsmethode 1)"
+],
+[
+"*",
+"American (Third Angle)",
+"Amerikanisch (Projektionsmethode 3)"
+],
+[
+"*",
+"ISO E, used in Europe and most of the world: left view on the right of the front view, top view below",
+"ISO E, in Europa und fast überall üblich: Seitenansicht von links rechts neben der Vorderansicht, Draufsicht darunter"
+],
+[
+"*",
+"ISO A, used in the USA and Canada: right view on the right of the front view, top view above",
+"ISO A, in den USA und Kanada üblich: Seitenansicht von rechts rechts neben der Vorderansicht, Draufsicht darüber"
+],
+[
+"*",
+"Units",
+"Einheiten"
+],
+[
+"*",
+"Millimeters",
+"Millimeter"
+],
+[
+"*",
+"Centimeters",
+"Zentimeter"
+],
+[
+"*",
+"Meters",
+"Meter"
+],
+[
+"*",
+"Inches",
+"Zoll"
+],
+[
+"*",
+"Inches and imperial scales",
+"Zoll und angloamerikanische Maßstäbe"
+],
+[
+"*",
+"Secondary Units",
+"Zweiteinheiten"
+],
+[
+"*",
+"None",
+"Keine"
+],
+[
+"*",
+"Dual dimensioning: second value in brackets, e.g. 254.0 [10.00]",
+"Doppelbemaßung: zweiter Wert in Klammern, z. B. 254,0 [10.00]"
+],
+[
+"*",
+"Scale",
+"Maßstab"
+],
+[
+"*",
+"Largest standard scale that fits the sheet",
+"Größter Normmaßstab, der auf das Blatt passt"
+],
+[
+"*",
+"Full size",
+"Natürliche Größe"
+],
+[
+"*",
+"Isometric view",
+"Isometrische Ansicht"
+],
+[
+"*",
+"Hidden lines",
+"Verdeckte Kanten"
+],
+[
+"*",
+"Dashed hidden lines (slow on heavy models)",
+"Verdeckte Kanten gestrichelt (langsam bei schweren Modellen)"
+],
+[
+"*",
+"On Isometric View",
+"In der isometrischen Ansicht"
+],
+[
+"*",
+"Also draw hidden lines on the isometric view (usually cluttered)",
+"Verdeckte Kanten auch in der isometrischen Ansicht (meist unübersichtlich)"
+],
+[
+"*",
+"Axes",
+"Achsen"
+],
+[
+"*",
+"Small X, Y, Z axis triad next to each view title",
+"Kleines X-Y-Z-Achsenkreuz neben jedem Ansichtstitel"
+],
+[
+"*",
+"Standard",
+"Norm"
+],
+[
+"*",
+"Drawing rules that differ between ISO, ASME and JIS: dimension text, arrows, extension line gap, filing margin, tolerance label",
+"Regeln, die sich zwischen ISO, ASME und JIS unterscheiden: Maßzahlen, Pfeile, Lücke der Maßhilfslinien, Heftrand, Angabe der Toleranzen"
+],
+[
+"*",
+"The country's standard; otherwise ISO with the European projection, ASME with the American one",
+"Die Norm des Landes; sonst ISO mit der europäischen Projektion, ASME mit der amerikanischen"
+],
+[
+"*",
+"ISO 128, 129-1, 5457: dimension text above the line, read from the bottom or the right",
+"ISO 128, 129-1, 5457: Maßzahl über der Maßlinie, von unten oder von rechts lesbar"
+],
+[
+"*",
+"ASME Y14.5, Y14.1: dimension text horizontal, in a break of the line",
+"ASME Y14.5, Y14.1: Maßzahl waagerecht, in einer Unterbrechung der Maßlinie"
+],
+[
+"*",
+"Filing Margin",
+"Heftrand"
+],
+[
+"*",
+"20 mm margin on the left side for binding (ISO 5457)",
+"20 mm Rand links zum Heften (ISO 5457)"
+],
+[
+"*",
+"View Titles",
+"Ansichtstitel"
+],
+[
+"*",
+"SVG Layer Colours",
+"Ebenenfarben (SVG)"
+],
+[
+"*",
+"Layer Colours",
+"Ebenenfarben"
+],
+[
+"*",
+"In the SVG, one colour per layer (visible lines, hidden lines, dimensions, text, frame, hatching), chosen below; the PDF stays black unless « Also in the PDF » is on",
+"Im SVG eine Farbe je Ebene (sichtbare und verdeckte Kanten, Maße, Texte, Rahmen, Schraffur), unten wählbar; das PDF bleibt schwarz, außer mit „Auch im PDF“"
+],
+[
+"*",
+"Also in the PDF",
+"Auch im PDF"
+],
+[
+"*",
+"Use the layer colours in the PDF too (off: black, as workshops expect)",
+"Ebenenfarben auch im PDF (sonst schwarz, wie es Werkstätten erwarten)"
+],
+[
+"*",
+"Visible Lines",
+"Sichtbare Kanten"
+],
+[
+"*",
+"Hidden Lines",
+"Verdeckte Kanten"
+],
+[
+"*",
+"Hatching",
+"Schraffur"
+],
+[
+"*",
+"Colour of the visible lines",
+"Farbe der sichtbaren Kanten"
+],
+[
+"*",
+"Colour of the hidden lines",
+"Farbe der verdeckten Kanten"
+],
+[
+"*",
+"Colour of the dimensions, their lines and values",
+"Farbe der Maße, ihrer Linien und Werte"
+],
+[
+"*",
+"Colour of the texts: view titles, title block, notes",
+"Farbe der Texte: Ansichtstitel, Schriftfeld, Hinweise"
+],
+[
+"*",
+"Colour of the frame, the title block lines and the grid",
+"Farbe des Rahmens, der Linien des Schriftfelds und des Rasters"
+],
+[
+"*",
+"Colour of the hatching of section views (parts coloured one by one keep their own colours)",
+"Farbe der Schraffur von Schnittansichten (einzeln eingefärbte Teile behalten ihre Farbe)"
+],
+[
+"*",
+"Name and scale above each view; workshops usually leave them out, the projection identifies the views (ISO 128-3)",
+"Name und Maßstab über jeder Ansicht; in der Werkstatt meist weggelassen, die Projektion kennzeichnet die Ansichten (ISO 128-3)"
+],
+[
+"*",
+"Overall Dimensions on Every View",
+"Gesamtmaße in jeder Ansicht"
+],
+[
+"*",
+"Angle from 3 Vertices",
+"Winkel aus 3 Eckpunkten"
+],
+[
+"Operator",
+"Angle from 3 Vertices",
+"Winkel aus 3 Eckpunkten"
+],
+[
+"Operator",
+"Remove Angle",
+"Winkel entfernen"
+],
+[
+"*",
+"Angles: drawn on the views parallel to them",
+"Winkel: in den dazu parallelen Ansichten gezeichnet"
+],
+[
+"*",
+"Select exactly 3 vertices ({} selected)",
+"Genau 3 Eckpunkte auswählen ({} ausgewählt)"
+],
+[
+"*",
+"Which vertex is the vertex of the angle? Click it last (active vertex), or select two edges",
+"Welcher Eckpunkt ist der Scheitel des Winkels? Ihn zuletzt anklicken (aktiver Eckpunkt) oder zwei Kanten auswählen"
+],
+[
+"*",
+"Angle added: {}°",
+"Winkel hinzugefügt: {}°"
+],
+[
+"*",
+"Select the vertices the note points to",
+"Die Eckpunkte auswählen, auf die der Hinweis zeigt"
+],
+[
+"*",
+"Note added: {}",
+"Hinweis hinzugefügt: {}"
+],
+[
+"*",
+"Note",
+"Hinweis"
+],
+[
+"*",
+"Leader Notes",
+"Hinweise mit Bezugslinie"
+],
+[
+"*",
+"Add Note",
+"Hinweis hinzufügen"
+],
+[
+"*",
+"Remove Note",
+"Hinweis entfernen"
+],
+[
+"*",
+"Edit Mode: select a vertex, or put the 3D cursor",
+"Bearbeitungsmodus: einen Eckpunkt auswählen oder den 3D-Cursor setzen"
+],
+[
+"*",
+"Text of the note, written on the leader",
+"Text des Hinweises, an der Bezugslinie"
+],
+[
+"*",
+"Point of the part the arrow points to",
+"Punkt des Teils, auf den der Pfeil zeigt"
+],
+[
+"*",
+"First view where the point is seen (front, top, side)",
+"Erste Ansicht, in der der Punkt zu sehen ist (vorne, oben, Seite)"
+],
+[
+"*",
+"Add a note with a leader arrow pointing to the selected vertices (Edit Mode, their middle) or to the 3D cursor (Object Mode)",
+"Einen Hinweis mit Pfeil auf die ausgewählten Eckpunkte (Bearbeitungsmodus, ihre Mitte) oder auf den 3D-Cursor (Objektmodus) hinzufügen"
+],
+[
+"*",
+"Remove the selected note",
+"Den ausgewählten Hinweis entfernen"
+],
+[
+"*",
+"Dimensioning",
+"Bemaßung"
+],
+[
+"*",
+"How the positions of the edges and holes are dimensioned on one view",
+"Wie die Lage der Kanten und Bohrungen in einer Ansicht bemaßt wird"
+],
+[
+"*",
+"Chain",
+"Kette"
+],
+[
+"*",
+"Hole spacing in chains, from the edges (as the free edition)",
+"Bohrungsabstände als Kettenmaß von den Kanten (wie in der freien Version)"
+],
+[
+"*",
+"Ordinate",
+"Koordinatenbemaßung"
+],
+[
+"*",
+"Every position from one origin: “0” at the origin, the values at the end of the extension lines (machining, sheet metal)",
+"Alle Lagen von einem Ursprung: „0“ am Ursprung, die Werte am Ende der Maßhilfslinien (Zerspanung, Blechbearbeitung)"
+],
+[
+"*",
+"Baseline",
+"Bezugsbemaßung"
+],
+[
+"*",
+"Every position from one origin, with stacked dimension lines",
+"Alle Lagen von einem Ursprung, mit gestaffelten Maßlinien"
+],
+[
+"*",
+"On View",
+"In der Ansicht"
+],
+[
+"*",
+"View dimensioned from the origin",
+"Vom Ursprung aus bemaßte Ansicht"
+],
+[
+"*",
+"The view of the holes, or the top view",
+"Die Ansicht der Bohrungen, sonst die Draufsicht"
+],
+[
+"*",
+"Origin",
+"Ursprung"
+],
+[
+"*",
+"Object whose location is the origin (an Empty on the part zero); empty: the bottom left corner of the part",
+"Objekt, dessen Position der Ursprung ist (ein Empty auf dem Werkstücknullpunkt); leer: die linke untere Ecke des Teils"
+],
+[
+"*",
+"Half Section",
+"Halbschnitt"
+],
+[
+"*",
+"Half section (ISO 128-50): one half of the view cut, the other half seen from outside, separated by the center line",
+"Halbschnitt (ISO 128-50): eine Hälfte der Ansicht geschnitten, die andere von außen gesehen, getrennt durch die Mittellinie"
+],
+[
+"*",
+"Finish",
+"Oberfläche"
+],
+[
+"*",
+"Materials of the part with a swatch of their color (Trim & Finish)",
+"Werkstoffe des Teils mit einem Farbmuster (Trim & Finish)"
+],
+[
+"*",
+"Mass",
+"Masse"
+],
+[
+"*",
+"Mass of one part: volume of its closed meshes × density of its material (custom property “density” in kg/m³ on the material, or known from its name: steel, aluminium, brass, oak, PLA…); total on the Total row",
+"Masse eines Teils: Volumen seiner geschlossenen Netze × Dichte seines Werkstoffs (benutzerdefinierte Eigenschaft „density“ in kg/m³ am Material oder aus dem Namen erkannt: Stahl, Aluminium, Messing, Eiche, PLA…); Summe in der Zeile Gesamt"
+],
+[
+"*",
+"Isometric Look",
+"Isometrische Darstellung"
+],
+[
+"*",
+"How the isometric view is drawn",
+"Wie die isometrische Ansicht gezeichnet wird"
+],
+[
+"*",
+"Lines only, like the other views",
+"Nur Linien, wie die anderen Ansichten"
+],
+[
+"*",
+"Shaded",
+"Schattiert"
+],
+[
+"*",
+"Shaded image (Workbench render, material colors), for assembly sheets, manuals, client presentations",
+"Schattiertes Bild (Workbench-Rendering, Materialfarben) für Zusammenbaublätter, Anleitungen, Kundenpräsentationen"
+],
+[
+"*",
+"Shaded + Lines",
+"Schattiert + Linien"
+],
+[
+"*",
+"Shaded image with the lines drawn over it",
+"Schattiertes Bild mit den Linien darüber"
+],
+[
+"*",
+"Material Colors",
+"Materialfarben"
+],
+[
+"*",
+"Each visible face takes the color of its material (Base Color, or Viewport Display color) as a flat fill under the lines, with a light shade to read the volumes; vectors in the PDF and SVG (FINISH layer)",
+"Jede sichtbare Fläche erhält die Farbe ihres Materials (Basisfarbe oder Ansichtsfensterfarbe) als Flächenfüllung unter den Linien, leicht schattiert, um die Volumen zu lesen; Vektoren im PDF und SVG (Ebene FINISH)"
+],
+[
+"*",
+"Camera Views",
+"Kameraansichten"
+],
+[
+"*",
+"Each orthographic camera of the scene becomes a view, framed by the camera and titled with its name (partial, inclined or auxiliary views), on a page of its own",
+"Jede orthografische Kamera der Szene wird eine Ansicht, vom Kamerarahmen begrenzt und mit ihrem Namen betitelt (Teil-, schräge oder Hilfsansichten), auf einer eigenen Seite"
+],
+[
+"*",
+"Dimension Style",
+"Bemaßungsstil"
+],
+[
+"*",
+"Text Height",
+"Schrifthöhe"
+],
+[
+"*",
+"Height of the dimension figures (ISO 3098 series)",
+"Höhe der Maßzahlen (Reihe nach ISO 3098)"
+],
+[
+"*",
+"3.5 mm, 2.5 mm on A4 and Letter sheets",
+"3,5 mm, 2,5 mm auf A4- und Letter-Blättern"
+],
+[
+"*",
+"Terminators",
+"Begrenzungen"
+],
+[
+"*",
+"Ends of the dimension lines (ISO 129-1)",
+"Enden der Maßlinien (ISO 129-1)"
+],
+[
+"*",
+"Filled Arrows",
+"Gefüllte Pfeile"
+],
+[
+"*",
+"Closed filled arrows",
+"Geschlossene gefüllte Pfeile"
+],
+[
+"*",
+"Open Arrows",
+"Offene Pfeile"
+],
+[
+"*",
+"Open arrows, two strokes",
+"Offene Pfeile, zwei Striche"
+],
+[
+"*",
+"Oblique Strokes",
+"Schrägstriche"
+],
+[
+"*",
+"Short strokes at 45°, as in architecture and building drawings",
+"Kurze Striche unter 45°, wie in Architektur- und Bauzeichnungen"
+],
+[
+"*",
+"Dots",
+"Punkte"
+],
+[
+"*",
+"Small filled dots",
+"Kleine gefüllte Punkte"
+],
+[
+"*",
+"Decimals",
+"Nachkommastellen"
+],
+[
+"*",
+"Number of decimal places of the dimensions",
+"Anzahl der Nachkommastellen der Maße"
+],
+[
+"*",
+"2 under 10 mm, 1 above (mm and cm), 3 in m",
+"2 unter 10 mm, 1 darüber (mm und cm), 3 in m"
+],
+[
+"*",
+"Remove Trailing Zeros",
+"Nachgestellte Nullen entfernen"
+],
+[
+"*",
+"12.50 is written 12.5 and 12.0 is written 12",
+"12,50 wird 12,5 und 12,0 wird 12"
+],
+[
+"*",
+"Show Unit",
+"Einheit anzeigen"
+],
+[
+"*",
+"Unit written after each dimension: 12.5 mm (usually not, the unit is in the title block)",
+"Einheit nach jedem Maß: 12,5 mm (meist nicht, die Einheit steht im Schriftfeld)"
+],
+[
+"*",
+"Before",
+"Davor"
+],
+[
+"*",
+"After",
+"Danach"
+],
+[
+"*",
+"Frame",
+"Rahmen"
+],
+[
+"*",
+"Kind of dimension",
+"Art des Maßes"
+],
+[
+"*",
+"Text written before the value, e.g. “4 ×”",
+"Text vor dem Wert, z. B. „4 ×“"
+],
+[
+"*",
+"Text written after the value, e.g. “TYP.”",
+"Text nach dem Wert, z. B. „TYP.“"
+],
+[
+"*",
+"Ordinary dimension",
+"Normales Maß"
+],
+[
+"*",
+"Reference dimension, in brackets: for information, not checked",
+"Hilfsmaß, in Klammern: zur Information, nicht geprüft"
+],
+[
+"*",
+"Theoretically exact dimension, framed (basis of geometric tolerances, ISO 1101): no tolerance",
+"Theoretisch genaues Maß, eingerahmt (Grundlage der Form- und Lagetoleranzen, ISO 1101): ohne Toleranz"
+],
+[
+"*",
+"Chamfers",
+"Fasen"
+],
+[
+"*",
+"Edges (ISO 13715)",
+"Kanten (ISO 13715)"
+],
+[
+"*",
+"General condition of the edges not dimensioned, written in the title block like the general tolerances: −0.3 (burr-free, broken up to 0.3 mm), +0.3 (burr allowed), ±0.1…",
+"Allgemeiner Zustand der nicht bemaßten Kanten, im Schriftfeld wie die Allgemeintoleranzen angegeben: −0,3 (gratfrei, bis 0,3 mm gebrochen), +0,3 (Grat zulässig), ±0,1…"
+],
+[
+"*",
+"Hole Table",
+"Bohrungstabelle"
+],
+[
+"*",
+"Fit",
+"Passung"
+],
+[
+"*",
+"Fit class (H7, g6…): deviations computed from the ISO 286 tables",
+"Passungsklasse (H7, g6…): Abmaße aus den Tabellen der ISO 286 berechnet"
+],
+[
+"*",
+"ISO 286 class: hole E, F, G, H, JS or shaft e, f, g, h, js, k, m, n, p, grade 5 to 11 (H7, g6, h9…); the deviations follow from the nominal size",
+"Klasse nach ISO 286: Bohrung E, F, G, H, JS oder Welle e, f, g, h, js, k, m, n, p, Grad 5 bis 11 (H7, g6, h9…); die Abmaße folgen aus dem Nennmaß"
+],
+[
+"*",
+"Instead of “4 × Ø8” and the hole spacing: a tag on each hole (A1, A2… one letter per diameter) and a table above the title block: X and Y from the bottom left corner of the view, diameter",
+"Statt „4 × Ø8“ und der Bohrungsabstände: eine Kennung an jeder Bohrung (A1, A2… ein Buchstabe je Durchmesser) und eine Tabelle über dem Schriftfeld: X und Y von der linken unteren Ecke der Ansicht, Durchmesser"
+],
+[
+"Operator",
+"Radius / Diameter",
+"Radius / Durchmesser"
+],
+[
+"*",
+"Radius / Diameter",
+"Radius / Durchmesser"
+],
+[
+"Operator",
+"Move Dimension",
+"Maß verschieben"
+],
+[
+"*",
+"Tolerance written after the value",
+"Toleranz nach dem Wert"
+],
+[
+"*",
+"Upper",
+"Oberes"
+],
+[
+"*",
+"Lower",
+"Unteres"
+],
+[
+"*",
+"No tolerance (general tolerances of the title block)",
+"Keine Toleranz (Allgemeintoleranzen des Schriftfelds)"
+],
+[
+"*",
+"Symmetric: ±0.1",
+"Symmetrisch: ±0,1"
+],
+[
+"*",
+"Upper and lower deviations: +0.1/−0.05",
+"Oberes und unteres Abmaß: +0,1/−0,05"
+],
+[
+"*",
+"Select 3 vertices or more on the arc or the circle ({} selected)",
+"3 oder mehr Eckpunkte auf dem Bogen oder Kreis auswählen ({} ausgewählt)"
+],
+[
+"*",
+"The selected vertices are in a straight line",
+"Die ausgewählten Eckpunkte liegen auf einer Geraden"
+],
+[
+"*",
+"Linear",
+"Linear"
+],
+[
+"*",
+"Kind",
+"Art"
+],
+[
+"*",
+"2 Vertices",
+"2 Eckpunkte"
+],
+[
+"*",
+"Angle",
+"Winkel"
+],
+[
+"*",
+"3D Cursor",
+"3D-Cursor"
+],
+[
+"*",
+"Point B",
+"Punkt B"
+],
+[
+"*",
+"Radius / Ø",
+"Radius / Ø"
+],
+[
+"*",
+"Edit Mode: select the vertices, then a button",
+"Bearbeitungsmodus: die Eckpunkte auswählen, dann eine Schaltfläche"
+],
+[
+"*",
+"note",
+"Hinweis"
+],
+[
+"*",
+"Text",
+"Text"
+],
+[
+"*",
+"Without Handles",
+"Ohne Griffe"
+],
+[
+"*",
+"Leave Out",
+"Weglassen"
+],
+[
+"*",
+"Iso",
+"Iso"
+],
+[
+"*",
+"Radius and diameter: not drawn",
+"Radius und Durchmesser: nicht gezeichnet"
+],
+[
+"*",
+"Axes",
+"Achsen"
+],
+[
+"*",
+"View in Blender",
+"In Blender ansehen"
+],
+[
+"*",
+"When Done",
+"Danach"
+],
+[
+"*",
+"Sheets",
+"Blätter"
+],
+[
+"Operator",
+"Show Sheet",
+"Blatt anzeigen"
+],
+[
+"Operator",
+"Compare with…",
+"Vergleichen mit…"
+],
+[
+"Operator",
+"Stop Comparing",
+"Vergleich beenden"
+],
+[
+"*",
+"Only on the left",
+"Nur links"
+],
+[
+"*",
+"Only on the right",
+"Nur rechts"
+],
+[
+"*",
+"Same texts and values on both sheets",
+"Gleiche Texte und Werte auf beiden Blättern"
+],
+[
+"*",
+"Show another drawing (or another revision) on the right of this one, sheet by sheet, with the texts and values that differ",
+"Eine andere Zeichnung (oder Revision) rechts neben dieser anzeigen, Blatt für Blatt, mit den abweichenden Texten und Werten"
+],
+[
+"*",
+"Show the drawing alone again",
+"Die Zeichnung wieder allein anzeigen"
+],
+[
+"*",
+"What opens when the plan is done",
+"Was nach dem Erstellen geöffnet wird"
+],
+[
+"*",
+"Open the PDF",
+"PDF öffnen"
+],
+[
+"*",
+"Open the PDF in your PDF reader",
+"Das PDF im PDF-Leser öffnen"
+],
+[
+"*",
+"Show the drawing in the « Ichno » workspace of Blender (needs the SVG files)",
+"Die Zeichnung im Arbeitsbereich „Ichno“ von Blender zeigen (braucht die SVG-Dateien)"
+],
+[
+"*",
+"Nothing",
+"Nichts"
+],
+[
+"*",
+"Only save the files",
+"Nur die Dateien speichern"
+],
+[
+"*",
+"Bill of Materials off",
+"Stückliste aus"
+],
+[
+"*",
+"View in Blender needs the SVG files",
+"In Blender ansehen braucht die SVG-Dateien"
+],
+[
+"*",
+"Annotations",
+"Anmerkungen"
+],
+[
+"*",
+"Overall",
+"Gesamtmaße"
+],
+[
+"*",
+"Every View",
+"Jede Ansicht"
+],
+[
+"*",
+"Automatic",
+"Automatisch"
+],
+[
+"*",
+"Holes",
+"Bohrungen"
+],
+[
+"*",
+"Revisions and Notes",
+"Revisionen und Hinweise"
+],
+[
+"*",
+"Custom Columns",
+"Eigene Spalten"
+],
+[
+"*",
+"no BOM",
+"keine Stückliste"
+],
+[
+"*",
+"Nothing checked: every file is kept",
+"Nichts angehakt: jede Datei wird behalten"
+],
+[
+"*",
+"All the sheets in one PDF file",
+"Alle Blätter in einer PDF-Datei"
+],
+[
+"*",
+"One SVG file per sheet, with layers (Inkscape, Illustrator, Affinity); also used by View in Blender",
+"Eine SVG-Datei je Blatt, mit Ebenen (Inkscape, Illustrator, Affinity); auch für In Blender ansehen"
+],
+[
+"*",
+"Bill of materials as a CSV file",
+"Stückliste als CSV-Datei"
+],
+[
+"*",
+"Bill of materials as an Excel (.xlsx) file",
+"Stückliste als Excel-Datei (.xlsx)"
+],
+[
+"Operator",
+"View in Blender",
+"In Blender ansehen"
+],
+[
+"*",
+"Show the last Ichno drawing page by page in the « Ichno » workspace",
+"Die letzte Ichno-Zeichnung Seite für Seite im Arbeitsbereich „Ichno“ zeigen"
+],
+[
+"Operator",
+"Make Plan and View",
+"Zeichnung erstellen und ansehen"
+],
+[
+"*",
+"Run Ichno's Make Plan, then show the drawing in Blender when it is done",
+"Ichnos Zeichnung erstellen ausführen, dann die Zeichnung in Blender zeigen, wenn sie fertig ist"
+],
+[
+"*",
+"Ichno Viewer",
+"Ichno-Betrachter"
+],
+[
+"*",
+"Auto Reload",
+"Automatisch neu laden"
+],
+[
+"*",
+"Quality",
+"Qualität"
+],
+[
+"*",
+"Draft",
+"Entwurf"
+],
+[
+"*",
+"Normal",
+"Normal"
+],
+[
+"*",
+"High",
+"Hoch"
+],
+[
+"Operator",
+"Save Sheet as PNG",
+"Blatt als PNG speichern"
+],
+[
+"Operator",
+"Back",
+"Zurück"
+],
+[
+"*",
+"Back to the workspace you were in",
+"Zurück zum vorherigen Arbeitsbereich"
+],
+[
+"*",
+"Layers",
+"Ebenen"
+],
+[
+"*",
+"Show All",
+"Alle zeigen"
+],
+[
+"*",
+"Fit",
+"Passung"
+],
+[
+"*",
+"Paper Size",
+"Papierformat"
+],
+[
+"*",
+"Previous or next sheet",
+"Vorheriges oder nächstes Blatt"
+],
+[
+"*",
+"No layers: drawing made before Ichno 1.0.6",
+"Keine Ebenen: Zeichnung vor Ichno 1.0.6 erstellt"
+],
+[
+"*",
+"45° chamfers recognised on the model and dimensioned “2 × 45°” (ISO 129-1), each size once, on the first view where the chamfer is seen edge-on",
+"45°-Fasen am Modell erkannt und „2 × 45°“ bemaßt (ISO 129-1), jede Größe einmal, in der ersten Ansicht, in der die Fase als Kante erscheint"
+],
+[
+"*",
+"Center Lines",
+"Mittellinien"
+],
+[
+"*",
+"Hole Dimensions",
+"Bohrungsmaße"
+],
+[
+"*",
+"Thin chain lines (ISO 128-2) on holes and shafts: a cross on each circle, the axis along a cylinder seen from the side",
+"Schmale Strichpunktlinien (ISO 128-2) an Bohrungen und Wellen: ein Kreuz auf jedem Kreis, die Achse entlang eines von der Seite gesehenen Zylinders"
+],
+[
+"*",
+"On the view where most holes are seen as circles: “4 × Ø8” per diameter and the hole spacing from the left and bottom edges (ISO 129-1)",
+"In der Ansicht, in der die meisten Bohrungen als Kreise erscheinen: „4 × Ø8“ je Durchmesser und die Bohrungsabstände von der linken und unteren Kante (ISO 129-1)"
+],
+[
+"*",
+"Symbol",
+"Symbol"
+],
+[
+"*",
+"Symbol written before the value (ISO 129-1)",
+"Symbol vor dem Wert (ISO 129-1)"
+],
+[
+"*",
+"No symbol",
+"Kein Symbol"
+],
+[
+"*",
+"Diameter",
+"Durchmesser"
+],
+[
+"*",
+"Radius",
+"Radius"
+],
+[
+"*",
+"Spherical diameter",
+"Kugeldurchmesser"
+],
+[
+"*",
+"Spherical radius",
+"Kugelradius"
+],
+[
+"*",
+"Square",
+"Quadrat"
+],
+[
+"*",
+"Thickness of a flat part or sheet",
+"Dicke eines flachen Teils oder Blechs"
+],
+[
+"*",
+"Edit Mode: select 2 vertices, then From 2 Vertices",
+"Bearbeitungsmodus: 2 Eckpunkte auswählen, dann Aus 2 Eckpunkten"
+],
+[
+"*",
+"Overall Without Handles",
+"Gesamtmaße ohne Griffe"
+],
+[
+"*",
+"Not in Overall",
+"Nicht in den Gesamtmaßen"
+],
+[
+"*",
+"Width, depth and height of the body, without the handles, knobs and pulls (objects named handle, knob, pull, poignée, bouton, Griff… or in the collection below); the full overall size follows in brackets",
+"Breite, Tiefe und Höhe des Körpers ohne Griffe, Knäufe und Zuggriffe (Objekte namens handle, knob, pull, poignée, bouton, Griff… oder in der Sammlung unten); die vollen Gesamtmaße folgen in Klammern"
+],
+[
+"*",
+"Objects left out of the overall dimensions, besides those recognised by their name",
+"Von den Gesamtmaßen ausgeschlossene Objekte, zusätzlich zu den am Namen erkannten"
+],
+[
+"*",
+"Width and height on every view. Off: each dimension only once, width and height on the front view, depth on the side view (ISO 129-1)",
+"Breite und Höhe in jeder Ansicht. Aus: jedes Maß nur einmal, Breite und Höhe in der Vorderansicht, Tiefe in der Seitenansicht (ISO 129-1)"
+],
+[
+"*",
+"Architect Ticks",
+"Architektenstriche"
+],
+[
+"*",
+"Oblique ticks instead of arrows at the ends of chain dimensions",
+"Schrägstriche statt Pfeilen an den Enden der Kettenmaße"
+],
+[
+"*",
+"Checked",
+"Geprüft"
+],
+[
+"*",
+"Who checked the drawing",
+"Wer die Zeichnung geprüft hat"
+],
+[
+"*",
+"Approved",
+"Freigegeben"
+],
+[
+"*",
+"Who approved the drawing",
+"Wer die Zeichnung freigegeben hat"
+],
+[
+"*",
+"General Tolerances",
+"Allgemeintoleranzen"
+],
+[
+"*",
+"General tolerances for dimensions without their own tolerance",
+"Allgemeintoleranzen für Maße ohne eigene Toleranz"
+],
+[
+"*",
+"Fine class",
+"Toleranzklasse fein"
+],
+[
+"*",
+"Medium class",
+"Toleranzklasse mittel"
+],
+[
+"*",
+"Coarse class",
+"Toleranzklasse grob"
+],
+[
+"*",
+"Very coarse class",
+"Toleranzklasse sehr grob"
+],
+[
+"*",
+"Medium class, geometrical class K",
+"Klasse mittel, Toleranzklasse K"
+],
+[
+"*",
+"Default geometrical specification",
+"Standard-Geometriespezifikation"
+],
+[
+"*",
+"Linear and angular class, geometrical class",
+"Klasse für Längen und Winkel, Toleranzklasse für Form und Lage"
+],
+[
+"*",
+"Class",
+"Klasse"
+],
+[
+"*",
+"Geometrical",
+"Form und Lage"
+],
+[
+"*",
+"No geometrical class",
+"Keine Form- und Lageklasse"
+],
+[
+"*",
+"ISO 2768-1: tolerance class of linear and angular dimensions",
+"ISO 2768-1: Toleranzklasse für Längen- und Winkelmaße"
+],
+[
+"*",
+"ISO 2768-2: tolerance class of straightness, flatness, perpendicularity, symmetry, run-out",
+"ISO 2768-2: Toleranzklasse für Geradheit, Ebenheit, Rechtwinkligkeit, Symmetrie, Lauf"
+],
+[
+"*",
+"Envelope Requirement (E)",
+"Hüllbedingung (E)"
+],
+[
+"*",
+"Features of size must fit a perfect form at maximum material size",
+"Formelemente müssen bei Maximum-Material-Maß in eine geometrisch ideale Hülle passen"
+],
+[
+"*",
+"Table of Deviations",
+"Abmaßtabelle"
+],
+[
+"*",
+"Table above the title block with the permitted deviations (± mm) of the class, for the sizes dimensioned on the sheet",
+"Tabelle über dem Schriftfeld mit den zulässigen Abmaßen (± mm) der Klasse für die auf dem Blatt bemaßten Größen"
+],
+[
+"*",
+"Custom",
+"Eigene"
+],
+[
+"*",
+"Your own text",
+"Eigener Text"
+],
+[
+"*",
+"Tolerances",
+"Toleranzen"
+],
+[
+"*",
+"Material",
+"Werkstoff"
+],
+[
+"*",
+"Material, finish",
+"Werkstoff, Oberfläche"
+],
+[
+"*",
+"Separate Sheet",
+"Eigenes Blatt"
+],
+[
+"*",
+"Bill of materials on its own sheet at the end of the drawing",
+"Stückliste auf einem eigenen Blatt am Ende der Zeichnung"
+],
+[
+"*",
+"When it has more than 30 rows",
+"Wenn sie mehr als 30 Zeilen hat"
+],
+[
+"*",
+"Always",
+"Immer"
+],
+[
+"*",
+"Never",
+"Nie"
+],
+[
+"*",
+"Always above the title block, rows past 30 summed up",
+"Immer über dem Schriftfeld, Zeilen über 30 zusammengefasst"
+],
+[
+"*",
+"Line weight",
+"Linienbreite"
+],
+[
+"*",
+"Fine",
+"Schmal"
+],
+[
+"*",
+"Normal",
+"Normal"
+],
+[
+"*",
+"Bold",
+"Breit"
+],
+[
+"*",
+"Crease angle",
+"Kantenwinkel"
+],
+[
+"*",
+"Edges sharper than this are drawn",
+"Kanten, die schärfer sind, werden gezeichnet"
+],
+[
+"*",
+"Marked Edges",
+"Markierte Kanten"
+],
+[
+"*",
+"Draw the edges marked in Edit Mode (Freestyle edge marks), even where the surface is smooth: seams, panel joints, tangent edges",
+"Die im Bearbeitungsmodus markierten Kanten zeichnen (Freestyle-Kantenmarkierung), auch wo die Fläche glatt ist: Nähte, Plattenfugen, tangentiale Kanten"
+],
+[
+"*",
+"Mark Edges",
+"Kanten markieren"
+],
+[
+"Operator",
+"Mark Edges",
+"Kanten markieren"
+],
+[
+"*",
+"Select Marked Edges",
+"Markierte Kanten auswählen"
+],
+[
+"Operator",
+"Select Marked Edges",
+"Markierte Kanten auswählen"
+],
+[
+"Operator",
+"Mark",
+"Markieren"
+],
+[
+"Operator",
+"Clear",
+"Löschen"
+],
+[
+"Operator",
+"Select",
+"Auswählen"
+],
+[
+"*",
+"Mark the selected edges: they are always drawn on the plan, even where the surface is smooth (seams, panel joints, tangent edges)",
+"Die ausgewählten Kanten markieren: sie werden immer gezeichnet, auch wo die Fläche glatt ist (Nähte, Plattenfugen, tangentiale Kanten)"
+],
+[
+"*",
+"Unmark the selected edges: they are drawn only if they are sharp enough",
+"Markierung der ausgewählten Kanten aufheben: sie werden nur gezeichnet, wenn sie scharf genug sind"
+],
+[
+"*",
+"Unmark the selected edges instead",
+"Stattdessen die Markierung der ausgewählten Kanten aufheben"
+],
+[
+"*",
+"Select the marked edges of the objects in Edit Mode",
+"Die markierten Kanten der Objekte im Bearbeitungsmodus auswählen"
+],
+[
+"*",
+"Select edges first (Edit Mode, Edge select)",
+"Zuerst Kanten auswählen (Bearbeitungsmodus, Kantenauswahl)"
+],
+[
+"*",
+"{} edges marked, {} in all",
+"{} Kanten markiert, {} insgesamt"
+],
+[
+"*",
+"{} edges unmarked, {} marked",
+"{} Kanten demarkiert, {} markiert"
+],
+[
+"*",
+"{} marked edges",
+"{} markierte Kanten"
+],
+[
+"*",
+"{}: {} marked edges",
+"{}: {} markierte Kanten"
+],
+[
+"*",
+"Edit Mode: select edges, then Mark",
+"Bearbeitungsmodus: Kanten auswählen, dann Markieren"
+],
+[
+"*",
+"Drawing Language",
+"Sprache der Zeichnung"
+],
+[
+"*",
+"Language of the texts on the drawing",
+"Sprache der Texte auf der Zeichnung"
+],
+[
+"*",
+"Same as Blender's interface",
+"Wie Blenders Oberfläche"
+],
+[
+"*",
+"English",
+"Englisch"
+],
+[
+"*",
+"French",
+"Französisch"
+],
+[
+"*",
+"Title",
+"Titel"
+],
+[
+"*",
+"Project",
+"Projekt"
+],
+[
+"*",
+"Drawing No.",
+"Zeichnungsnr."
+],
+[
+"*",
+"Drawing number, also the file name",
+"Zeichnungsnummer, auch der Dateiname"
+],
+[
+"*",
+"Company",
+"Firma"
+],
+[
+"*",
+"Logo",
+"Logo"
+],
+[
+"*",
+"Image shown in the title block (PNG, JPEG…)",
+"Bild im Schriftfeld (PNG, JPEG…)"
+],
+[
+"*",
+"Author",
+"Ersteller"
+],
+[
+"*",
+"Revision",
+"Revision"
+],
+[
+"*",
+"Folder",
+"Ordner"
+],
+[
+"*",
+"Folder per Drawing",
+"Ordner je Zeichnung"
+],
+[
+"*",
+"Templates",
+"Vorlagen"
+],
+[
+"*",
+"Apply Template",
+"Vorlage anwenden"
+],
+[
+"*",
+"Save Template",
+"Vorlage speichern"
+],
+[
+"*",
+"Delete Template",
+"Vorlage löschen"
+],
+[
+"*",
+"Export Template",
+"Vorlage exportieren"
+],
+[
+"*",
+"Import Template",
+"Vorlage importieren"
+],
+[
+"*",
+"Delete",
+"Löschen"
+],
+[
+"*",
+"No template saved",
+"Keine Vorlage gespeichert"
+],
+[
+"*",
+"Template",
+"Vorlage"
+],
+[
+"*",
+"Manual Dimensions",
+"Manuelle Maße"
+],
+[
+"*",
+"From 2 Vertices",
+"Aus 2 Eckpunkten"
+],
+[
+"*",
+"From 3D Cursor",
+"Aus dem 3D-Cursor"
+],
+[
+"*",
+"Point B (3D Cursor)",
+"Punkt B (3D-Cursor)"
+],
+[
+"*",
+"Remove Dimension",
+"Maß entfernen"
+],
+[
+"*",
+"Select exactly 2 vertices ({} selected)",
+"Genau 2 Eckpunkte auswählen ({} ausgewählt)"
+],
+[
+"*",
+"Dimension added: {}",
+"Maß hinzugefügt: {}"
+],
+[
+"*",
+"Point A set: move the 3D cursor to point B and press again",
+"Punkt A gesetzt: den 3D-Cursor auf Punkt B setzen und erneut drücken"
+],
+[
+"*",
+"Point B is the same as point A: move the 3D cursor first",
+"Punkt B ist gleich Punkt A: zuerst den 3D-Cursor verschieben"
+],
+[
+"*",
+"Auto: views where the dimension shows its true length",
+"Auto: Ansichten, in denen das Maß in wahrer Länge erscheint"
+],
+[
+"*",
+"Balloons",
+"Positionsnummern"
+],
+[
+"*",
+"Front View",
+"Vorderansicht"
+],
+[
+"*",
+"Side View",
+"Seitenansicht"
+],
+[
+"*",
+"Top View",
+"Draufsicht"
+],
+[
+"*",
+"Isometric View",
+"Isometrische Ansicht"
+],
+[
+"*",
+"Batch Export",
+"Stapelexport"
+],
+[
+"*",
+"All Scenes",
+"Alle Szenen"
+],
+[
+"*",
+"Folder of .blend Files…",
+"Ordner mit .blend-Dateien…"
+],
+[
+"*",
+"{} plans made",
+"{} Zeichnungen erstellt"
+],
+[
+"*",
+"{} failed",
+"{} fehlgeschlagen"
+],
+[
+"*",
+"Save the file first: each scene is drawn from the saved file",
+"Zuerst die Datei speichern: jede Szene wird aus der gespeicherten Datei gezeichnet"
+],
+[
+"*",
+"Open Templates Folder",
+"Vorlagenordner öffnen"
+],
+[
+"*",
+"BOM to CSV / Excel",
+"Stückliste als CSV / Excel"
+],
+[
+"*",
+"Straight Leaders",
+"Gerade Hinweislinien"
+],
+[
+"*",
+"Custom Columns (between Part and Qty):",
+"Eigene Spalten (zwischen Benennung und Menge):"
+],
+[
+"*",
+"Title",
+"Titel"
+],
+[
+"*",
+"Source",
+"Quelle"
+],
+[
+"*",
+"Material",
+"Werkstoff"
+],
+[
+"*",
+"Custom Property",
+"Benutzerdefinierte Eigenschaft"
+],
+[
+"*",
+"Position",
+"Lage"
+],
+[
+"*",
+"Axis",
+"Achse"
+],
+[
+"*",
+"Reference",
+"Bezug"
+],
+[
+"*",
+"Min Edge",
+"Min. Kante"
+],
+[
+"*",
+"Center",
+"Mitte"
+],
+[
+"*",
+"Max Edge",
+"Max. Kante"
+],
+[
+"*",
+"Origin",
+"Ursprung"
+],
+[
+"*",
+"5 columns at most",
+"Höchstens 5 Spalten"
+],
+[
+"*",
+"Active Column",
+"Aktive Spalte"
+],
+[
+"*",
+"Column title on the drawing and in the CSV / Excel files",
+"Spaltentitel auf der Zeichnung und in den CSV-/Excel-Dateien"
+],
+[
+"*",
+"Overall size of the part, largest first, in the drawing units",
+"Gesamtgröße des Teils, die größte zuerst, in den Einheiten der Zeichnung"
+],
+[
+"*",
+"Materials of the part (its material slots)",
+"Werkstoffe des Teils (seine Materialplätze)"
+],
+[
+"*",
+"Collection of the part",
+"Sammlung des Teils"
+],
+[
+"Operator",
+"Add BOM Column",
+"Stücklistenspalte hinzufügen"
+],
+[
+"Operator",
+"Remove BOM Column",
+"Stücklistenspalte entfernen"
+],
+[
+"Operator",
+"Move BOM Column",
+"Stücklistenspalte verschieben"
+],
+[
+"*",
+"Each balloon right below, above or beside its part, on a straight leader (vertical under or over the view); balloons staggered on several rows when parts are close",
+"Jede Positionsnummer direkt unter, über oder neben ihrem Teil, an einer geraden Hinweislinie (senkrecht unter oder über der Ansicht); bei dicht stehenden Teilen in mehreren Reihen versetzt"
+],
+[
+"*",
+"BOM to CSV / Excel (Bill of Materials off)",
+"Stückliste als CSV / Excel (Stückliste aus)"
+],
+[
+"*",
+"Real Size (1:1)",
+"Natürliche Größe (1:1)"
+],
+[
+"*",
+"Put all the files of the drawing (PDF, SVG…) in a folder named after the drawing number, inside Folder",
+"Alle Dateien der Zeichnung (PDF, SVG…) in einen nach der Zeichnungsnummer benannten Ordner in Ordner legen"
+],
+[
+"*",
+"Open PDF",
+"PDF öffnen"
+],
+[
+"*",
+"Open the PDF when the plan is done",
+"Das PDF öffnen, wenn die Zeichnung fertig ist"
+],
+[
+"*",
+"Sheets by Collection",
+"Blätter nach Sammlung"
+],
+[
+"*",
+"One sheet per group of collections, each with its name and scale",
+"Ein Blatt je Gruppe von Sammlungen, jedes mit Namen und Maßstab"
+],
+[
+"*",
+"Name",
+"Name"
+],
+[
+"*",
+"Sheet",
+"Blatt"
+],
+[
+"*",
+"View",
+"Ansicht"
+],
+[
+"*",
+"Top",
+"Oben"
+],
+[
+"*",
+"Front",
+"Vorne"
+],
+[
+"*",
+"Side",
+"Seite"
+],
+[
+"*",
+"Reference",
+"Bezug"
+],
+[
+"*",
+"Point of each object used as a station",
+"Punkt jedes Objekts, der als Station dient"
+],
+[
+"*",
+"Edge on the left of the view on the sheet",
+"Kante links der Ansicht auf dem Blatt"
+],
+[
+"*",
+"Edge on the right of the view on the sheet",
+"Kante rechts der Ansicht auf dem Blatt"
+],
+[
+"*",
+"Point of each object used as a station, named after the side of the model",
+"Punkt jedes Objekts, der als Station dient, benannt nach der Seite des Modells"
+],
+[
+"*",
+"Left Edge",
+"Linke Kante"
+],
+[
+"*",
+"Center",
+"Mitte"
+],
+[
+"*",
+"Right Edge",
+"Rechte Kante"
+],
+[
+"*",
+"Origin",
+"Ursprung"
+],
+[
+"*",
+"Tolerance",
+"Toleranz"
+],
+[
+"*",
+"Positions",
+"Lagen"
+],
+[
+"*",
+"Write each station's coordinate from the world origin under the chain",
+"Die Koordinate jeder Station vom Weltursprung unter die Kette schreiben"
+],
+[
+"*",
+"Intervals that differ by less than this are merged into “n × pitch” (model imprecision)",
+"Abstände, die sich um weniger als diesen Wert unterscheiden, werden zu „n × Teilung“ zusammengefasst (Ungenauigkeit des Modells)"
+],
+[
+"*",
+"Chain Dimensions",
+"Kettenmaße"
+],
+[
+"Operator",
+"Add Chain",
+"Kette hinzufügen"
+],
+[
+"Operator",
+"Remove Chain",
+"Kette entfernen"
+],
+[
+"*",
+"Add a chain dimension",
+"Ein Kettenmaß hinzufügen"
+],
+[
+"*",
+"Remove the active chain dimension",
+"Das aktive Kettenmaß entfernen"
+],
+[
+"*",
+"Revisions",
+"Revisionen"
+],
+[
+"*",
+"Custom Fields",
+"Eigene Felder"
+],
+[
+"*",
+"Remarks",
+"Bemerkungen"
+],
+[
+"*",
+"Ownership",
+"Eigentum"
+],
+[
+"*",
+"Rev.",
+"Rev."
+],
+[
+"*",
+"Description",
+"Beschreibung"
+],
+[
+"*",
+"Date",
+"Datum"
+],
+[
+"*",
+"Field",
+"Feld"
+],
+[
+"*",
+"Value",
+"Wert"
+],
+[
+"*",
+"Text (Text Editor) written above the title block",
+"Text (Texteditor) über dem Schriftfeld"
+],
+[
+"*",
+"Ownership notice at the bottom of the title block, e.g. “This drawing is the property of … — all rights reserved”",
+"Eigentumsvermerk unten im Schriftfeld, z. B. „Diese Zeichnung ist Eigentum von … — alle Rechte vorbehalten“"
+],
+[
+"*",
+"Write the remarks in the Text Editor",
+"Die Bemerkungen im Texteditor schreiben"
+],
+[
+"Operator",
+"Add",
+"Hinzufügen"
+],
+[
+"Operator",
+"Remove",
+"Entfernen"
+],
+[
+"*",
+"Add a row",
+"Eine Zeile hinzufügen"
+],
+[
+"*",
+"Remove the active row",
+"Die aktive Zeile entfernen"
+],
+[
+"*",
+"Coordinate Grid",
+"Koordinatenraster"
+],
+[
+"*",
+"Mode",
+"Modus"
+],
+[
+"*",
+"Ruler",
+"Lineal"
+],
+[
+"*",
+"Grid",
+"Raster"
+],
+[
+"*",
+"Graduations in world coordinates above and left of the views",
+"Teilung in Weltkoordinaten über und links der Ansichten"
+],
+[
+"*",
+"Architect grid: axis lines with bubbles 1, 2, 3 and A, B, C",
+"Architektenraster: Achslinien mit Kreisen 1, 2, 3 und A, B, C"
+],
+[
+"*",
+"Step",
+"Schritt"
+],
+[
+"*",
+"Spacing in drawing units; 0 = automatic (about 10 intervals)",
+"Abstand in Zeichnungseinheiten; 0 = automatisch (etwa 10 Abstände)"
+],
+[
+"*",
+"Object whose location is the zero of the coordinates (world origin if empty)",
+"Objekt, dessen Position der Nullpunkt der Koordinaten ist (Weltursprung, wenn leer)"
+],
+[
+"*",
+"Draw",
+"Zeichnen"
+],
+[
+"*",
+"Draw the front view",
+"Die Vorderansicht zeichnen"
+],
+[
+"*",
+"Draw the side view",
+"Die Seitenansicht zeichnen"
+],
+[
+"*",
+"Draw the top view",
+"Die Draufsicht zeichnen"
+],
+[
+"*",
+"No view selected (Views panel)",
+"Keine Ansicht ausgewählt (Bereich Ansichten)"
+],
+[
+"*",
+"Object Labels",
+"Objektbeschriftungen"
+],
+[
+"*",
+"Isometric",
+"Isometrisch"
+],
+[
+"*",
+"Text",
+"Text"
+],
+[
+"*",
+"Fast",
+"Schnell"
+],
+[
+"*",
+"About a third faster on heavy models: back faces ignored and no intersection lines (lines missing on open surfaces seen from behind and where two objects cross); for drafts",
+"Etwa ein Drittel schneller bei schweren Modellen: Rückseiten ignoriert und keine Schnittlinien (Linien fehlen bei offenen, von hinten gesehenen Flächen und wo sich zwei Objekte durchdringen); für Entwürfe"
+],
+[
+"*",
+"Combine Equal Spacing",
+"Gleiche Abstände zusammenfassen"
+],
+[
+"*",
+"Equal intervals in a row written once as “n × pitch = total”; off: every interval and every position dimensioned",
+"Gleiche Abstände in einer Reihe einmal als „n × Teilung = Gesamt“; aus: jeder Abstand und jede Lage bemaßt"
+],
+[
+"*",
+"Own Views",
+"Eigene Ansichten"
+],
+[
+"*",
+"This sheet draws its own views instead of those of the Views panel",
+"Dieses Blatt zeichnet eigene Ansichten statt der des Bereichs Ansichten"
+],
+[
+"*",
+"no view selected",
+"keine Ansicht ausgewählt"
+],
+[
+"*",
+"Legend",
+"Legende"
+],
+[
+"*",
+"Abbreviation",
+"Abkürzung"
+],
+[
+"*",
+"Viewpoint",
+"Blickpunkt"
+],
+[
+"*",
+"Corner the isometric view is seen from",
+"Ecke, von der aus die isometrische Ansicht gesehen wird"
+],
+[
+"*",
+"Front and the side shown by the side view",
+"Vorderseite und die in der Seitenansicht gezeigte Seite"
+],
+[
+"*",
+"Front Left",
+"Vorne links"
+],
+[
+"*",
+"Front Right",
+"Vorne rechts"
+],
+[
+"*",
+"Back Left",
+"Hinten links"
+],
+[
+"*",
+"Back Right",
+"Hinten rechts"
+],
+[
+"*",
+"Viewport",
+"Ansichtsfenster"
+],
+[
+"*",
+"Same angle as the 3D Viewport (orthographic, from the view's direction)",
+"Gleicher Winkel wie das 3D-Ansichtsfenster (orthografisch, aus dessen Blickrichtung)"
+],
+[
+"*",
+"Hide .001 Suffix",
+"Endung .001 ausblenden"
+],
+[
+"*",
+"Write Frame instead of Frame.001",
+"Rahmen statt Rahmen.001 schreiben"
+],
+[
+"*",
+"Text Size",
+"Textgröße"
+],
+[
+"*",
+"Height of the label text on the sheet (mm)",
+"Höhe des Beschriftungstexts auf dem Blatt (mm)"
+],
+[
+"*",
+"Object Name",
+"Objektname"
+],
+[
+"*",
+"Name of each object (a collection instance: its empty)",
+"Name jedes Objekts (eine Sammlungsinstanz: ihr Empty)"
+],
+[
+"*",
+"Value of a custom property; objects without it are not labeled",
+"Wert einer benutzerdefinierten Eigenschaft; Objekte ohne sie werden nicht beschriftet"
+],
+[
+"*",
+"Bill of Materials",
+"Stückliste"
+],
+[
+"*",
+"Count by",
+"Zählen nach"
+],
+[
+"*",
+"Base Name",
+"Grundname"
+],
+[
+"*",
+"Objects named Seat, Seat.001… count as one row “Seat”",
+"Objekte namens Sitz, Sitz.001… zählen als eine Zeile „Sitz“"
+],
+[
+"*",
+"One row per collection",
+"Eine Zeile je Sammlung"
+],
+[
+"*",
+"Custom Property",
+"Benutzerdefinierte Eigenschaft"
+],
+[
+"*",
+"One row per value of a custom property",
+"Eine Zeile je Wert einer benutzerdefinierten Eigenschaft"
+],
+[
+"*",
+"Property",
+"Eigenschaft"
+],
+[
+"*",
+"Custom property of the objects (Object Properties > Custom Properties)",
+"Benutzerdefinierte Eigenschaft der Objekte (Objekteigenschaften > Benutzerdefinierte Eigenschaften)"
+],
+[
+"*",
+"Views",
+"Ansichten"
+],
+[
+"*",
+"Title Block",
+"Schriftfeld"
+],
+[
+"*",
+"Output",
+"Ausgabe"
+],
+[
+"*",
+"Lines",
+"Linien"
+],
+[
+"*",
+"Annotations",
+"Anmerkungen"
+],
+[
+"*",
+"Front, Side, Top",
+"Vorne, Seite, Oben"
+],
+[
+"*",
+"Labels",
+"Beschriftungen"
+],
+[
+"*",
+"Chains",
+"Ketten"
+],
+[
+"*",
+"Grid",
+"Raster"
+],
+[
+"*",
+"BOM",
+"Stückliste"
+],
+[
+"*",
+"Style",
+"Stil"
+],
+[
+"*",
+"Approval and Manufacturing",
+"Freigabe und Fertigung"
+],
+[
+"*",
+"Dimensions",
+"Maße"
+],
+[
+"*",
+"Manual",
+"Manuell"
+],
+[
+"*",
+"On",
+"Ein"
+],
+[
+"*",
+"Overall dimensions are always drawn",
+"Gesamtmaße werden immer gezeichnet"
+],
+[
+"*",
+"Section Views",
+"Schnittansichten"
+],
+[
+"*",
+"Cutting Plane",
+"Schnittebene"
+],
+[
+"*",
+"Empty that places the cutting plane",
+"Empty, das die Schnittebene platziert"
+],
+[
+"*",
+"Cut View",
+"Geschnittene Ansicht"
+],
+[
+"*",
+"View of the drawing shown as a section (one section per view)",
+"Ansicht der Zeichnung, die als Schnitt gezeigt wird (ein Schnitt je Ansicht)"
+],
+[
+"*",
+"Front view, cut by a plane parallel to it",
+"Vorderansicht, geschnitten von einer dazu parallelen Ebene"
+],
+[
+"*",
+"Side view, cut by a plane parallel to it",
+"Seitenansicht, geschnitten von einer dazu parallelen Ebene"
+],
+[
+"*",
+"Top view, cut by a horizontal plane",
+"Draufsicht, geschnitten von einer waagerechten Ebene"
+],
+[
+"*",
+"Position",
+"Lage"
+],
+[
+"*",
+"Where the plane cuts the parts, from the side the view looks at (50 %: the middle). You can also move the plane with G in the 3D View",
+"Wo die Ebene die Teile schneidet, von der Blickseite der Ansicht aus (50 %: die Mitte). Die Ebene lässt sich auch mit G in der 3D-Ansicht verschieben"
+],
+[
+"*",
+"Letter",
+"Buchstabe"
+],
+[
+"*",
+"Name of the section (A gives « SECTION A–A »)",
+"Name des Schnitts (A ergibt „SCHNITT A–A“)"
+],
+[
+"*",
+"Hatch (mm)",
+"Schraffur (mm)"
+],
+[
+"*",
+"Distance between hatch lines on the sheet, in mm (smaller on small cut faces)",
+"Abstand der Schraffurlinien auf dem Blatt in mm (kleiner bei kleinen Schnittflächen)"
+],
+[
+"*",
+"Color",
+"Farbe"
+],
+[
+"*",
+"Colour of this cutting plane in the 3D View and on the drawing",
+"Farbe dieser Schnittebene in der 3D-Ansicht und auf der Zeichnung"
+],
+[
+"*",
+"Active Cut",
+"Aktiver Schnitt"
+],
+[
+"*",
+"Hide Cut Material",
+"Geschnittenes Material ausblenden"
+],
+[
+"*",
+"Hide in the 3D View the material in front of the active plane, as in its section",
+"In der 3D-Ansicht das Material vor der aktiven Ebene ausblenden, wie in ihrem Schnitt"
+],
+[
+"*",
+"Colored Planes",
+"Farbige Ebenen"
+],
+[
+"*",
+"Draw each cutting plane in its colour on the drawing (cut lines, isometric view, section titles and a light tint under the hatching). Off: black and white, as ISO 128",
+"Jede Schnittebene in ihrer Farbe auf der Zeichnung (Schnittverläufe, isometrische Ansicht, Schnitttitel und ein leichter Ton unter der Schraffur). Aus: schwarz-weiß, wie ISO 128"
+],
+[
+"*",
+"Planes in Isometric",
+"Ebenen in der Isometrie"
+],
+[
+"*",
+"Show where each section is taken on an isometric view of the drawing",
+"Auf einer isometrischen Ansicht der Zeichnung zeigen, wo jeder Schnitt liegt"
+],
+[
+"*",
+"Separate Page, Cut",
+"Eigene Seite, geschnitten"
+],
+[
+"*",
+"An extra page with one isometric view per cutting plane, the material in front of the plane removed; the main isometric view stays clean",
+"Eine zusätzliche Seite mit einer isometrischen Ansicht je Schnittebene, das Material vor der Ebene entfernt; die isometrische Hauptansicht bleibt sauber"
+],
+[
+"*",
+"Separate Page",
+"Eigene Seite"
+],
+[
+"*",
+"An extra page with one whole isometric view per cutting plane; the main isometric view stays clean",
+"Eine zusätzliche Seite mit einer ganzen isometrischen Ansicht je Schnittebene; die isometrische Hauptansicht bleibt sauber"
+],
+[
+"*",
+"Main Isometric View",
+"Isometrische Hauptansicht"
+],
+[
+"*",
+"All the cutting planes on the isometric view of the drawing",
+"Alle Schnittebenen in der isometrischen Ansicht der Zeichnung"
+],
+[
+"*",
+"No cutting planes in isometric",
+"Keine Schnittebenen in der Isometrie"
+],
+[
+"*",
+"Cut the parts parallel to:",
+"Die Teile schneiden parallel zu:"
+],
+[
+"*",
+"Add a cut parallel to:",
+"Einen Schnitt hinzufügen parallel zu:"
+],
+[
+"*",
+"Letter {} used twice",
+"Buchstabe {} doppelt verwendet"
+],
+[
+"*",
+"“{}” is not closed: no hatching",
+"„{}“ ist nicht geschlossen: keine Schraffur"
+],
+[
+"*",
+"Heavy scene: cuts shown on the drawing only",
+"Schwere Szene: Schnitte nur auf der Zeichnung gezeigt"
+],
+[
+"*",
+"No visible part to cut",
+"Kein sichtbares Teil zum Schneiden"
+],
+[
+"*",
+"The {} view is already cut by {}: one section per view",
+"Die Ansicht {} ist bereits durch {} geschnitten: ein Schnitt je Ansicht"
+],
+[
+"Operator",
+"Add Cutting Plane",
+"Schnittebene hinzufügen"
+],
+[
+"Operator",
+"Remove Cutting Plane",
+"Schnittebene entfernen"
+],
+[
+"Operator",
+"Select Plane",
+"Ebene auswählen"
+],
+[
+"*",
+"Add a cutting plane through the middle of the parts, parallel to this view; move it with G",
+"Eine Schnittebene durch die Mitte der Teile hinzufügen, parallel zu dieser Ansicht; mit G verschieben"
+],
+[
+"*",
+"Remove the active cutting plane (its view is drawn without section again)",
+"Die aktive Schnittebene entfernen (ihre Ansicht wird wieder ohne Schnitt gezeichnet)"
+],
+[
+"*",
+"Select the active cutting plane, to move it with G",
+"Die aktive Schnittebene auswählen, um sie mit G zu verschieben"
+],
+[
+"Operator",
+"Make Plan",
+"Zeichnung erstellen"
+],
+[
+"Operator",
+"Cancel",
+"Abbrechen"
+],
+[
+"Operator",
+"Open Last Plan",
+"Letzte Zeichnung öffnen"
+],
+[
+"Operator",
+"Add Sheet",
+"Blatt hinzufügen"
+],
+[
+"Operator",
+"Remove Sheet",
+"Blatt entfernen"
+],
+[
+"Operator",
+"One Sheet per Collection",
+"Ein Blatt je Sammlung"
+],
+[
+"Operator",
+"Add Collection",
+"Sammlung hinzufügen"
+],
+[
+"Operator",
+"Remove Collection",
+"Sammlung entfernen"
+],
+[
+"Operator",
+"Move Sheet",
+"Blatt verschieben"
+],
+[
+"*",
+"Move the active sheet up or down (order of the pages)",
+"Das aktive Blatt nach oben oder unten verschieben (Reihenfolge der Seiten)"
+],
+[
+"*",
+"Draw the plan (PDF and SVG) in the background, without changing the scene",
+"Die Zeichnung (PDF und SVG) im Hintergrund erstellen, ohne die Szene zu ändern"
+],
+[
+"*",
+"Stop the plan being drawn",
+"Das Zeichnen der Zeichnung abbrechen"
+],
+[
+"*",
+"Open the last plan. Alt+click: open its folder",
+"Die letzte Zeichnung öffnen. Alt+Klick: ihren Ordner öffnen"
+],
+[
+"*",
+"Add a sheet",
+"Ein Blatt hinzufügen"
+],
+[
+"*",
+"Remove the active sheet",
+"Das aktive Blatt entfernen"
+],
+[
+"*",
+"One sheet per top-level collection of the scene (replaces the list)",
+"Ein Blatt je Sammlung der obersten Ebene der Szene (ersetzt die Liste)"
+],
+[
+"*",
+"Add a collection to the active sheet",
+"Dem aktiven Blatt eine Sammlung hinzufügen"
+],
+[
+"*",
+"Remove the collection from the active sheet",
+"Die Sammlung vom aktiven Blatt entfernen"
+],
+[
+"*",
+"The title becomes the generic name",
+"Der Titel wird zum allgemeinen Namen"
+],
+[
+"*",
+"Collections of “{}”",
+"Sammlungen von „{}“"
+],
+[
+"*",
+"Collections counted (all if empty)",
+"Gezählte Sammlungen (alle, wenn leer)"
+],
+[
+"*",
+"Shown on sheets",
+"Auf den Blättern gezeigt"
+],
+[
+"*",
+"Bill of Materials: {}",
+"Stückliste: {}"
+],
+[
+"*",
+"nothing to count (check its collections)",
+"nichts zu zählen (ihre Sammlungen prüfen)"
+],
+[
+"*",
+"Sub-collections of “{}” only",
+"Nur Untersammlungen von „{}“"
+],
+[
+"*",
+"no collection",
+"keine Sammlung"
+],
+[
+"*",
+"collection outside “{}”",
+"Sammlung außerhalb von „{}“"
+],
+[
+"*",
+"nothing to draw (check Objects)",
+"nichts zu zeichnen (Objekte prüfen)"
+],
+[
+"*",
+"Sheet “{}”: {}",
+"Blatt „{}“: {}"
+],
+[
+"*",
+"Nothing to draw",
+"Nichts zu zeichnen"
+],
+[
+"*",
+"Starting…",
+"Start…"
+],
+[
+"*",
+"Cancelled",
+"Abgebrochen"
+],
+[
+"*",
+"Blender stopped before the end (code {})",
+"Blender hat vor dem Ende angehalten (Code {})"
+],
+[
+"*",
+"log",
+"Protokoll"
+],
+[
+"*",
+"Cannot write “{}” in {}",
+"„{}“ kann nicht in {} geschrieben werden"
+],
+[
+"*",
+"“{}” is open in another program: saved as “{}”",
+"„{}“ ist in einem anderen Programm geöffnet: gespeichert als „{}“"
+],
+[
+"*",
+"Error",
+"Fehler"
+],
+[
+"*",
+"{} sheet in {} s",
+"{} Blatt in {} s"
+],
+[
+"*",
+"{} sheets in {} s",
+"{} Blätter in {} s"
+],
+[
+"*",
+"No collection with objects",
+"Keine Sammlung mit Objekten"
+],
+[
+"*",
+"German",
+"Deutsch"
+],
+[
+"*",
+"Spanish",
+"Spanisch"
+],
+[
+"*",
+"Country",
+"Land"
+],
+[
+"*",
+"Drawing rules of a country: sets the projection, the unit, the standard and the language of the drawing (each one can still be changed)",
+"Zeichnungsregeln eines Landes: legt Projektion, Einheit, Norm und Sprache der Zeichnung fest (alles bleibt änderbar)"
+],
+[
+"*",
+"International",
+"International"
+],
+[
+"*",
+"ISO rules; the projection picks the standard, as before",
+"ISO-Regeln; die Projektion wählt die Norm, wie bisher"
+],
+[
+"*",
+"United States",
+"Vereinigte Staaten"
+],
+[
+"*",
+"ASME Y14.5, Y14.1: American (third angle) projection, inches",
+"ASME Y14.5, Y14.1: amerikanische Projektion (Projektionsmethode 3), Zoll"
+],
+[
+"*",
+"Japan",
+"Japan"
+],
+[
+"*",
+"JIS B 0001: American (third angle) projection with ISO-style dimensions, millimetres, drawing in Japanese, JIS B 0405 general tolerances",
+"JIS B 0001: amerikanische Projektion (Projektionsmethode 3) mit Bemaßung nach ISO, Millimeter, Zeichnung auf Japanisch, Allgemeintoleranzen JIS B 0405"
+],
+[
+"*",
+"Japanese",
+"Japanisch"
+],
+[
+"*",
+"JIS B 0001, Z 8311: dimensions as in ISO, JIS B 0405 and B 0419 general tolerances",
+"JIS B 0001, Z 8311: Bemaßung wie bei ISO, Allgemeintoleranzen JIS B 0405 und B 0419"
+],
+[
+"*",
+"France",
+"Frankreich"
+],
+[
+"*",
+"NF EN ISO 128, 5457, 7200: European (first angle) projection, millimetres, drawing in French (decimal comma), ISO 2768 general tolerances (NF EN 22768)",
+"NF EN ISO 128, 5457, 7200: europäische Projektion (Methode 1), Millimeter, Zeichnung auf Französisch (Dezimalkomma), Allgemeintoleranzen ISO 2768 (NF EN 22768)"
+]
+],
+"plan": {
+"Face": "VORDERANSICHT",
+"Gauche": "SEITENANSICHT VON LINKS",
+"Droite": "SEITENANSICHT VON RECHTS",
+"Dessus": "DRAUFSICHT",
+"Perspective": "ISOMETRISCHE ANSICHT",
+"iso": "ISOMETRIE · NICHT MASSSTÄBLICH",
+"scale_of": "MASSSTAB {s}",
+"disclaimer": "COMPUTERERZEUGTE ZEICHNUNG (BLENDER LINE ART) — NICHT AUS DEM AUSDRUCK MESSEN, DIE MASSE GELTEN",
+"generated": "Erstellt mit {brand} aus {file}. Nur Gesamtmaße.",
+"generated_tool": "Erstellt mit {brand} mit {tool} (Blender {blender}) aus {file}. Nur Gesamtmaße.",
+"TITLE": "BENENNUNG",
+"PROJECTION": "PROJEKTION",
+"first": "METHODE 1",
+"third": "METHODE 3",
+"PROJECT": "PROJEKT",
+"AUTHOR": "GEZEICHNET",
+"FILE": "DATEI",
+"UNIT": "EINHEIT",
+"REV": "REV.",
+"NUMBER": "ZEICHNUNGSNR.",
+"SCALE": "MASSSTAB",
+"SIZE": "FORMAT",
+"SHEET": "BLATT",
+"DATE": "DATUM",
+"DESC": "BESCHREIBUNG",
+"REMARKS": "BEMERKUNGEN",
+"ITEM": "POS.",
+"PART": "BENENNUNG",
+"QTY": "MENGE",
+"BOM": "STÜCKLISTE",
+"LEGEND": "LEGENDE",
+"CODE": "ABK.",
+"TOTAL": "GESAMT",
+"more": "… {n} weitere Zeilen",
+"EDGES": "KANTEN (ISO 13715)",
+"CHECKED": "GEPRÜFT",
+"APPROVED": "FREIGEGEBEN",
+"TOL": "ALLGEMEINTOLERANZEN",
+"TOL_asme": "TOLERANZEN, SOWEIT NICHT ANGEGEBEN",
+"MATERIAL": "WERKSTOFF",
+"annex_see": "STÜCKLISTE: SIEHE BLATT {n}",
+"tol_table": "ALLGEMEINTOLERANZEN ISO 2768-{c} (mm)",
+"tol_size": "NENNMASS",
+"tol_dev": "ABMASS",
+"annex_cont": "STÜCKLISTE (FORTSETZUNG)",
+"dims": "MASSE IN {u} · GESAMT (B × T × H) {a} × {b} × {c}",
+"origin": "VOM WELTURSPRUNG: ",
+"range": "{a} {lo} bis {hi}",
+"hidden": "VERDECKTE KANTEN GESTRICHELT",
+"hidden_main": " (NUR HAUPTKANTEN)",
+"view_empty": "{v}: keine Linien (keine sichtbaren Flächen? die Zeichnung erneut erstellen; falls es wieder auftritt, die Modifikatoren an einer Kopie anwenden)",
+"nothing": "nichts zu zeichnen",
+"noview": "keine Ansicht ausgewählt",
+"nothing_on": "nichts zu zeichnen auf Blatt „{s}“",
+"hidden_skip": "verdeckte Kanten übersprungen: {n} Dreiecke, zu viele für eine lesbare Zeichnung (die benötigten Teile isolieren)",
+"hidden_trim": "{v}: verdeckte Kanten vereinfacht ({cut} kleine Striche entfernt, {kept} behalten)",
+"hidden_trim_all": "Verdeckte Kanten in {n} Ansicht{s} vereinfacht: kleine Striche zur besseren Lesbarkeit entfernt",
+"view_done": "{v}: {n} Punkte in {t:.1f} s",
+"section": "SCHNITT {l}–{l}",
+"plane_view": "SCHNITTEBENE {l}–{l}",
+"balloon_free": "gerade Hinweislinien in {v} unmöglich (Teile zu dicht): Positionsnummern frei platziert",
+"sec_heavy": "schwere Szene: Schnittebenen in ganzen isometrischen Ansichten gezeigt, nicht geschnitten (schneller)",
+"planes": "SCHNITTEBENEN",
+"cams": "KAMERAANSICHTEN",
+"cam_out": "Kamera {c}: sie sieht keines der Teile der Zeichnung",
+"sec_out": "Schnitt {l}–{l}: die Schnittebene schneidet die Teile nicht",
+"sec_open": "Schnitt {l}–{l}: „{o}“ ist nicht geschlossen, sein Schnitt wird nicht schraffiert",
+"sec_noview": "Schnitt {l}–{l}: die gewählte Ansicht ist nicht auf der Zeichnung",
+"sec_noline": "Schnitt {l}–{l}: keine Ansicht zeigt die Schnittebene",
+"sec_same": "Schnitt {l}–{l}: die Ansicht ist bereits durch {m}–{m} geschnitten, ein Schnitt je Ansicht",
+"views": {
+"Face": "vorne",
+"Gauche": "links",
+"Droite": "rechts",
+"Dessus": "oben",
+"Perspective": "isometrisch"
+}
+}
+}
