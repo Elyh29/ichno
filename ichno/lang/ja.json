@@ -2964,6 +2964,166 @@
 "*",
 "NF EN ISO 128, 5457, 7200: European (first angle) projection, millimetres, drawing in French (decimal comma), ISO 2768 general tolerances (NF EN 22768)",
 "NF EN ISO 128、5457、7200：第一角法、ミリメートル、フランス語の図面（小数点はコンマ）、普通公差 ISO 2768（NF EN 22768）"
+],
+[
+"*",
+"China",
+"中国"
+],
+[
+"*",
+"GB/T 4457, 4458.4, 14689, 14691: European (first angle) projection, millimetres, drawing in Simplified Chinese, date year-month-day, GB/T 1804 general tolerances",
+"GB/T 4457、4458.4、14689、14691：第一角法、ミリメートル、簡体字中国語の図面、日付は年-月-日、普通公差 GB/T 1804"
+],
+[
+"*",
+"Chinese (Simplified)",
+"中国語（簡体字）"
+],
+[
+"*",
+"GB/T 4458.4, 14689: dimensions as in ISO, GB/T 1804 and GB/T 1184 general tolerances",
+"GB/T 4458.4、14689：寸法は ISO と同じ、普通公差 GB/T 1804 と GB/T 1184"
+],
+[
+"*",
+"Date Format",
+"日付の形式"
+],
+[
+"*",
+"Date written in the title block",
+"表題欄に書く日付"
+],
+[
+"*",
+"The country's format; otherwise day/month/year, month/day/year in inches",
+"国の形式。それ以外は日/月/年、インチでは月/日/年"
+],
+[
+"*",
+"Year-month-day (ISO 8601, GB/T 7408)",
+"年-月-日（ISO 8601、GB/T 7408）"
+],
+[
+"*",
+"Day/month/year",
+"日/月/年"
+],
+[
+"*",
+"Day.month.year",
+"日.月.年"
+],
+[
+"*",
+"Month/day/year (United States)",
+"月/日/年（米国）"
+],
+[
+"*",
+"Year/month/day (Japan)",
+"年/月/日（日本）"
+],
+[
+"*",
+"Drawing",
+"図面"
+],
+[
+"*",
+"Use for",
+"適用先"
+],
+[
+"*",
+"New Scenes",
+"新しいシーン"
+],
+[
+"*",
+"Every Drawing",
+"すべての図面"
+],
+[
+"*",
+"Scenes without Ichno settings start with these values; a scene keeps its own settings",
+"Ichno の設定がないシーンはこの値で始まり、シーンは自分の設定を保持します"
+],
+[
+"*",
+"Every scene follows the country: these values are put on the scene at each Make Plan",
+"すべてのシーンが国に従います。Make Plan のたびにこの値がシーンに設定されます"
+],
+[
+"*",
+"Drawing rules, units, language and date of new drawings",
+"新しい図面の製図規則、単位、言語、日付"
+],
+[
+"*",
+"Differences from ISO: {}",
+"ISO との違い：{}"
+],
+[
+"*",
+"Same as the ISO base",
+"ISO 基準と同じ"
+],
+[
+"*",
+"Changed by hand: {}",
+"手動で変更：{}"
+],
+[
+"*",
+"No change by hand",
+"手動の変更なし"
+],
+[
+"*",
+"Reset",
+"リセット"
+],
+[
+"*",
+"Put back the values of the country",
+"国の値に戻す"
+],
+[
+"*",
+"Copy as JSON",
+"JSON としてコピー"
+],
+[
+"*",
+"Copy the country's settings (what differs from the ISO base, with the changes by hand) to the clipboard, to share them",
+"国の設定（ISO 基準との違いと手動の変更）をクリップボードにコピーして共有します"
+],
+[
+"*",
+"Apply to Scene",
+"シーンに適用"
+],
+[
+"*",
+"Put these settings on the current scene (its own settings are replaced)",
+"この設定を現在のシーンに適用します（シーン独自の設定は置き換えられます）"
+],
+[
+"*",
+"Country from the preferences, for every drawing",
+"環境設定の国をすべての図面に使用"
+],
+[
+"*",
+"Standard PDF fonts, not embedded: nothing is added to the files",
+"標準 PDF フォント（埋め込みなし）：ファイルは大きくなりません"
+],
+[
+"*",
+"Off",
+"オフ"
 ]
 ],
 "plan": {

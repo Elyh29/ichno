@@ -1126,6 +1126,8 @@ CJK_FONTS = {
            "/System/Library/Fonts/Supplemental/Songti.ttc", "/Library/Fonts/Arial Unicode.ttf", "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
            "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf", "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
            "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
+    "zh_plan": ("simfang.ttf", "/System/Library/Fonts/Supplemental/STFangsong.ttf", "/Library/Fonts/STFangsong.ttf",
+                "/usr/share/fonts/truetype/arphic-gkai00mp/gkai00mp.ttf"),
     "ja": ("YuGothM.ttc", "meiryo.ttc", "msgothic.ttc",
            "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc", "/System/Library/Fonts/Hiragino Sans GB.ttc", "/System/Library/Fonts/Supplemental/Osaka.ttf",
            "/Library/Fonts/Arial Unicode.ttf", "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
@@ -1145,7 +1147,7 @@ class CJKOutlines:
         win = os.path.join(os.environ.get("WINDIR", "C:\\Windows"), "Fonts")
         local = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Microsoft", "Windows", "Fonts")
         out = []
-        for f in CJK_FONTS[region]:
+        for f in CJK_FONTS[region] + (CJK_FONTS["zh"] if region == "zh_plan" else ()):
             out += [f] if os.path.isabs(f) else [os.path.join(win, f), os.path.join(local, f)]
         out = [f for f in out if os.path.isfile(f)]
         if not blender:
@@ -1473,6 +1475,9 @@ def run(SPEC, OUT, progress=None):
     plansheet.CJK_OUTLINES = CJKOutlines()
     if SPEC.get("standard") == "jis":
         TX = dict(TX, tol_table=TX["tol_table"].replace("ISO 2768", "JIS B 0405"))
+    elif SPEC.get("standard") == "gb":
+        TX = dict(TX, tol_table=TX["tol_table"].replace("ISO 2768", "GB/T 1804"))
+    plansheet.PREFER_ZH = lang == "zh"
     HOLES = SPEC.get("holes") or {}
     ARCH = SPEC.get("arch") if isinstance(SPEC.get("arch"), dict) else None
     if ARCH:
@@ -3082,13 +3087,14 @@ def run(SPEC, OUT, progress=None):
             yb = top - 5
         if XT.get("holes") and HOLE_ROWS:
             top = yb - (len(HOLE_ROWS) + 1) * REV_ROW
-            P.text(tx, top - 2, {"fr": "TABLEAU DES TROUS — ORIGINE : COIN BAS GAUCHE DE LA VUE", "ja": "穴位置表 — 原点：投影図の左下隅"}.get(
+            P.text(tx, top - 2, {"fr": "TABLEAU DES TROUS — ORIGINE : COIN BAS GAUCHE DE LA VUE", "ja": "穴位置表 — 原点：投影図の左下隅",
+                                 "zh": "孔位表 — 原点：视图左下角"}.get(
                 lang, "HOLE TABLE — ORIGIN: BOTTOM LEFT CORNER OF THE VIEW"), 2.5, bold=True)
             P.poly([(tx, top), (tx + tb_w, top), (tx + tb_w, yb), (tx, yb)], 0.35, closed=True)
             cols = (0, 0.18, 0.45, 0.72, 1)
             for f in cols[1:-1]:
                 P.line(X(f), top, X(f), yb, 0.2)
-            head = ({"fr": "REP.", "ja": "記号"}.get(lang, "TAG"), "X", "Y", "Ø")
+            head = ({"fr": "REP.", "ja": "記号", "zh": "标记"}.get(lang, "TAG"), "X", "Y", "Ø")
             for i, r in enumerate([head] + [(t, fmt(x), fmt(y), "Ø" + fmt(d)) for t, x, y, d in HOLE_ROWS]):
                 yy = top + i * REV_ROW
                 if i:

@@ -4,7 +4,7 @@
 # Ichno: interface languages, loaded from the language pack (lang/)
 import bpy
 
-LANGUAGES = ("en", "fr", "de", "es", "ja")
+LANGUAGES = ("en", "fr", "de", "es", "ja", "zh")
 
 
 def _pack():
@@ -37,7 +37,7 @@ def rpt(key, *args):
     return bpy.app.translations.pgettext_rpt(key).format(*args)
 
 
-COUNTRY_LANG = {"jp": "ja", "fr": "fr"}
+COUNTRY_LANG = {"jp": "ja", "fr": "fr", "cn": "zh"}
 
 
 def drawing_lang(choice, country=""):

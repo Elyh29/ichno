@@ -2,6 +2,15 @@
 
 All notable changes to Ichno. Each version ships when it is ready.
 
+## 1.2.0 — 2026-12-05
+
+### China and country in the Preferences
+- Country in the Preferences (Preferences ‣ Add-ons ‣ Ichno): tabs Country, Drawing, Dimensions, Text and Sheet; the country gives the settings of new scenes ("New Scenes") or of every drawing ("Every Drawing"); differences from ISO listed, changes made by hand marked, Reset, Copy as JSON (to share a profile), Apply to Scene; a scene that already has its settings does not change
+- China (GB/T 4457, 4458.4, 14689, 14691): first angle projection, millimetres, drawing in Simplified Chinese (system font embedded as in 1.1.1, FangSong (GB/T 14691) first when the system has it), date as year-month-day (GB/T 7408), GB/T 1804 / GB/T 1184 general tolerances in the title block and the table of deviations
+- GB standard to choose from (Views ‣ Standard: ISO, ASME, JIS, GB); Auto follows the country
+- Date format to choose from (Views ‣ Date Format): Auto (the country's, as before), 2026-11-30, 30/11/2026, 30.11.2026, 11/30/2026, 2026/11/30
+- Drawings made with the other countries are unchanged
+
 ## 1.1.1 — 2026-11-30
 - Chinese and Japanese readable everywhere and still editable: the Chinese or Japanese font of your system (Microsoft YaHei, SimHei, Yu Gothic, Meiryo, STHeiti, Noto…) is embedded in the PDF and the SVG, reduced to the characters of the drawing (a few KB); the text stays real text (edit, copy, search) and shows the same in every PDF reader, browser, phone or printer, with no font to install. A character that no font of the system has is drawn as outlines from the font that ships with Blender. Simplified Chinese characters used to show as "?" or were left out (#3)
 - Open Last Plan button: Alt+click opens the folder of the drawing (#3)

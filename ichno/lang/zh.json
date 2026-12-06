@@ -2964,6 +2964,166 @@
 "*",
 "NF EN ISO 128, 5457, 7200: European (first angle) projection, millimetres, drawing in French (decimal comma), ISO 2768 general tolerances (NF EN 22768)",
 "NF EN ISO 128、5457、7200：第一角画法，毫米，法文图样（小数点为逗号），一般公差 ISO 2768（NF EN 22768）"
+],
+[
+"*",
+"China",
+"中国"
+],
+[
+"*",
+"GB/T 4457, 4458.4, 14689, 14691: European (first angle) projection, millimetres, drawing in Simplified Chinese, date year-month-day, GB/T 1804 general tolerances",
+"GB/T 4457、4458.4、14689、14691：第一角投影，毫米，简体中文图纸，日期为年-月-日，一般公差 GB/T 1804"
+],
+[
+"*",
+"Chinese (Simplified)",
+"简体中文"
+],
+[
+"*",
+"GB/T 4458.4, 14689: dimensions as in ISO, GB/T 1804 and GB/T 1184 general tolerances",
+"GB/T 4458.4、14689：尺寸标注同 ISO，一般公差 GB/T 1804 与 GB/T 1184"
+],
+[
+"*",
+"Date Format",
+"日期格式"
+],
+[
+"*",
+"Date written in the title block",
+"标题栏中的日期"
+],
+[
+"*",
+"The country's format; otherwise day/month/year, month/day/year in inches",
+"国家的格式；否则为日/月/年，英寸时为月/日/年"
+],
+[
+"*",
+"Year-month-day (ISO 8601, GB/T 7408)",
+"年-月-日（ISO 8601、GB/T 7408）"
+],
+[
+"*",
+"Day/month/year",
+"日/月/年"
+],
+[
+"*",
+"Day.month.year",
+"日.月.年"
+],
+[
+"*",
+"Month/day/year (United States)",
+"月/日/年（美国）"
+],
+[
+"*",
+"Year/month/day (Japan)",
+"年/月/日（日本）"
+],
+[
+"*",
+"Drawing",
+"图纸"
+],
+[
+"*",
+"Use for",
+"用于"
+],
+[
+"*",
+"New Scenes",
+"新场景"
+],
+[
+"*",
+"Every Drawing",
+"每张图纸"
+],
+[
+"*",
+"Scenes without Ichno settings start with these values; a scene keeps its own settings",
+"没有 Ichno 设置的场景以这些值开始；场景保留自己的设置"
+],
+[
+"*",
+"Every scene follows the country: these values are put on the scene at each Make Plan",
+"每个场景都遵循国家设置：每次 Make Plan 时将这些值应用到场景"
+],
+[
+"*",
+"Drawing rules, units, language and date of new drawings",
+"新图纸的制图规则、单位、语言和日期"
+],
+[
+"*",
+"Differences from ISO: {}",
+"与 ISO 的差异：{}"
+],
+[
+"*",
+"Same as the ISO base",
+"与 ISO 基准相同"
+],
+[
+"*",
+"Changed by hand: {}",
+"手动修改：{}"
+],
+[
+"*",
+"No change by hand",
+"无手动修改"
+],
+[
+"*",
+"Reset",
+"重置"
+],
+[
+"*",
+"Put back the values of the country",
+"恢复国家的设置值"
+],
+[
+"*",
+"Copy as JSON",
+"复制为 JSON"
+],
+[
+"*",
+"Copy the country's settings (what differs from the ISO base, with the changes by hand) to the clipboard, to share them",
+"将国家设置（与 ISO 基准的差异及手动修改）复制到剪贴板以便分享"
+],
+[
+"*",
+"Apply to Scene",
+"应用到场景"
+],
+[
+"*",
+"Put these settings on the current scene (its own settings are replaced)",
+"将这些设置应用到当前场景（替换其自身设置）"
+],
+[
+"*",
+"Country from the preferences, for every drawing",
+"使用偏好设置中的国家，适用于每张图纸"
+],
+[
+"*",
+"Standard PDF fonts, not embedded: nothing is added to the files",
+"标准 PDF 字体，不嵌入：文件不会增大"
+],
+[
+"*",
+"Off",
+"关"
 ]
 ],
 "plan": {

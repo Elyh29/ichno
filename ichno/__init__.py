@@ -9,10 +9,10 @@ import bpy
 for _name in [n for n in sys.modules if n.startswith(__name__ + ".")]:
     del sys.modules[_name]
 
-from .ui import chains, dims, edges, ext, help, i18n, ops, props, section, sheets, titleblock, ui, viewer
+from .ui import chains, dims, edges, ext, help, i18n, ops, prefs, props, section, sheets, titleblock, ui, viewer
 
 EXTRA = LATE = ()
-MODULES = (ext,) + EXTRA + (i18n, props, sheets, chains, dims, edges, titleblock, section, ops, ui, viewer, help) + LATE
+MODULES = (ext,) + EXTRA + (i18n, props, prefs, sheets, chains, dims, edges, titleblock, section, ops, ui, viewer, help) + LATE
 
 
 __copyright__ = "Copyright (C) 2026 Ely (Ichno)"

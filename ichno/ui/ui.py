@@ -4,7 +4,7 @@
 # Ichno: sidebar panels
 import bpy
 
-from . import chains, edges, ext, help, section, sheets, titleblock
+from . import chains, edges, ext, help, prefs, section, sheets, titleblock
 from .i18n import tr
 from .props import standard_of
 
@@ -82,9 +82,20 @@ class VIEW3D_PT_ichno_views(IchnoPanel, bpy.types.Panel):
             n = sum(1 for o in context.scene.objects if o.type == "CAMERA" and o.data.type == "ORTHO" and o.visible_get())
             row.label(text=str(n), translate=False, icon="OUTLINER_OB_CAMERA")
         lay.prop(s, "front")
-        lay.prop(s, "country")
-        lay.prop(s, "projection")
-        lay.prop(s, "standard")
+        p = prefs.prefs(context)
+        every = p is not None and p.apply_to == "all"
+        row = lay.row(align=True)
+        sub = row.row()
+        sub.enabled = not every
+        sub.prop(s, "country")
+        row.operator("preferences.addon_show", text="", icon="PREFERENCES").module = prefs.ROOT
+        col = lay.column()
+        col.enabled = not every
+        col.prop(s, "projection")
+        col.prop(s, "standard")
+        col.prop(s, "date_format")
+        if every:
+            lay.label(text="Country from the preferences, for every drawing", icon="INFO")
 
 
 class VIEW3D_PT_ichno_sections(IchnoPanel, bpy.types.Panel):

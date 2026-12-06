@@ -2964,6 +2964,166 @@
 "*",
 "NF EN ISO 128, 5457, 7200: European (first angle) projection, millimetres, drawing in French (decimal comma), ISO 2768 general tolerances (NF EN 22768)",
 "NF EN ISO 128, 5457, 7200: europäische Projektion (Methode 1), Millimeter, Zeichnung auf Französisch (Dezimalkomma), Allgemeintoleranzen ISO 2768 (NF EN 22768)"
+],
+[
+"*",
+"China",
+"China"
+],
+[
+"*",
+"GB/T 4457, 4458.4, 14689, 14691: European (first angle) projection, millimetres, drawing in Simplified Chinese, date year-month-day, GB/T 1804 general tolerances",
+"GB/T 4457, 4458.4, 14689, 14691: Projektionsmethode 1, Millimeter, Zeichnung in vereinfachtem Chinesisch, Datum Jahr-Monat-Tag, Allgemeintoleranzen GB/T 1804"
+],
+[
+"*",
+"Chinese (Simplified)",
+"Chinesisch (vereinfacht)"
+],
+[
+"*",
+"GB/T 4458.4, 14689: dimensions as in ISO, GB/T 1804 and GB/T 1184 general tolerances",
+"GB/T 4458.4, 14689: Maße wie bei ISO, Allgemeintoleranzen GB/T 1804 und GB/T 1184"
+],
+[
+"*",
+"Date Format",
+"Datumsformat"
+],
+[
+"*",
+"Date written in the title block",
+"Im Schriftfeld geschriebenes Datum"
+],
+[
+"*",
+"The country's format; otherwise day/month/year, month/day/year in inches",
+"Format des Landes; sonst Tag/Monat/Jahr, Monat/Tag/Jahr in Zoll"
+],
+[
+"*",
+"Year-month-day (ISO 8601, GB/T 7408)",
+"Jahr-Monat-Tag (ISO 8601, GB/T 7408)"
+],
+[
+"*",
+"Day/month/year",
+"Tag/Monat/Jahr"
+],
+[
+"*",
+"Day.month.year",
+"Tag.Monat.Jahr"
+],
+[
+"*",
+"Month/day/year (United States)",
+"Monat/Tag/Jahr (USA)"
+],
+[
+"*",
+"Year/month/day (Japan)",
+"Jahr/Monat/Tag (Japan)"
+],
+[
+"*",
+"Drawing",
+"Zeichnung"
+],
+[
+"*",
+"Use for",
+"Verwenden für"
+],
+[
+"*",
+"New Scenes",
+"Neue Szenen"
+],
+[
+"*",
+"Every Drawing",
+"Jede Zeichnung"
+],
+[
+"*",
+"Scenes without Ichno settings start with these values; a scene keeps its own settings",
+"Szenen ohne Ichno-Einstellungen beginnen mit diesen Werten; eine Szene behält ihre eigenen Einstellungen"
+],
+[
+"*",
+"Every scene follows the country: these values are put on the scene at each Make Plan",
+"Jede Szene folgt dem Land: Diese Werte werden bei jedem Make Plan auf die Szene gesetzt"
+],
+[
+"*",
+"Drawing rules, units, language and date of new drawings",
+"Zeichnungsregeln, Einheiten, Sprache und Datum neuer Zeichnungen"
+],
+[
+"*",
+"Differences from ISO: {}",
+"Unterschiede zu ISO: {}"
+],
+[
+"*",
+"Same as the ISO base",
+"Wie die ISO-Basis"
+],
+[
+"*",
+"Changed by hand: {}",
+"Von Hand geändert: {}"
+],
+[
+"*",
+"No change by hand",
+"Keine Änderung von Hand"
+],
+[
+"*",
+"Reset",
+"Zurücksetzen"
+],
+[
+"*",
+"Put back the values of the country",
+"Die Werte des Landes wiederherstellen"
+],
+[
+"*",
+"Copy as JSON",
+"Als JSON kopieren"
+],
+[
+"*",
+"Copy the country's settings (what differs from the ISO base, with the changes by hand) to the clipboard, to share them",
+"Kopiert die Einstellungen des Landes (Abweichungen von der ISO-Basis, mit den Änderungen von Hand) in die Zwischenablage, zum Teilen"
+],
+[
+"*",
+"Apply to Scene",
+"Auf Szene anwenden"
+],
+[
+"*",
+"Put these settings on the current scene (its own settings are replaced)",
+"Setzt diese Einstellungen auf die aktuelle Szene (ihre eigenen Einstellungen werden ersetzt)"
+],
+[
+"*",
+"Country from the preferences, for every drawing",
+"Land aus den Einstellungen, für jede Zeichnung"
+],
+[
+"*",
+"Standard PDF fonts, not embedded: nothing is added to the files",
+"Standard-PDF-Schriften, nicht eingebettet: den Dateien wird nichts hinzugefügt"
+],
+[
+"*",
+"Off",
+"Aus"
 ]
 ],
 "plan": {

@@ -27,8 +27,9 @@ def scale_items(self, context):
 COUNTRY_PRESETS = {"intl": {"projection": "first", "unit": "mm", "standard": "auto"},
                    "us": {"projection": "third", "unit": "in", "standard": "auto"},
                    "jp": {"projection": "third", "unit": "mm", "standard": "auto"},
-                   "fr": {"projection": "first", "unit": "mm", "standard": "auto"}}
-COUNTRY_STANDARD = {"us": "asme", "jp": "jis", "fr": "iso"}
+                   "fr": {"projection": "first", "unit": "mm", "standard": "auto"},
+                   "cn": {"projection": "first", "unit": "mm", "standard": "auto"}}
+COUNTRY_STANDARD = {"us": "asme", "jp": "jis", "fr": "iso", "cn": "gb"}
 
 
 def standard_of(s):
@@ -54,7 +55,7 @@ class IchnoSettings(bpy.types.PropertyGroup):
         ("left", "Left (-X)", ""), ("top", "Top (+Z)", ""), ("bottom", "Bottom (-Z)", "")], default="front")
     lang: EnumProperty(name="Drawing Language", description="Language of the texts on the drawing", items=[
         ("auto", "Auto", "Same as Blender's interface"), ("en", "English", ""), ("fr", "French", ""), ("de", "German", ""),
-        ("es", "Spanish", ""), ("ja", "Japanese", "")], default="auto")
+        ("es", "Spanish", ""), ("ja", "Japanese", ""), ("zh", "Chinese (Simplified)", "")], default="auto")
     sheet: EnumProperty(name="Size", items=SHEETS, default="A3")
     landscape: BoolProperty(name="Landscape", default=True)
     country: EnumProperty(name="Country", description="Drawing rules of a country: sets the projection, the unit, the standard and "
@@ -64,7 +65,9 @@ class IchnoSettings(bpy.types.PropertyGroup):
         ("jp", "Japan", "JIS B 0001: American (third angle) projection with ISO-style dimensions, millimetres, drawing in Japanese, "
                         "JIS B 0405 general tolerances"),
         ("fr", "France", "NF EN ISO 128, 5457, 7200: European (first angle) projection, millimetres, drawing in French (decimal comma), "
-                         "ISO 2768 general tolerances (NF EN 22768)")], default="intl", update=lambda self, ctx: country_preset(self))
+                         "ISO 2768 general tolerances (NF EN 22768)"),
+        ("cn", "China", "GB/T 4457, 4458.4, 14689, 14691: European (first angle) projection, millimetres, drawing in Simplified Chinese, "
+                        "date year-month-day, GB/T 1804 general tolerances")], default="intl", update=lambda self, ctx: country_preset(self))
     projection: EnumProperty(name="Projection", items=[
         ("first", "European (First Angle)", "ISO E, used in Europe and most of the world: left view on the right of the front view, top view below"),
         ("third", "American (Third Angle)", "ISO A, used in the USA and Canada: right view on the right of the front view, top view above")],
@@ -101,7 +104,13 @@ class IchnoSettings(bpy.types.PropertyGroup):
         ("auto", "Auto", "The country's standard; otherwise ISO with the European projection, ASME with the American one"),
         ("iso", "ISO", "ISO 128, 129-1, 5457: dimension text above the line, read from the bottom or the right"),
         ("asme", "ASME", "ASME Y14.5, Y14.1: dimension text horizontal, in a break of the line"),
-        ("jis", "JIS", "JIS B 0001, Z 8311: dimensions as in ISO, JIS B 0405 and B 0419 general tolerances")], default="auto")
+        ("jis", "JIS", "JIS B 0001, Z 8311: dimensions as in ISO, JIS B 0405 and B 0419 general tolerances"),
+        ("gb", "GB", "GB/T 4458.4, 14689: dimensions as in ISO, GB/T 1804 and GB/T 1184 general tolerances")], default="auto")
+    date_format: EnumProperty(name="Date Format", description="Date written in the title block", default="auto", items=[
+        ("auto", "Auto", "The country's format; otherwise day/month/year, month/day/year in inches"),
+        ("iso", "2026-11-30", "Year-month-day (ISO 8601, GB/T 7408)"), ("dmy", "30/11/2026", "Day/month/year"),
+        ("dmy_dot", "30.11.2026", "Day.month.year"), ("mdy", "11/30/2026", "Month/day/year (United States)"),
+        ("ymd", "2026/11/30", "Year/month/day (Japan)")])
     filing_margin: BoolProperty(name="Filing Margin", description="20 mm margin on the left side for binding (ISO 5457)", default=True)
     view_titles: BoolProperty(name="View Titles", description="Name and scale above each view; workshops usually leave them out, "
                               "the projection identifies the views (ISO 128-3)", default=True)

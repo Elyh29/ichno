@@ -180,7 +180,7 @@ class Sheet:
                         u += helv_width(run) * size
                 stroke = f' stroke="{tcol(i, grey)}" stroke-width="{size * 0.045:.3f}"' if bold else ""
                 return (f'<g fill="{tcol(i, grey)}"{stroke}{tr}{cls(i, True)} aria-label="{esc(s)}">' + "".join(parts) + "</g>")
-            fam = emb_fam + (CJK_SVG_ZH if cjk_zh(s) else CJK_SVG) if cjk(s) else "Helvetica, Arial, sans-serif"
+            fam = emb_fam + ((CJK_SVG_ZH_PLAN if PREFER_ZH else CJK_SVG_ZH) if cjk_zh(s) else CJK_SVG) if cjk(s) else "Helvetica, Arial, sans-serif"
             return (f'<text x="{x:.3f}" y="{y:.3f}" font-family="{fam}" font-size="{size}" text-anchor="{anchor}" '
                     f'dominant-baseline="middle"{tr}{fw}{italic} fill="{tcol(i, grey)}"{cls(i, True)}>{esc(s)}</text>')
 
@@ -486,6 +486,8 @@ CJK_FONT = "HeiseiKakuGo-W5"
 CJK_SVG = "'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', 'Meiryo', sans-serif"
 CJK_FONT_ZH = "STSong-Light"
 CJK_SVG_ZH = "'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Hiragino Sans GB', sans-serif"
+CJK_SVG_ZH_PLAN = "'FangSong', 'STFangsong', 'FangSong_GB2312', " + CJK_SVG_ZH
+PREFER_ZH = False
 
 
 CJK_RANGES = ((0x3000, 0x30FF), (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xF900, 0xFAFF), (0xFF00, 0xFFEF))
@@ -511,6 +513,8 @@ def cjk_zh(s):
     s = str(s)
     if any(0x3040 <= ord(ch) <= 0x30FF or 0xFF61 <= ord(ch) <= 0xFF9F for ch in s):
         return False
+    if PREFER_ZH:
+        return any(is_cjk(ch) for ch in s)
     zh = False
     for ch in s:
         if is_cjk(ch) and not _in_jis(ch):
@@ -539,13 +543,13 @@ def outlines(s):
     if CJK_OUTLINES is None:
         return None
     try:
-        return CJK_OUTLINES("zh" if cjk_zh(s) else "ja", {ch for j, t in cjk_runs(s) if j for ch in t})
+        return CJK_OUTLINES(("zh_plan" if PREFER_ZH else "zh") if cjk_zh(s) else "ja", {ch for j, t in cjk_runs(s) if j for ch in t})
     except Exception:
         return None
 
 
 def cjk_region(s):
-    return "zh" if cjk_zh(s) else "ja"
+    return ("zh_plan" if PREFER_ZH else "zh") if cjk_zh(s) else "ja"
 
 
 def prefetch(sheets):
@@ -555,7 +559,7 @@ def prefetch(sheets):
     for sh in sheets:
         for it in sh.items:
             if it[0] == "text" and cjk(it[3]):
-                want.setdefault("zh" if cjk_zh(it[3]) else "ja", set()).update(ch for j, t in cjk_runs(it[3]) if j for ch in t)
+                want.setdefault(("zh_plan" if PREFER_ZH else "zh") if cjk_zh(it[3]) else "ja", set()).update(ch for j, t in cjk_runs(it[3]) if j for ch in t)
     for region, chars in want.items():
         try:
             CJK_OUTLINES(region, chars)

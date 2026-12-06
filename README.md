@@ -47,8 +47,8 @@ Right-click any Ichno setting ‣ **Online Manual** (F1) opens its page in the [
 ![Cutting planes page: one isometric view per plane, cut, in the colour of its section](images/cutting-planes.png)
 
 ### Dimensions and tolerances
-- **Country setting** (International, United States, Japan, France): projection, unit, standard and language of the drawing in one click
-- **ISO, ASME or JIS** dimensioning: text placement, arrowheads and extension lines follow each standard
+- **Country setting** (International, United States, Japan, France, China): projection, unit, standard, date and language of the drawing in one click, on the scene or once for all in the Preferences (Preferences ‣ Add-ons ‣ Ichno)
+- **ISO, ASME, JIS or GB** dimensioning: text placement, arrowheads and extension lines follow each standard
 - Overall dimensions, each shown once (width and height on the front view, depth on the side view), in mm, cm, m or inches
 - **ISO small dimensions**: text and arrows moved outside when they don't fit (ISO 129-1)
 - Dual dimensioning, e.g. `254.0 [10.00"]`
@@ -83,7 +83,7 @@ Right-click any Ichno setting ‣ **Online Manual** (F1) opens its page in the [
 - **SVG with layers** (VISIBLE, HIDDEN, DIMENSIONS, TEXT, FRAME): Inkscape layers, named groups in Illustrator and Affinity, optional layer colours
 - Linked and instanced collections drawn and counted as one part
 - Fast mode for drafts of heavy models
-- **Interface in 6 languages** (English, French, German, Spanish, Japanese, Simplified Chinese), following Blender's language; **drawings in English, French, German, Spanish or Japanese** (Chinese text printed too)
+- **Interface in 6 languages** (English, French, German, Spanish, Japanese, Simplified Chinese), following Blender's language; **drawings in English, French, German, Spanish, Japanese or Simplified Chinese**
 
 | | |
 |---|---|
@@ -93,8 +93,9 @@ Right-click any Ichno setting ‣ **Online Manual** (F1) opens its page in the [
 ## Roadmap
 Each version ships **when it is ready**, no fixed dates; the order may change.
 
-- **Now — 1.1.1**: country setting (International, United States, Japan, France), ISO / ASME / JIS standards, drawings in Japanese, Chinese text in the PDF
-- **Next**: more countries (DIN, GB/T) and more languages on the drawings
+- **Now — 1.2.0**: China (GB/T, drawings in Simplified Chinese), country in the Preferences, GB standard, date format to choose
+- **Before**: 1.1 — country setting (International, United States, Japan, France), ISO / ASME / JIS, drawings in Japanese, Chinese and Japanese fonts embedded in the PDF
+- **Next**: Germany (DIN), views placed by hand on the sheet, more languages on the drawings
 
 Missing something for your drawings? Open a [feature request](../../issues/new/choose).
 

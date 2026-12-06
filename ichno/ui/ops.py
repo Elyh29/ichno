@@ -17,6 +17,7 @@ import bpy
 
 HANDLE_WORDS = re.compile(r"handle|knob|pull\b|poign|bouton|griff|tirette|maniglia|pomo|tirador", re.I)
 
+from . import prefs
 from .i18n import drawing_lang, rpt, tr
 from .props import standard_of
 from . import chains, dims, ext, section, titleblock
@@ -27,12 +28,16 @@ HERE = os.path.join(PKG, "engine")
 _job = {}
 
 
-COUNTRIES = {"jp": {"date": "%Y/%m/%d"}}
+COUNTRIES = {"jp": {"date": "%Y/%m/%d"}, "cn": {"date": "%Y-%m-%d"}}
+DATE_FORMATS = {"iso": "%Y-%m-%d", "dmy": "%d/%m/%Y", "dmy_dot": "%d.%m.%Y", "mdy": "%m/%d/%Y", "ymd": "%Y/%m/%d"}
 
 def tol_text(s, std="iso"):
     if s.tolerances == "ISO 2768":
         if std == "jis":
             return ("JIS B 0405-" + s.tol_class + (", JIS B 0419-" + s.tol_geo if s.tol_geo != "none" else "")
+                    + ("-(E)" if s.tol_envelope else ""))
+        if std == "gb":
+            return ("GB/T 1804-" + s.tol_class + (", GB/T 1184-" + s.tol_geo if s.tol_geo != "none" else "")
                     + ("-(E)" if s.tol_envelope else ""))
         return "ISO 2768-" + s.tol_class + (s.tol_geo if s.tol_geo != "none" else "") + ("-(E)" if s.tol_envelope else "")
     if s.tolerances == "custom":
@@ -101,6 +106,7 @@ def _tool():
 
 
 def start(context):
+    prefs.before_drawing(context.scene)
     s, job = context.scene.ichno_settings, context.window_manager.ichno_job
     names = objects_to_draw(context, s)
     if not names:
@@ -113,7 +119,7 @@ def start(context):
     spec = {"only": names, "sheet": s.sheet, "land": s.landscape, "scale": s.scale or "auto",
             "proj": s.projection, "front": s.front, "unit": s.unit, "unit2": s.unit2 if s.unit2 != s.unit else "none", "author": s.author, "rev": s.revision, "logo": bpy.path.abspath(s.logo) if s.logo else "", "iso": s.iso, "hidden": s.hidden, "iso_hidden": s.iso_hidden, "axes": s.axes, "fast": s.fast,
             "weight": s.weight, "angle": s.angle, "edge_marks": s.edge_marks, "title": s.title or "—", "project": s.project or "—", "name": s.number or "plan",
-            "file": bpy.path.basename(bpy.data.filepath) or "—", "date": datetime.date.today().strftime(COUNTRIES.get(s.country, {}).get("date") or ("%m/%d/%Y" if s.unit == "in" else "%d/%m/%Y")),
+            "file": bpy.path.basename(bpy.data.filepath) or "—", "date": datetime.date.today().strftime(DATE_FORMATS.get(s.date_format) or COUNTRIES.get(s.country, {}).get("date") or ("%m/%d/%Y" if s.unit == "in" else "%d/%m/%Y")),
             "brand": s.company, "lang": drawing_lang(s.lang, s.country), "country": s.country if s.country != "intl" else "", "brand_sub": "", "tool": _tool()}
     spec["iso_view"] = s.iso_view
     sp = context.space_data if context.space_data and context.space_data.type == "VIEW_3D" else next(
